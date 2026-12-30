@@ -1,6 +1,7 @@
 require "./gr_common/config.cr"
 require "./gr_common/exceptions"
 require "./gr3/libgr3"
+require "./gr3/voxels"
 require "./gr/constants"
 require "./gr_common/utils"
 
@@ -485,7 +486,26 @@ module GR3
   end
 
   def isosurface(nx, ny, nz, data, isovalue, color, strides)
-    with_error_check { LibGR3.isosurface(nx, ny, nz, data, isovalue, color, strides) }
+    unless nx == ny && ny == nz && nx >= 2
+      raise ArgumentError.new("GR3.isosurface requires a cubic grid with at least two voxels per axis")
+    end
+    count = nx.to_i64 ** 3
+    if strides && !strides.to_unsafe.null?
+      axis_strides = strides.is_a?(Pointer) ? Slice.new(strides, 3) : strides
+      ensure_buffer_size(axis_strides, 3, "strides")
+      count = isosurface_stride_size(nx, count, axis_strides[0], axis_strides[1], axis_strides[2])
+    end
+    pixels = float_buffer(data, count, "data")
+    rgb = color ? float_buffer(color, 3, "color") : Pointer(Float32).null
+    strides_ptr = strides ? strides.to_unsafe : Pointer(Int32).null
+    with_error_check { LibGR3.isosurface(nx, ny, nz, pixels, isovalue, rgb, strides_ptr) }
+  end
+
+  private def isosurface_stride_size(nx, capacity, sx, sy, sz)
+    raise ArgumentError.new("strides must be positive") unless sx > 0 && sy > 0 && sz > 0
+    count = (nx - 1) * (sx.to_i64 + sy + sz) + 1
+    raise ArgumentError.new("strides exceed the volume size") if count > capacity
+    count
   end
 
   def createxslicemesh(data, ix, dim_x, dim_y, dim_z, stride_x, stride_y, stride_z,
@@ -656,7 +676,7 @@ module GR3
 
   private def float_buffer(data, count, name)
     ensure_buffer_size(data, count, name)
-    Pointer(Float32).malloc(count) { |i| data[i].to_f32 }
+    Pointer(Float32).malloc(count.to_i32) { |i| data[i].to_f32 }
   end
 
   private def error_message(error_code)

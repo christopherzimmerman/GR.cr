@@ -23,6 +23,27 @@ module GRCommon
       data
     end
 
+    # Nested volumes are indexed [x][y][z].
+    private def volume_shape(data)
+      nx = data.size
+      ny = data.first?.try(&.size) || 0
+      nz = data.first?.try(&.first?).try(&.size) || 0
+      raise ArgumentError.new("expected a nonempty 3D volume") if nx == 0 || ny == 0 || nz == 0
+      unless data.all? { |plane| plane.size == ny && plane.all? { |row| row.size == nz } }
+        raise ArgumentError.new("volume must be rectangular")
+      end
+      {nx, ny, nz}
+    end
+
+    private def volume_x_fastest(data, nx, ny, nz)
+      Array(Float64).new(nx * ny * nz) do |i|
+        x = i % nx
+        y = i // nx % ny
+        z = i // (nx * ny)
+        data[x][y][z].to_f64
+      end
+    end
+
     private def ensure_buffer_size(data, count, name)
       unless count >= 0 && data.size >= count
         raise ArgumentError.new("#{name} must contain at least #{count} elements")

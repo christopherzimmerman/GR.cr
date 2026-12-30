@@ -52,4 +52,42 @@ describe GR3 do
   ensure
     GR3.terminate
   end
+
+  it "triangulates and draws slices of a non-cubic voxel grid" do
+    grid = Array.new(4) { |x| Array.new(3) { Array.new(2, x / 3.0) } }
+    GR3.init([GR3::IA_NUM_THREADS, 1])
+    triangles = GR3.triangulate(grid, 0.5, step: {1, 2, 3}, offset: {0, 0, 0})
+    triangles.size.should eq(4)
+    triangles.each do |triangle|
+      triangle.vertices.each do |vertex|
+        vertex.x.should be_close(1.5, 1e-3)
+      end
+    end
+    vertices, normals, indices = GR3.triangulateindexed(grid)
+    vertices.size.should eq(normals.size)
+    indices.size.should eq(triangles.size * 3)
+    indices.all? { |index| index < vertices.size }.should be_true
+    mesh = GR3.createisosurfacemesh(grid, 0.5)
+    GR3.deletemesh(mesh)
+    mx, my, mz = GR3.createslicemeshes(grid, y: 1.0)
+    mx.should be_nil
+    mz.should be_nil
+    GR3.deletemesh(my || raise "Could not create a y slice")
+
+    GR3.cameralookat(3, 3, 3, 0, 0, 0, 0, 0, 1)
+    GR3.drawslicemeshes(grid)
+    GR3.drawxslicemesh(grid, 0.25)
+    expect_png { |path| GR3.export(path, 64, 64) }
+  ensure
+    GR3.terminate
+  end
+
+  it "rejects ragged grids and unsafe native isosurface dimensions" do
+    expect_raises(ArgumentError) { GR3.triangulate([[[0, 1]], [[0], [1]]]) }
+    expect_raises(ArgumentError) { GR3.createslicemeshes([[[0]]]) }
+    expect_raises(ArgumentError, /cubic grid/) { GR3.isosurface(Array.new(3) { [[0, 1], [0, 1]] }) }
+    expect_raises(ArgumentError, /strides/) do
+      GR3.isosurface(2, 2, 2, [0] * 8, 0.5, nil, [8, 2, 1])
+    end
+  end
 end

@@ -714,7 +714,7 @@ module GR
 
   def readimage(path)
     status = LibGR.readimage(to_cchar(path), out width, out height, out pixels)
-    return {0, 0, [] of Int32} unless status == 0 && !pixels.null?
+    return {0, 0, [] of Int32} if status != 0 || pixels.null?
 
     begin
       {width, height, Slice.new(pixels, width * height).to_a}
