@@ -145,4 +145,34 @@ describe GR do
       end
     end
   end
+
+  it "draws variable-width lines and variable-size markers" do
+    x = [0.15, 0.5, 0.85]
+    y = [0.2, 0.8, 0.4]
+    expect_raises(ArgumentError) { GR.polyline(x, y, [1, 2]) }
+    expect_raises(ArgumentError) { GR.polymarker(x, y, marker_z: [1, 2]) }
+    colors = GR.to_rgb_color(y)
+    colors[0].should eq(GR.inqcolor(1000))
+    colors[1].should eq(GR.inqcolor(1255))
+
+    expect_png do |path|
+      GR.beginprint(path) do
+        GR.polyline(x, y, [1, 2, 3], y)
+        GR.polymarker(x, y, [2, 3, 4], x)
+      end
+    end
+  end
+
+  it "returns boundary indices and supports the two-pass hexbin API" do
+    x = [0.2, 0.8, 0.8, 0.2, 0.5]
+    y = [0.2, 0.2, 0.8, 0.8, 0.5]
+    GR.findboundary(x, y).sort.should eq([0, 1, 2, 3])
+    expect_png do |path|
+      GR.beginprint(path) do
+        context = GR.hexbin_2pass(x, y, 10) || raise "Could not compute hexbin counts"
+        context.value.cntmax.should be > 0
+        GR.hexbin_2pass(x, y, 10, context).should be_nil
+      end
+    end
+  end
 end

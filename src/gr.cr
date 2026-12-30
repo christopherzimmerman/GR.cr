@@ -57,14 +57,53 @@ module GR
     LibGR.configurews
   end
 
-  def polyline(x, y)
+  def polyline(x, y, linewidth = nil, line_z = nil)
     n = ensure_same_length(x, y)
-    LibGR.polyline(n, float64(x), float64(y))
+    return LibGR.polyline(n, float64(x), float64(y)) if linewidth.nil? && line_z.nil?
+
+    sizes = gdp_sizes(linewidth || inqlinewidth, n)
+    colors = gdp_colors(line_z || inqcolor(inqlinecolorind), n)
+    gdp(x, y, GDP_DRAW_LINES, sizes.zip(colors).flat_map(&.to_a))
   end
 
-  def polymarker(x, y)
+  def polymarker(x, y, markersize = nil, marker_z = nil)
     n = ensure_same_length(x, y)
-    LibGR.polymarker(n, float64(x), float64(y))
+    return LibGR.polymarker(n, float64(x), float64(y)) if markersize.nil? && marker_z.nil?
+
+    sizes = gdp_sizes(markersize || inqmarkersize, n)
+    colors = gdp_colors(marker_z || inqcolor(inqmarkercolorind), n)
+    gdp(x, y, GDP_DRAW_MARKERS, sizes.zip(colors).flat_map(&.to_a))
+  end
+
+  # Maps a collection of scalar values to packed RGB using the current colormap.
+  def to_rgb_color(values)
+    return [] of Int32 if values.empty?
+    low, high = values.minmax
+    return Array(Int32).new(values.size, 0) if low == high
+
+    width = high.to_f64 - low.to_f64
+    values.map do |value|
+      fraction = (value.to_f64 - low.to_f64) / width
+      inqcolor(1000 + (fraction * 255).round.to_i)
+    end
+  end
+
+  private def gdp_sizes(values, count)
+    if values.is_a?(Number)
+      Array(Int32).new(count, (values * 100).round.to_i32)
+    else
+      raise ArgumentError.new("size mismatch") unless values.size == count
+      values.map { |value| (value * 100).round.to_i32 }
+    end
+  end
+
+  private def gdp_colors(values, count)
+    if values.is_a?(Number)
+      Array(Int32).new(count, values.to_i32)
+    else
+      raise ArgumentError.new("size mismatch") unless values.size == count
+      to_rgb_color(values)
+    end
   end
 
   def fillarea(x, y)
@@ -186,6 +225,14 @@ module GR
   def hexbin(x, y, nbins)
     n = ensure_same_length(x, y)
     LibGR.hexbin(n, float64(x), float64(y), nbins)
+  end
+
+  # A first call returns the counts. A second call uses and releases the state.
+  # Set the state's action to TWO_PASS_CLEANUP to release it without drawing.
+  def hexbin_2pass(x, y, nbins, context : LibGR::Hexbin2PassT*? = nil)
+    n = ensure_same_length(x, y)
+    result = LibGR.hexbin_2pass(n, float64(x), float64(y), nbins, context || Pointer(LibGR::Hexbin2PassT).null)
+    result unless result.null?
   end
 
   def gdp(x, y, primid, datrec)
@@ -452,14 +499,8 @@ module GR
   def axis(spec : String, *, min = Float64::NAN, max = Float64::NAN, tick = Float64::NAN,
            org = Float64::NAN, position = Float64::NAN, major_count = 1, tick_size = Float64::NAN,
            label_position = Float64::NAN, draw_axis_line : Bool = true, label_orientation = 0, &)
-    raise ArgumentError.new("expected X, Y or TIMESTAMP") unless spec.in?("X", "Y", "TIMESTAMP")
-    lo, hi, step = min.to_f64, max.to_f64, tick.to_f64
-    if lo.nan? || hi.nan?
-      xmin, xmax, ymin, ymax = inqwindow
-      lo = spec == "Y" ? ymin : xmin if lo.nan?
-      hi = spec == "Y" ? ymax : xmax if hi.nan?
-    end
-    raise ArgumentError.new("invalid axis limits") unless lo.finite? && hi.finite? && lo < hi
+    lo, hi = axis_limits(spec, min.to_f64, max.to_f64)
+    step = tick.to_f64
     unless step.nan? || (step.finite? && step > 0 && (hi - lo) / step < Int32::MAX - 1)
       raise ArgumentError.new("invalid tick interval")
     end
@@ -476,11 +517,30 @@ module GR
     end
   end
 
+  private def axis_limits(spec, lo, hi)
+    raise ArgumentError.new("expected X, Y or TIMESTAMP") unless spec.in?("X", "Y", "TIMESTAMP")
+    if lo.nan? || hi.nan?
+      xmin, xmax, ymin, ymax = inqwindow
+      lo = spec == "Y" ? ymin : xmin if lo.nan?
+      hi = spec == "Y" ? ymax : xmax if hi.nan?
+    end
+    raise ArgumentError.new("invalid axis limits") unless lo.finite? && hi.finite? && lo < hi
+    {lo, hi}
+  end
+
+  def axes2d(*args)
+    axes(*args)
+  end
+
+  def axeslbl(x_tick, y_tick, x_org, y_org, major_x, major_y, tick_size, x_label = nil, y_label = nil)
+    LibGR.axeslbl(x_tick, y_tick, x_org, y_org, major_x, major_y, tick_size, x_label, y_label)
+  end
+
   def drawaxis(axis)
     LibGR.drawaxis(axis)
   end
 
-  def drawaxes(x_axis, y_axis, options = AXES_SIMPLE_AXES)
+  def drawaxes(x_axis = nil, y_axis = nil, options = AXES_SIMPLE_AXES)
     LibGR.drawaxes(x_axis, y_axis, options)
   end
 
@@ -576,6 +636,15 @@ module GR
 
   def beginprint(pathname)
     LibGR.beginprint(to_cchar(pathname))
+  end
+
+  def beginprint(pathname, &)
+    beginprint(pathname)
+    begin
+      yield
+    ensure
+      endprint
+    end
   end
 
   def beginprintext(pathname, mode, fmt, orientation)
@@ -824,12 +893,22 @@ module GR
     }
   end
 
+  # Returns indices of the input points along the boundary.
+  def findboundary(x, y, radius = 0.0, radius_callback = nil)
+    n = ensure_same_length(x, y)
+    return [] of Int32 if n < 2
+
+    contour = Slice(Int32).new(n * 2)
+    count = LibGR.findboundary(n, float64(x), float64(y), radius, radius_callback, contour.size, contour)
+    contour[0, count].to_a
+  end
+
   def trisurface(x, y, z)
     n = ensure_same_length(x, y, z)
     LibGR.trisurface(n, float64(x), float64(y), float64(z))
   end
 
-  def gradient(x, y, z, nx, ny)
+  def gradient(x, y, z, nx = x.size, ny = y.size)
     u = Pointer(Float64).malloc(nx * ny)
     v = Pointer(Float64).malloc(nx * ny)
     LibGR.gradient(nx, ny, float64(x), float64(y), float64(z), u, v)
@@ -864,7 +943,7 @@ module GR
     LibGR.shadelines(n, float64(x), float64(y), xform, w, h)
   end
 
-  def panzoom(x, y, zoom, angle)
+  def panzoom(x, y, zoom, angle = zoom)
     LibGR.panzoom(x, y, zoom, angle, out xmin, out xmax, out ymin, out ymax)
     {xmin, xmax, ymin, ymax}
   end
