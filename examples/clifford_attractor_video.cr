@@ -1,5 +1,7 @@
-ENV["GKS_WSTYPE"] = "120"              # mp4
-ENV["GKS_VIDEO_OPTS"] = "1080x1080@60" # <width>x<height>@<framerate>
+# Run with `crystal run -Dpreview_mt -Dexecution_context examples/clifford_attractor_video.cr`.
+# GR_VIDEO_POINTS and GR_VIDEO_FRAMES can reduce the workload when previewing.
+ENV["GKS_WSTYPE"] ||= "mp4"
+ENV["GKS_VIDEO_OPTS"] ||= "1080x1080@60" # <width>x<height>@<framerate>
 
 require "../src/gr"
 require "wait_group"
@@ -70,8 +72,8 @@ def draw_frame(frame_index, x, y)
 
   GR.setviewport(0, 1, 0, 1)
   GR.setwindow(-3, 3, -3, 3)
-  GR.setcolormap(8)
-  GR.shadepoints(x, y, 5, 1080, 1080) # NOTE: use dims: xform: ?
+  GR.setcolormap(GR::COLORMAP_BLUESCALE)
+  GR.shadepoints(x, y, dims: {1080, 1080}, xform: GR::XFORM_EQUALIZED)
   GR.updatews
 end
 
@@ -79,6 +81,7 @@ frames, wait_group = produce_frames
 pending = {} of Int32 => FrameData
 next_frame = 0
 
+# Worker fibers compute frames out of order. Submit them to GKS in sequence.
 N_FRAMES.times do
   frame = frames.receive
   pending[frame.index] = frame

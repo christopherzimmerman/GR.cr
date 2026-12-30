@@ -1,3 +1,4 @@
+# Draw the supplied vector paths with GR's fill and stroke commands.
 require "../src/gr"
 
 struct GRPath
@@ -284,4 +285,4 @@ PATHS.each do |path|
 end
 
 GR.updatews
-gets
+STDIN.gets if STDIN.tty?

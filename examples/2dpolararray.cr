@@ -1,3 +1,4 @@
+# Draw three angular sectors in each of seven radial bands.
 require "../src/gr"
 
 GR.clearws
@@ -9,10 +10,11 @@ c = Array(Int32).new(21) do |i|
   (1000 + 255 * i / 20).to_i
 end
 
-GR.setcolormap(44)
+# Angular cells are consecutive within each radial band.
+GR.setcolormap(GR::COLORMAP_VIRIDIS)
 GR.polarcellarray(0, 0, 0, 360, 0.2, 2, 3, 7, c)
 GR.setviewport(0.825, 0.85, 0.2, 0.9)
 GR.colorbar
 GR.updatews
 
-gets
+STDIN.gets if STDIN.tty?

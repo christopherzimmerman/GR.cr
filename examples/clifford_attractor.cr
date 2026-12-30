@@ -1,23 +1,29 @@
+# Render a Clifford attractor as a point-density raster.
 require "../src/gr"
 
-n = 100_000_000
-x0 = 0.0; y0 = 0.0
-a = -1.3; b = -1.3; c = -1.8; d = -1.9; dtheta = 0.007
+n = 1_000_000
+x = Array(Float64).new(n)
+y = Array(Float64).new(n)
 
-x = [x0]
-y = [y0]
-theta = 0.007
+px = py = 0.0
+a, b, c, d = -1.3, -1.3, -1.8, -1.9
+angle_step = 0.007
+angle = angle_step
 
-n.times do |i|
-  x << (Math.sin(a * y[i]) + c * Math.cos(a * x[i])) * Math.cos(theta)
-  y << (Math.sin(b * x[i]) + d * Math.cos(b * y[i])) * Math.cos(theta)
-  theta += dtheta
+n.times do
+  px, py = {
+    (Math.sin(a * py) + c * Math.cos(a * px)) * Math.cos(angle),
+    (Math.sin(b * px) + d * Math.cos(b * py)) * Math.cos(angle),
+  }
+  x << px
+  y << py
+  angle += angle_step
 end
 
 GR.setviewport(0, 1, 0, 1)
 GR.setwindow(-3, 3, -3, 3)
-GR.setcolormap(8)
-GR.shadepoints(x, y, 5, 480, 480) # NOTE: use dims: xform: ?
+GR.setcolormap(GR::COLORMAP_BLUESCALE)
+GR.shadepoints(x, y, dims: {480, 480}, xform: GR::XFORM_EQUALIZED)
 GR.updatews
 
-gets
+STDIN.gets if STDIN.tty?
