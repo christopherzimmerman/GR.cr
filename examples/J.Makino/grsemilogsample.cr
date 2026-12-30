@@ -11,6 +11,7 @@ GR.setscale(2)
 GR.box(0.25, 0.1, 0.0, 0.01, xlog: false, ylog: true)
 GR.polymarker(x, y)
 GR.setcharheight(0.05)
+GR.settextfontprec(GR::DEFAULT_MATH_FONT, 3)
 GR.mathtex(0.5, 0.06, "x")
 GR.mathtex(0.06, 0.5, "y")
 GR.updatews
