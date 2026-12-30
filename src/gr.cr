@@ -719,7 +719,7 @@ module GR
     begin
       {width, height, Slice.new(pixels, width * height).to_a}
     ensure
-      NativeMemory.free(pixels)
+      GRCommon::NativeMemory.free(pixels)
     end
   end
 
@@ -898,7 +898,7 @@ module GR
     begin
       {count, Slice.new(triangles, count * 3).to_a}
     ensure
-      NativeMemory.free(triangles)
+      GRCommon::NativeMemory.free(triangles)
     end
   end
 

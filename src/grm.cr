@@ -1,5 +1,6 @@
 require "./gr_common/config.cr"
 require "./gr_common/exceptions"
+require "./gr_common/native_memory"
 require "./grm/libgrm"
 require "./grm/args"
 require "./grm/plot"
@@ -8,7 +9,7 @@ require "./grm/figure"
 module GRM
   extend self
 
-  ERROR_MUTEX = Mutex.new
+  ERROR_MUTEX = Mutex.new(:reentrant)
 
   class Error < GRCommon::GRError
   end
@@ -49,12 +50,31 @@ module GRM
     ERROR_MUTEX.synchronize { LibGRM.args_delete(args) }
   end
 
+  private def with_status_check(context, &)
+    ERROR_MUTEX.synchronize do
+      result = yield
+      if result == 0
+        check_error!(context)
+        raise Error.new("GRM #{context} failed")
+      end
+      result
+    end
+  end
+
   def clear
-    with_error_check("clear") { LibGRM.clear }
+    with_status_check("clear") { LibGRM.clear }
   end
 
   def render
-    with_error_check("render") { LibGRM.render }
+    with_status_check("render") { LibGRM.render }
+  end
+
+  def process_tree
+    with_status_check("process_tree") { LibGRM.process_tree }
+  end
+
+  def validate
+    ERROR_MUTEX.synchronize { LibGRM.validate != 0 }
   end
 
   def finalize
@@ -66,67 +86,116 @@ module GRM
   end
 
   def export(path, export_xml = 0)
-    with_error_check("export") { LibGRM.export(path, export_xml) }
+    with_status_check("export") { LibGRM.export(path.to_s.check_no_null_byte, export_xml) }
   end
 
   def dump_html(plot_id)
-    with_error_check("dump_html") do
-      plot_id ? LibGRM.dump_html(plot_id) : LibGRM.dump_html(nil)
+    ERROR_MUTEX.synchronize do
+      merge
+      LibGRM.dump_html(plot_id || "grm")
     end
   end
 
   def dump_json_str
-    with_error_check("dump_json_str") { LibGRM.dump_json_str }
-  end
-
-  def switch(*args)
-    with_error_check("switch") { LibGRM.switch(*args) }
-  end
-
-  def max_plot_id
-    with_error_check("max_plot_id") { LibGRM.max_plot_id }
-  end
-
-  # Takes ownership of the arguments and releases them even if the block raises.
-  def self.with_args(args : LibGRM::ArgsT = args_new, & : LibGRM::ArgsT -> Void)
-    begin
-      yield(args)
-    ensure
-      args_delete(args)
+    ERROR_MUTEX.synchronize do
+      merge
+      LibGRM.dump_json_str
     end
   end
 
-  def merge(args : Args)
-    merge(args.ptr)
+  def html(plot_id : String? = nil)
+    if plot_id && !plot_id.matches?(/\A[A-Za-z0-9_-]+\z/)
+      raise ArgumentError.new("invalid HTML plot ID")
+    end
+    copy_dump(dump_html(plot_id))
   end
 
-  def merge(args : LibGRM::ArgsT)
-    with_error_check("merge") { LibGRM.merge(args) }
+  def json
+    # GRM spells integral doubles with a trailing dot and uses NAN for gaps.
+    # Keep quoted strings intact while making the dump valid JSON.
+    copy_dump(dump_json_str).gsub(/"(?:[^"\\]|\\.)*"|(?<=\d)\.(?=[,}\]\s]|$)|-?(?:NAN|INF(?:INITY)?)/) do |token|
+      if token.starts_with?('"')
+        token
+      elsif token == "."
+        ".0"
+      else
+        "null"
+      end
+    end
   end
 
-  def merge_hold(args : Args)
-    with_error_check("merge_hold") { LibGRM.merge_hold(args.ptr) }
+  def graphics_tree
+    copy_dump(ERROR_MUTEX.synchronize { LibGRM.dump_graphics_tree_str })
   end
 
-  def merge_named(args : Args, identificator : String)
-    with_error_check("merge_named") { LibGRM.merge_named(args.ptr, identificator) }
+  private def copy_dump(pointer)
+    # The dump routines return a static empty string when serialization fails.
+    return "" if pointer.null? || pointer.value == 0
+    begin
+      String.new(pointer)
+    ensure
+      GRCommon::NativeMemory.free(pointer)
+    end
   end
 
-  def merge_extended(args : Args, hold : Int32 = 0)
-    with_error_check("merge_extended") { LibGRM.merge_extended(args.ptr, hold, Pointer(LibC::Char).null) }
+  def switch(id)
+    with_status_check("switch") { LibGRM.switch(id.to_u32) }
   end
 
-  def merge_extended(args : Args, hold : Int32, identificator : String)
-    with_error_check("merge_extended") { LibGRM.merge_extended(args.ptr, hold, identificator) }
+  def max_plot_id
+    ERROR_MUTEX.synchronize do
+      merge
+      LibGRM.max_plot_id
+    end
   end
 
-  # Low-level plot entrypoints
-  def plot(args : Args)
-    plot(args.ptr)
+  # Takes ownership of the arguments and releases them even if the block raises.
+  def self.with_args(args : LibGRM::ArgsT = args_new, &)
+    yield args
+  ensure
+    args_delete(args)
   end
 
-  def plot(args : LibGRM::ArgsT)
-    with_error_check("plot") { LibGRM.plot(args) }
+  {% for operation in [:merge, :merge_hold, :merge_named, :merge_extended, :plot, :input] %}
+    def {{ operation.id }}(args : Args, *rest, **options)
+      {{ operation.id }}(args.ptr, *rest, **options)
+    end
+  {% end %}
+
+  def merge(args : LibGRM::ArgsT? = nil)
+    with_status_check("merge") { LibGRM.merge(args || Pointer(Void).null.as(LibGRM::ArgsT)) }
+  end
+
+  def merge_hold(args : LibGRM::ArgsT? = nil)
+    with_status_check("merge_hold") { LibGRM.merge_hold(args || Pointer(Void).null.as(LibGRM::ArgsT)) }
+  end
+
+  def merge_named(args : LibGRM::ArgsT?, identificator : String)
+    with_status_check("merge_named") { LibGRM.merge_named(args || Pointer(Void).null.as(LibGRM::ArgsT), identificator) }
+  end
+
+  def merge_extended(args : LibGRM::ArgsT? = nil, hold : Int32 = 0, identificator : String? = nil)
+    name = identificator ? identificator.to_unsafe : Pointer(LibC::Char).null
+    with_status_check("merge_extended") { LibGRM.merge_extended(args || Pointer(Void).null.as(LibGRM::ArgsT), hold, name) }
+  end
+
+  def plot(args : LibGRM::ArgsT? = nil)
+    with_status_check("plot") { LibGRM.plot(args || Pointer(Void).null.as(LibGRM::ArgsT)) }
+  end
+
+  def input(args : LibGRM::ArgsT)
+    ERROR_MUTEX.synchronize { LibGRM.input(args) != 0 }
+  end
+
+  def get_box(x1, y1, x2, y2, keep_aspect_ratio : Bool = false)
+    ERROR_MUTEX.synchronize do
+      result = LibGRM.get_box(x1, y1, x2, y2, keep_aspect_ratio ? 1 : 0, out x, out y, out width, out height)
+      {x, y, width, height} unless result == 0
+    end
+  end
+
+  def is3d(x, y)
+    ERROR_MUTEX.synchronize { LibGRM.is3d(x, y) != 0 }
   end
 
   # High-level convenience helpers (Plot-based)
