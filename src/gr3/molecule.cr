@@ -6,7 +6,8 @@ module GR3
     points = components(positions)
     n = component_count(points)
     vectors = components(directions, n * 3)
-    rgb = colors ? components(colors, n * 3) : Array.new(n * 3, 1_f32)
+    channels = draw_color_size(getalphamode)
+    rgb = colors ? components(colors, n * channels) : Array.new(n * channels, 1_f32)
     drawspins(n, points, vectors, rgb, cone_radius, cylinder_radius, cone_height, cylinder_height)
   end
 
@@ -26,7 +27,11 @@ module GR3
     cutoff = -1_f32 unless molecule_has_bonds?(points, cutoff)
     set_molecule_camera(points, sizes, rotation, tilt) if set_camera
     drawmolecule(n, points, rgb, sizes, bond_radius, bond_rgb, cutoff)
-    drawspins(points, spin_vectors, rgb) if spin_vectors
+    if spin_vectors
+      channels = draw_color_size(getalphamode)
+      spin_colors = channels == 3 ? rgb : rgb.each_slice(3).flat_map { |color| color + Array.new(channels - 3, 1_f32) }.to_a
+      drawspins(points, spin_vectors, spin_colors)
+    end
   end
 
   private def components(data : Array(Array(T)), count = nil) forall T
@@ -64,7 +69,9 @@ module GR3
       BOND_NEIGHBORS.each do |offset|
         neighbors = cells[{a + offset[0], b + offset[1], c + offset[2]}]?
         next unless neighbors
-        return true if neighbors.any? { |(px, py, pz)| (px - x) ** 2 + (py - y) ** 2 + (pz - z) ** 2 <= max_distance }
+        return true if neighbors.any? do |(other_x, other_y, other_z)|
+                         (other_x - x) ** 2 + (other_y - y) ** 2 + (other_z - z) ** 2 <= max_distance
+                       end
       end
       (cells[{a, b, c}] ||= [] of Tuple(Float64, Float64, Float64)) << {x, y, z}
     end
@@ -75,8 +82,8 @@ module GR3
     axes = {0, 1, 2}.map do |axis|
       Array.new(radii.size) { |i| points[i * 3 + axis].to_f64 }.minmax
     end
-    cx, cy, cz = axes.map { |(lo, hi)| (lo + hi) / 2 }
-    extent = Math.sqrt(axes.sum { |(lo, hi)| ((hi - lo) / 2) ** 2 }) + radii.max
+    cx, cy, cz = axes.map { |(low, high)| (low + high) / 2 }
+    extent = Math.sqrt(axes.sum { |(low, high)| ((high - low) / 2) ** 2 }) + radii.max
     extent = {extent, 0.1}.max
     distance = extent / Math.sin(Math::PI / 8) * 1.2
     phi, theta = rotation * Math::PI / 180, tilt * Math::PI / 180

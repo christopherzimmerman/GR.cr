@@ -106,4 +106,23 @@ describe GR3 do
   ensure
     GR3.terminate
   end
+
+  it "uses the full color buffer for transparent mesh draws" do
+    GR3.init([GR3::IA_NUM_THREADS, 1])
+    GR3.cameralookat(0, 0, 3, 0, 0, 0, 0, 1, 0)
+    GR3.setalphamode(GR3::TRANSPARENCY_TRANSMIT)
+    expect_raises(ArgumentError, /colors/) { GR3.drawspheremesh(1, [0, 0, 0], [1, 0, 0], [0.5]) }
+    GR3.drawspheremesh(1, [0, 0, 0], [1, 0, 0, 0.5], [0.5])
+    expect_png { |path| GR3.export(path, 48, 48) }
+
+    GR3.clear
+    GR3.setalphamode(GR3::TRANSPARENCY_FILTER)
+    GR3.drawcubemesh(1, [0, 0, 0], [0, 0, 1], [0, 1, 0], [1, 1, 1, 0.5, 0.5, 0.5], [1, 1, 1])
+    GR3.drawmolecule([[0, 0, 0]], set_camera: false)
+    GR3.getalphamode.should eq(GR3::TRANSPARENCY_FILTER)
+    GR3.setlightsources(0, nil, nil)
+    GR3.getlightsources.should eq({[] of Float32, [] of Float32})
+  ensure
+    GR3.terminate
+  end
 end

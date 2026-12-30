@@ -225,18 +225,22 @@ module GR3
     positions = float_buffer(positions, n * 3, "positions")
     directions = float_buffer(directions, n * 3, "directions")
     ups = float_buffer(ups, n * 3, "ups")
-    colors = float_buffer(colors, n * 3, "colors")
     scales = float_buffer(scales, n * 3, "scales")
-    with_error_check { LibGR3.drawmesh(mesh, n, positions, directions, ups, colors, scales) }
+    with_error_check do
+      color_data = draw_color_buffer(colors, n)
+      LibGR3.drawmesh(mesh, n, positions, directions, ups, color_data, scales)
+    end
   end
 
   def drawmesh_grlike(mesh, n, positions, directions, ups, colors, scales)
     positions = float_buffer(positions, n * 3, "positions")
     directions = float_buffer(directions, n * 3, "directions")
     ups = float_buffer(ups, n * 3, "ups")
-    colors = float_buffer(colors, n * 3, "colors")
     scales = float_buffer(scales, n * 3, "scales")
-    with_error_check { LibGR3.drawmesh_grlike(mesh, n, positions, directions, ups, colors, scales) }
+    with_error_check do
+      color_data = draw_color_buffer(colors, n)
+      LibGR3.drawmesh_grlike(mesh, n, positions, directions, ups, color_data, scales)
+    end
   end
 
   def deletemesh(mesh)
@@ -246,35 +250,43 @@ module GR3
   def drawconemesh(n, positions, directions, colors, radii, lengths)
     positions = float_buffer(positions, n * 3, "positions")
     directions = float_buffer(directions, n * 3, "directions")
-    colors = float_buffer(colors, n * 3, "colors")
     radii = float_buffer(radii, n, "radii")
     lengths = float_buffer(lengths, n, "lengths")
-    with_error_check { LibGR3.drawconemesh(n, positions, directions, colors, radii, lengths) }
+    with_error_check do
+      color_data = draw_color_buffer(colors, n)
+      LibGR3.drawconemesh(n, positions, directions, color_data, radii, lengths)
+    end
   end
 
   def drawcylindermesh(n, positions, directions, colors, radii, lengths)
     positions = float_buffer(positions, n * 3, "positions")
     directions = float_buffer(directions, n * 3, "directions")
-    colors = float_buffer(colors, n * 3, "colors")
     radii = float_buffer(radii, n, "radii")
     lengths = float_buffer(lengths, n, "lengths")
-    with_error_check { LibGR3.drawcylindermesh(n, positions, directions, colors, radii, lengths) }
+    with_error_check do
+      color_data = draw_color_buffer(colors, n)
+      LibGR3.drawcylindermesh(n, positions, directions, color_data, radii, lengths)
+    end
   end
 
   def drawspheremesh(n, positions, colors, radii)
     positions = float_buffer(positions, n * 3, "positions")
-    colors = float_buffer(colors, n * 3, "colors")
     radii = float_buffer(radii, n, "radii")
-    with_error_check { LibGR3.drawspheremesh(n, positions, colors, radii) }
+    with_error_check do
+      color_data = draw_color_buffer(colors, n)
+      LibGR3.drawspheremesh(n, positions, color_data, radii)
+    end
   end
 
   def drawcubemesh(n, positions, directions, ups, colors, scales)
     positions = float_buffer(positions, n * 3, "positions")
     directions = float_buffer(directions, n * 3, "directions")
     ups = float_buffer(ups, n * 3, "ups")
-    colors = float_buffer(colors, n * 3, "colors")
     scales = float_buffer(scales, n * 3, "scales")
-    with_error_check { LibGR3.drawcubemesh(n, positions, directions, ups, colors, scales) }
+    with_error_check do
+      color_data = draw_color_buffer(colors, n)
+      LibGR3.drawcubemesh(n, positions, directions, ups, color_data, scales)
+    end
   end
 
   def cameralookat(camera_x, camera_y, camera_z, center_x, center_y, center_z,
@@ -322,6 +334,10 @@ module GR3
   end
 
   def setlightsources(num_lights, positions, colors)
+    raise ArgumentError.new("light count must be non-negative") if num_lights < 0
+    if num_lights == 0
+      return with_error_check { LibGR3.setlightsources(0, nil, nil) }
+    end
     positions = float_buffer(positions, num_lights * 3, "positions")
     colors = float_buffer(colors, num_lights * 3, "colors")
     with_error_check { LibGR3.setlightsources(num_lights, positions, colors) }
@@ -405,10 +421,14 @@ module GR3
   end
 
   def createheightmapmesh(heightmap, num_columns, num_rows)
+    heightmap = heightmap_buffer(heightmap, num_columns, num_rows)
     with_error_check { LibGR3.createheightmapmesh(heightmap, num_columns, num_rows) }
   end
 
   def drawheightmap(heightmap, num_columns, num_rows, positions, scales)
+    heightmap = heightmap_buffer(heightmap, num_columns, num_rows)
+    positions = float_buffer(positions, 3, "positions")
+    scales = float_buffer(scales, 3, "scales")
     with_error_check { LibGR3.drawheightmap(heightmap, num_columns, num_rows, positions, scales) }
   end
 
@@ -587,9 +607,9 @@ module GR3
     return if n == 0
     positions = float_buffer(positions, n * 3, "positions")
     directions = float_buffer(directions, n * 3, "directions")
-    colors = float_buffer(colors, n * 3, "colors")
     with_error_check do
-      LibGR3.drawspins(n, positions, directions, colors, cone_radius, cylinder_radius,
+      color_data = draw_color_buffer(colors, n)
+      LibGR3.drawspins(n, positions, directions, color_data, cone_radius, cylinder_radius,
         cone_height, cylinder_height)
     end
   end
@@ -600,7 +620,17 @@ module GR3
     colors = float_buffer(colors, n * 3, "colors")
     radii = float_buffer(radii, n, "radii")
     bond_color = float_buffer(bond_color, 3, "bond color")
-    with_error_check { LibGR3.drawmolecule(n, positions, colors, radii, bond_radius, bond_color, bond_delta) }
+    with_error_check do
+      # Native bond cylinders have three color components regardless of alpha mode.
+      alpha = TRANSPARENCY_OPAQUE
+      LibGR3.getalphamode(pointerof(alpha))
+      LibGR3.setalphamode(TRANSPARENCY_OPAQUE)
+      begin
+        LibGR3.drawmolecule(n, positions, colors, radii, bond_radius, bond_color, bond_delta)
+      ensure
+        LibGR3.setalphamode(alpha)
+      end
+    end
   end
 
   def drawtrianglesurface(n, triangles)
@@ -643,6 +673,31 @@ module GR3
     with_error_check { LibGR3.getclipping(xmin, xmax, ymin, ymax, zmin, zmax) }
   end
 
+  private def heightmap_buffer(values : Array(Array(T)), width, height) forall T
+    heightmap_buffer(grid_buffer(values, width, height, "heightmap"), width, height)
+  end
+
+  private def heightmap_buffer(values, width, height)
+    raise ArgumentError.new("heightmaps need at least two points per axis") unless width >= 2 && height >= 2
+    float_buffer(values, width * height, "heightmap")
+  end
+
+  private def draw_color_size(alpha_mode)
+    case alpha_mode
+    when TRANSPARENCY_TRANSMIT then 4
+    when TRANSPARENCY_FILTER   then 6
+    else                            3
+    end
+  end
+
+  # Called while the native state lock is held so the alpha mode cannot change
+  # between sizing the color buffer and submitting it.
+  private def draw_color_buffer(colors, count)
+    alpha_mode = TRANSPARENCY_OPAQUE
+    LibGR3.getalphamode(pointerof(alpha_mode))
+    float_buffer(colors, count * draw_color_size(alpha_mode), "colors")
+  end
+
   private def surface_buffers(nx, ny, x, y, z : Array(Array(T))) forall T
     surface_buffers(nx, ny, x, y, grid_buffer(z, nx, ny, "z"))
   end
@@ -674,6 +729,11 @@ module GR3
       raise ArgumentError.new("invalid mesh vertex index") unless 0 <= index < vertex_count
       index.to_i32
     end
+  end
+
+  private def float_buffer(data : Nil, count, name)
+    raise ArgumentError.new("#{name} is required") unless count == 0
+    Pointer(Float32).null
   end
 
   private def float_buffer(data : Float32*, count, name)
