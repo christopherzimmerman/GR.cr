@@ -207,7 +207,9 @@
     Overview
   </h2>
 
-  <p>Managed argument container</p>
+  <p>Owns a native GRM argument container. Strings and numeric arrays are
+copied by GRM. Inserting another <code><a href="../GRM/Args.html">Args</a></code> transfers ownership of its native
+container to the parent and invalidates the original Crystal handle.</p>
 
 
 
@@ -234,7 +236,7 @@
   </h2>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L5" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L7" target="_blank">
         grm/args.cr
       </a>
     
@@ -274,6 +276,8 @@
       <li class="entry-summary">
         <a href="#new%28%2A%2Aargs%29-class-method" class="signature"><strong>.new</strong>(**args)</a>
         
+          <div class="summary"><p>Creates a container from native GRM keys and Crystal values.</p></div>
+        
       </li>
     
   </ul>
@@ -312,6 +316,8 @@
       <li class="entry-summary">
         <a href="#delete-instance-method" class="signature"><strong>#delete</strong></a>
         
+          <div class="summary"><p>Releases the native container and any children it owns.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -327,10 +333,14 @@
       <li class="entry-summary">
         <a href="#ptr%3ALibGRM%3A%3AArgsT-instance-method" class="signature"><strong>#ptr</strong> : LibGRM::ArgsT</a>
         
+          <div class="summary"><p>Borrows the underlying native pointer.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#push%28key%3AString%2Cvalues%3AArray%28Array%28T%29%29%29forallT-instance-method" class="signature"><strong>#push</strong>(key : String, values : Array(Array(T))) forall T</a>
+        
+          <div class="summary"><p>Stores a rectangular numeric matrix as a flat array and writes its dimensions as <code>[columns, rows]</code> under <code>&quot;&lt;key&gt;_dims&quot;</code>.</p></div>
         
       </li>
     
@@ -357,6 +367,8 @@
       <li class="entry-summary">
         <a href="#push%28key%3AString%2Cvalue%3AArgs%29-instance-method" class="signature"><strong>#push</strong>(key : String, value : Args)</a>
         
+          <div class="summary"><p>Transfers a child container to this container.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -376,6 +388,8 @@
     
       <li class="entry-summary">
         <a href="#push%28key%3AString%2Cvalues%3AArray%28Args%29%29-instance-method" class="signature"><strong>#push</strong>(key : String, values : Array(Args))</a>
+        
+          <div class="summary"><p>Transfers distinct child containers to this container as a native argument array, for example under the <code>subplots</code> or <code>series</code> key.</p></div>
         
       </li>
     
@@ -439,7 +453,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L54" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L68" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -455,7 +469,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L62" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L76" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -471,7 +485,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L41" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L45" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -484,10 +498,21 @@
         <a class="method-permalink" href="#new%28%2A%2Aargs%29-class-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Creates a container from native GRM keys and Crystal values.</p>
+<pre><code class="language-crystal">args <span class="o">=</span> <span class="t">GRM</span><span class="t">::</span><span class="t">Args</span>.new(kind: <span class="s">&quot;line&quot;</span>, x: [<span class="n">1.0</span>, <span class="n">2.0</span>], y: [<span class="n">2.0</span>, <span class="n">4.0</span>])
+<span class="k">begin</span>
+  <span class="t">GRM</span>.plot(args)
+<span class="k">ensure</span>
+  args.delete
+<span class="k">end</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L46" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L60" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -519,7 +544,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L92" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L108" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -535,7 +560,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L80" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L96" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -551,7 +576,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L88" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L104" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -564,10 +589,16 @@
         <a class="method-permalink" href="#delete-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Releases the native container and any children it owns. Repeated
+calls after deleting or transferring it are harmless.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L70" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L86" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -583,7 +614,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L7" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L9" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -599,7 +630,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L76" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L92" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -612,10 +643,16 @@
         <a class="method-permalink" href="#ptr%3ALibGRM%3A%3AArgsT-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Borrows the underlying native pointer. The pointer becomes invalid
+when its native owner deletes the container.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L9" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L13" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -628,10 +665,16 @@
         <a class="method-permalink" href="#push%28key%3AString%2Cvalues%3AArray%28Array%28T%29%29%29forallT-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Stores a rectangular numeric matrix as a flat array and writes its
+dimensions as <code>[columns, rows]</code> under <code>&quot;&lt;key&gt;_dims&quot;</code>.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L146" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L168" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -647,7 +690,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L96" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L112" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -663,7 +706,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L100" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L116" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -679,7 +722,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L104" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L120" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -695,7 +738,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L108" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L124" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -708,10 +751,16 @@
         <a class="method-permalink" href="#push%28key%3AString%2Cvalue%3AArgs%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Transfers a child container to this container. Use the parent to
+manage its lifetime from this point on.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L112" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L130" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -727,7 +776,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L118" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L136" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -743,7 +792,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L124" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L142" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -759,7 +808,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L130" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L148" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -772,10 +821,16 @@
         <a class="method-permalink" href="#push%28key%3AString%2Cvalues%3AArray%28Args%29%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Transfers distinct child containers to this container as a native
+argument array, for example under the <code>subplots</code> or <code>series</code> key.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L136" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L156" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -791,7 +846,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L84" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L100" target="_blank">View source</a>]
         
       </div>
     </div>

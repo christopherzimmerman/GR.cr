@@ -196,6 +196,19 @@
 
 
 
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Creates and renders plots with GRM. Use <code><a href="GRM/Plot.html">Plot</a></code> for one subplot,
+<code><a href="GRM/Figure.html">Figure</a></code> for a grid of subplots, or <code><a href="GRM/Args.html">Args</a></code> to pass native GRM keys
+directly.</p>
+
 
 
 
@@ -235,35 +248,35 @@
   </h2>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L9" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L12" target="_blank">
         grm.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L3" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/args.cr#L3" target="_blank">
         grm/args.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L3" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L3" target="_blank">
         grm/figure.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/libgrm.cr#L1" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/libgrm.cr#L1" target="_blank">
         grm/libgrm.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/plot.cr#L4" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/plot.cr#L4" target="_blank">
         grm/plot.cr
       </a>
     
@@ -379,15 +392,21 @@
       <li class="entry-summary">
         <a href="#dump_html%28plot_id%29-instance-method" class="signature"><strong>#dump_html</strong>(plot_id)</a>
         
+          <div class="summary"><p>Returns the native HTML buffer.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#dump_json_str-instance-method" class="signature"><strong>#dump_json_str</strong></a>
         
+          <div class="summary"><p>Returns the native GRM serialization buffer.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#export%28path%2Cexport_xml%3ABool%29-instance-method" class="signature"><strong>#export</strong>(path, export_xml : Bool)</a>
+        
+          <div class="summary"><p>Writes the active figure using the format selected by the filename.</p></div>
         
       </li>
     
@@ -399,6 +418,8 @@
       <li class="entry-summary">
         <a href="#finalize-instance-method" class="signature"><strong>#finalize</strong></a>
         
+          <div class="summary"><p>Releases the native GRM context and its plot state.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -408,6 +429,8 @@
     
       <li class="entry-summary">
         <a href="#graphics_tree-instance-method" class="signature"><strong>#graphics_tree</strong></a>
+        
+          <div class="summary"><p>Returns the native graphics tree and its data context as XML.</p></div>
         
       </li>
     
@@ -433,6 +456,8 @@
     
       <li class="entry-summary">
         <a href="#html%28plot_id%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#html</strong>(plot_id : String | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Returns an HTML fragment for the active figure.</p></div>
         
       </li>
     
@@ -463,6 +488,8 @@
     
       <li class="entry-summary">
         <a href="#json-instance-method" class="signature"><strong>#json</strong></a>
+        
+          <div class="summary"><p>Serializes the active figure as JSON.</p></div>
         
       </li>
     
@@ -539,7 +566,7 @@
       <li class="entry-summary">
         <a href="#plot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%7CNil%3Dnil%2Ckind%3AString%3D%22line%22%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#plot</strong>(x : Array(Number), y : Array(Number), z : Array(Number) | Nil = <span class="n">nil</span>, kind : String = <span class="s">&quot;line&quot;</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
         
-          <div class="summary"><p>High-level convenience helpers (Plot-based)</p></div>
+          <div class="summary"><p>High-level convenience helpers (Plot-based) Draws matching coordinate arrays and returns the native success code.</p></div>
         
       </li>
     
@@ -550,6 +577,8 @@
     
       <li class="entry-summary">
         <a href="#plot%28y%3AArray%28Number%29%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#plot</strong>(y : Array(Number), **options)</a>
+        
+          <div class="summary"><p>Draws y values at consecutive x coordinates starting at 1.</p></div>
         
       </li>
     
@@ -623,6 +652,8 @@
       <li class="entry-summary">
         <a href="#shade%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#shade</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
         
+          <div class="summary"><p>Draws a Cartesian point-density plot.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -647,6 +678,8 @@
     
       <li class="entry-summary">
         <a href="#switch%28id%29-instance-method" class="signature"><strong>#switch</strong>(id)</a>
+        
+          <div class="summary"><p>Activates the figure identified by a nonnegative ID.</p></div>
         
       </li>
     
@@ -726,7 +759,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L178" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L199" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -756,7 +789,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L51" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L54" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -778,7 +811,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L39" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L42" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -794,7 +827,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L45" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L48" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -810,7 +843,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L284" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L309" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -826,7 +859,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L292" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L317" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -842,7 +875,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L19" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L22" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -858,7 +891,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L66" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L69" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -874,7 +907,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L362" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L387" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -890,7 +923,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L355" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L380" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -903,10 +936,16 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#dump_html%28plot_id%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns the native HTML buffer. Use <code><a href="GRM.html#html%28plot_id%3AString%7CNil%3Dnil%29-instance-method">#html</a></code> for a managed string.
+Nonempty buffers must be released with the C runtime used by GRM.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L111" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L121" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -919,10 +958,17 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#dump_json_str-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns the native GRM serialization buffer. Use <code><a href="GRM.html#json-instance-method">#json</a></code> for a managed
+string with standard JSON number syntax. Nonempty buffers must be
+released with the C runtime used by GRM.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L118" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L131" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -935,10 +981,17 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#export%28path%2Cexport_xml%3ABool%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Writes the active figure using the format selected by the filename.
+Set <code>export_xml</code> to attach the graphics tree where the native format
+supports it.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L100" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L108" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -954,7 +1007,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L104" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L112" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -967,10 +1020,16 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#finalize-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Releases the native GRM context and its plot state. Crystal <code><a href="GRM/Plot.html">Plot</a></code>
+and <code><a href="GRM/Figure.html">Figure</a></code> objects can still rebuild that state from their data.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L88" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -986,7 +1045,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L219" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L240" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -999,10 +1058,15 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#graphics_tree-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns the native graphics tree and its data context as XML.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L146" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L165" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1018,7 +1082,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L381" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L406" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1034,7 +1098,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L388" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L413" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1050,7 +1114,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L312" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L337" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1066,7 +1130,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L320" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L345" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1079,10 +1143,17 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#html%28plot_id%3AString%7CNil%3Dnil%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns an HTML fragment for the active figure. The embedding page
+must provide JSTerm. Use a distinct <code>plot_id</code> for each fragment on the
+same page. IDs accept letters, digits, underscores, and hyphens.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L125" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L141" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1098,7 +1169,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L393" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L418" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1114,7 +1185,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L215" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L236" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1130,7 +1201,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1146,7 +1217,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L226" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L247" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1162,7 +1233,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L398" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L423" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1175,10 +1246,16 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#json-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Serializes the active figure as JSON. Nonfinite numeric values become
+JSON <code>null</code>.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L132" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L150" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1194,7 +1271,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L170" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L191" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1210,7 +1287,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L190" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L211" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1226,7 +1303,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1242,7 +1319,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L206" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L227" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1258,7 +1335,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1274,7 +1351,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L198" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L219" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1290,7 +1367,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1306,7 +1383,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L202" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L223" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1322,7 +1399,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1338,7 +1415,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L417" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L444" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1354,7 +1431,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L417" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L444" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1370,7 +1447,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L452" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L479" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1386,7 +1463,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L460" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L487" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1402,7 +1479,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L436" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L463" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1417,13 +1494,16 @@ to the last plot operation and may still be set during cleanup.</p>
       
         <div class="doc">
           
-          <p>High-level convenience helpers (Plot-based)</p>
+          <p>High-level convenience helpers (Plot-based)
+Draws matching coordinate arrays and returns the native success code.
+Omitted <code>kind</code> selects a line plot. Extra keyword arguments use native
+GRM key names.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L231" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L255" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1439,7 +1519,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L211" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L232" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1452,10 +1532,15 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#plot%28y%3AArray%28Number%29%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws y values at consecutive x coordinates starting at 1.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L263" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L288" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1471,7 +1556,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1487,7 +1572,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L329" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L354" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1503,7 +1588,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L375" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L400" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1519,7 +1604,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L417" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L444" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1535,7 +1620,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L432" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L459" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1551,7 +1636,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L456" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L483" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1567,7 +1652,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L369" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L394" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1583,7 +1668,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L77" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L80" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1599,7 +1684,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L70" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L73" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1615,7 +1700,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L464" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L491" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1631,7 +1716,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L276" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L301" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1647,7 +1732,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L338" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L363" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1668,7 +1753,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L412" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L439" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1681,10 +1766,16 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#shade%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a Cartesian point-density plot. Use native <code>x_bins</code> and <code>y_bins</code>
+options to set the raster dimensions.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L406" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L433" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1700,7 +1791,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L296" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L321" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1716,7 +1807,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L304" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L329" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1732,7 +1823,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L440" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L467" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1748,7 +1839,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L347" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L372" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1761,10 +1852,16 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#switch%28id%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Activates the figure identified by a nonnegative ID. GRM creates
+the figure if it does not yet exist.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L163" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L184" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1780,7 +1877,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L444" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L471" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1796,7 +1893,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L425" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L452" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1812,7 +1909,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L448" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L475" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1828,7 +1925,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L425" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L452" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1844,7 +1941,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L84" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L87" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1860,7 +1957,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L468" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L495" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1876,7 +1973,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L417" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L444" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1892,7 +1989,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L29" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm.cr#L32" target="_blank">View source</a>]
         
       </div>
     </div>

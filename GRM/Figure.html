@@ -234,7 +234,7 @@
   </h2>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L5" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L5" target="_blank">
         grm/figure.cr
       </a>
     
@@ -259,10 +259,14 @@
       <li class="entry-summary">
         <a href="#new%28plot_id%3AInt32%2C%2A%2Ccolumns%3AInt32%3D1%29-class-method" class="signature"><strong>.new</strong>(plot_id : Int32, *, columns : Int32 = <span class="n">1</span>)</a>
         
+          <div class="summary"><p>Creates a figure that uses the given GRM figure ID.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#new%28%2A%2Ccolumns%3AInt32%3D1%29-class-method" class="signature"><strong>.new</strong>(*, columns : Int32 = <span class="n">1</span>)</a>
+        
+          <div class="summary"><p>Creates a figure with an automatically assigned ID and the given number of subplot columns.</p></div>
         
       </li>
     
@@ -287,15 +291,21 @@
       <li class="entry-summary">
         <a href="#add_plot%28%26%3APlot-%3EPlot%29-instance-method" class="signature"><strong>#add_plot</strong>(& : Plot -> Plot)</a>
         
+          <div class="summary"><p>Yields a new plot and adds the plot returned by the block.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#add_plot%28plot%3APlot%29-instance-method" class="signature"><strong>#add_plot</strong>(plot : Plot)</a>
         
+          <div class="summary"><p>Adds the subplot at the next position in row-major order.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#clear-instance-method" class="signature"><strong>#clear</strong></a>
+        
+          <div class="summary"><p>Removes the subplots so the figure can be populated again.</p></div>
         
       </li>
     
@@ -307,42 +317,56 @@
       <li class="entry-summary">
         <a href="#save%28path%3AString%7CPath%2C%2A%2Cexport_xml%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#save</strong>(path : String | Path, *, export_xml : Bool = <span class="n">false</span>)</a>
         
+          <div class="summary"><p>Writes the figure to an image or document.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#show-instance-method" class="signature"><strong>#show</strong></a>
+        
+          <div class="summary"><p>Draws the subplots together on the current workstation.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#size%28width%3AInt32%2Cheight%3AInt32%29-instance-method" class="signature"><strong>#size</strong>(width : Int32, height : Int32)</a>
         
+          <div class="summary"><p>Sets the figure width and height in pixels.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#title%28text%3AString%29-instance-method" class="signature"><strong>#title</strong>(text : String)</a>
         
-          <div class="summary"><p>Default labels for the plots in this figure, replaced by subsequent calls.</p></div>
+          <div class="summary"><p>Overrides the title in every subplot.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#to_html%28id%3AString%7CNil%3Dnil%29%3AString-instance-method" class="signature"><strong>#to_html</strong>(id : String | Nil = <span class="n">nil</span>) : String</a>
         
+          <div class="summary"><p>Returns a JSTerm HTML fragment for these subplots.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#to_json%3AString-instance-method" class="signature"><strong>#to_json</strong> : String</a>
+        
+          <div class="summary"><p>Serializes the current subplot data and options as JSON.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#xlabel%28text%3AString%29-instance-method" class="signature"><strong>#xlabel</strong>(text : String)</a>
         
+          <div class="summary"><p>Overrides the x-axis label in every subplot.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#ylabel%28text%3AString%29-instance-method" class="signature"><strong>#ylabel</strong>(text : String)</a>
+        
+          <div class="summary"><p>Overrides the y-axis label in every subplot.</p></div>
         
       </li>
     
@@ -398,10 +422,16 @@
         <a class="method-permalink" href="#new%28plot_id%3AInt32%2C%2A%2Ccolumns%3AInt32%3D1%29-class-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Creates a figure that uses the given GRM figure ID. Use a distinct
+ID to keep this figure separate from other active figures.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L26" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L30" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -414,10 +444,16 @@
         <a class="method-permalink" href="#new%28%2A%2Ccolumns%3AInt32%3D1%29-class-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Creates a figure with an automatically assigned ID and the given
+number of subplot columns.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L17" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L19" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -446,10 +482,15 @@
         <a class="method-permalink" href="#add_plot%28%26%3APlot-%3EPlot%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Yields a new plot and adds the plot returned by the block.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L36" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L41" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -462,10 +503,16 @@
         <a class="method-permalink" href="#add_plot%28plot%3APlot%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Adds the subplot at the next position in row-major order.
+The figure uses the current plot settings each time it renders.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L40" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L47" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -478,10 +525,15 @@
         <a class="method-permalink" href="#clear-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Removes the subplots so the figure can be populated again.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L96" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L115" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -497,7 +549,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L8" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L8" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -510,10 +562,17 @@
         <a class="method-permalink" href="#save%28path%3AString%7CPath%2C%2A%2Cexport_xml%3ABool%3Dfalse%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Writes the figure to an image or document. The filename extension
+selects the format. <code>export_xml</code> embeds the GRM graphics tree in
+supported formats such as SVG.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L52" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L63" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -526,10 +585,15 @@
         <a class="method-permalink" href="#show-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws the subplots together on the current workstation.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L45" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L53" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -542,10 +606,15 @@
         <a class="method-permalink" href="#size%28width%3AInt32%2Cheight%3AInt32%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Sets the figure width and height in pixels.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L78" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -560,13 +629,14 @@
       
         <div class="doc">
           
-          <p>Default labels for the plots in this figure, replaced by subsequent calls.</p>
+          <p>Overrides the title in every subplot. Set titles on the individual
+plots to give each subplot its own title.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L63" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L75" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -579,10 +649,16 @@
         <a class="method-permalink" href="#to_html%28id%3AString%7CNil%3Dnil%29%3AString-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns a JSTerm HTML fragment for these subplots. See <code><a href="../GRM.html#html%28plot_id%3AString%7CNil%3Dnil%29-instance-method">GRM.html</a></code>
+for the embedding requirements.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L84" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L101" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -595,10 +671,15 @@
         <a class="method-permalink" href="#to_json%3AString-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Serializes the current subplot data and options as JSON.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L90" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L108" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -611,10 +692,15 @@
         <a class="method-permalink" href="#xlabel%28text%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Overrides the x-axis label in every subplot.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L68" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L81" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -627,10 +713,15 @@
         <a class="method-permalink" href="#ylabel%28text%3AString%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Overrides the y-axis label in every subplot.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L73" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/grm/figure.cr#L87" target="_blank">View source</a>]
         
       </div>
     </div>

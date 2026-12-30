@@ -196,6 +196,19 @@
 
 
 
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Builds and renders 3D scenes. The draw list holds instances of GR3
+meshes until <code><a href="GR3.html#clear-instance-method">#clear</a></code> or <code><a href="GR3.html#terminate-instance-method">#terminate</a></code>. Use <code><a href="GR3.html#export%28filename%2Cwidth%2Cheight%29-instance-method">#export</a></code> to render the list
+to a file or <code><a href="GR3.html#getimage%28width%2Cheight%2Cuse_alpha%2Cpixels%29-instance-method">#getimage</a></code> to read the rendered pixels.</p>
+
 
 
 
@@ -249,35 +262,35 @@
   </h2>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L9" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L12" target="_blank">
         gr3.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/atoms.cr#L1" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/atoms.cr#L1" target="_blank">
         gr3/atoms.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/libgr3.cr#L1" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/libgr3.cr#L1" target="_blank">
         gr3/libgr3.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/molecule.cr#L3" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/molecule.cr#L3" target="_blank">
         gr3/molecule.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L4" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L4" target="_blank">
         gr3/voxels.cr
       </a>
     
@@ -572,6 +585,8 @@
       <li class="entry-summary">
         <a href="#clear-instance-method" class="signature"><strong>#clear</strong></a>
         
+          <div class="summary"><p>Removes all objects from the draw list.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -581,6 +596,8 @@
     
       <li class="entry-summary">
         <a href="#createindexedmesh%28number_of_vertices%2Cvertices%2Cnormals%2Ccolors%2Cnumber_of_indices%2Cindices%29-instance-method" class="signature"><strong>#createindexedmesh</strong>(number_of_vertices, vertices, normals, colors, number_of_indices, indices)</a>
+        
+          <div class="summary"><p>Creates a mesh from vertex attributes and zero-based triangle indices.</p></div>
         
       </li>
     
@@ -609,10 +626,14 @@
       <li class="entry-summary">
         <a href="#createisosurfacemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#createisosurfacemesh</strong>(grid : Array(Array(Array(T))), isolevel = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
         
+          <div class="summary"><p>Creates an isosurface mesh from <code>grid[x][y][z]</code>.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#createmesh%28n%2Cvertices%2Cnormals%2Ccolors%29-instance-method" class="signature"><strong>#createmesh</strong>(n, vertices, normals, colors)</a>
+        
+          <div class="summary"><p>Creates a mesh from <code>n</code> vertices.</p></div>
         
       </li>
     
@@ -633,7 +654,7 @@
       <li class="entry-summary">
         <a href="#createslicemeshes%28grid%3AArray%28Array%28Array%28T%29%29%29%2C%2A%2Cx%3ANumber%7CNil%3Dnil%2Cy%3ANumber%7CNil%3Dnil%2Cz%3ANumber%7CNil%3Dnil%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#createslicemeshes</strong>(grid : Array(Array(Array(T))), *, x : Number | Nil = <span class="n">nil</span>, y : Number | Nil = <span class="n">nil</span>, z : Number | Nil = <span class="n">nil</span>, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
         
-          <div class="summary"><p>With no positions, creates all three midpoint slices.</p></div>
+          <div class="summary"><p>Returns <code>{x_mesh, y_mesh, z_mesh}</code>, using <code>nil</code> for unrequested slices.</p></div>
         
       </li>
     
@@ -690,6 +711,8 @@
       <li class="entry-summary">
         <a href="#deletemesh%28mesh%29-instance-method" class="signature"><strong>#deletemesh</strong>(mesh)</a>
         
+          <div class="summary"><p>Releases the caller's reference to a mesh.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -720,6 +743,8 @@
       <li class="entry-summary">
         <a href="#drawmesh%28mesh%2Cn%2Cpositions%2Cdirections%2Cups%2Ccolors%2Cscales%29-instance-method" class="signature"><strong>#drawmesh</strong>(mesh, n, positions, directions, ups, colors, scales)</a>
         
+          <div class="summary"><p>Adds <code>n</code> instances of a mesh.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -741,6 +766,8 @@
     
       <li class="entry-summary">
         <a href="#drawslicemeshes%28grid%3AArray%28Array%28Array%28T%29%29%29%2C%2A%2Cx%3ANumber%7CNil%3Dnil%2Cy%3ANumber%7CNil%3Dnil%2Cz%3ANumber%7CNil%3Dnil%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method" class="signature"><strong>#drawslicemeshes</strong>(grid : Array(Array(Array(T))), *, x : Number | Nil = <span class="n">nil</span>, y : Number | Nil = <span class="n">nil</span>, z : Number | Nil = <span class="n">nil</span>, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T</a>
+        
+          <div class="summary"><p>Adds slices to the draw list and releases their temporary mesh IDs.</p></div>
         
       </li>
     
@@ -807,6 +834,8 @@
       <li class="entry-summary">
         <a href="#export%28filename%2Cwidth%2Cheight%29-instance-method" class="signature"><strong>#export</strong>(filename, width, height)</a>
         
+          <div class="summary"><p>Renders the draw list to a file.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -832,6 +861,8 @@
       <li class="entry-summary">
         <a href="#getcameraprojectionparameters-instance-method" class="signature"><strong>#getcameraprojectionparameters</strong></a>
         
+          <div class="summary"><p>Returns <code>{vertical_field_of_view, near_plane, far_plane}</code>.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -852,6 +883,8 @@
       <li class="entry-summary">
         <a href="#geterror%28clear%3ABool%3Dtrue%29-instance-method" class="signature"><strong>#geterror</strong>(clear : Bool = <span class="n">true</span>)</a>
         
+          <div class="summary"><p>Returns <code>{code, line, file}</code> for the most recent native error.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -866,6 +899,8 @@
     
       <li class="entry-summary">
         <a href="#getimage%28width%2Cheight%2Cuse_alpha%3Dtrue%29-instance-method" class="signature"><strong>#getimage</strong>(width, height, use_alpha = <span class="n">true</span>)</a>
+        
+          <div class="summary"><p>Renders the current draw list into a byte slice.</p></div>
         
       </li>
     
@@ -886,6 +921,8 @@
     
       <li class="entry-summary">
         <a href="#getlightsources%28max_num_lights%3D16%29-instance-method" class="signature"><strong>#getlightsources</strong>(max_num_lights = <span class="n">16</span>)</a>
+        
+          <div class="summary"><p>Returns <code>{directions, colors}</code> for up to the requested number of lights.</p></div>
         
       </li>
     
@@ -912,6 +949,8 @@
       <li class="entry-summary">
         <a href="#getviewmatrix-instance-method" class="signature"><strong>#getviewmatrix</strong></a>
         
+          <div class="summary"><p>Returns the column-major 4 by 4 view matrix as a flat static array.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -923,6 +962,8 @@
     
       <li class="entry-summary">
         <a href="#init%28attributes%29-instance-method" class="signature"><strong>#init</strong>(attributes)</a>
+        
+          <div class="summary"><p>Initializes GR3 with a flat list of attribute/value pairs.</p></div>
         
       </li>
     
@@ -1041,6 +1082,8 @@
       <li class="entry-summary">
         <a href="#terminate-instance-method" class="signature"><strong>#terminate</strong></a>
         
+          <div class="summary"><p>Releases the GR3 context, including its draw list and native meshes.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -1050,6 +1093,8 @@
     
       <li class="entry-summary">
         <a href="#triangulate%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#triangulate</strong>(grid : Array(Array(Array(T))), isolevel = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
+        
+          <div class="summary"><p>Returns the isosurface triangles and their vertex normals as native struct values copied into a Crystal array.</p></div>
         
       </li>
     
@@ -1154,7 +1199,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L292" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L316" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1170,7 +1215,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L82" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L85" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1183,10 +1228,16 @@
         <a class="method-permalink" href="#clear-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Removes all objects from the draw list. Meshes still owned by the
+caller can be reused.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L150" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L160" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1202,7 +1253,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L423" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L454" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1215,10 +1266,16 @@
         <a class="method-permalink" href="#createindexedmesh%28number_of_vertices%2Cvertices%2Cnormals%2Ccolors%2Cnumber_of_indices%2Cindices%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Creates a mesh from vertex attributes and zero-based triangle indices.
+Each consecutive triple of indices describes one triangle.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L197" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L214" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1239,7 +1296,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L210" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L227" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1255,7 +1312,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L220" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L237" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1271,7 +1328,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L498" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L529" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1287,7 +1344,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L74" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L81" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1300,10 +1357,20 @@
         <a class="method-permalink" href="#createisosurfacemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Creates an isosurface mesh from <code>grid[x][y][z]</code>. The grid needs at
+least two samples along each axis. Floating-point samples and levels
+are scaled from <code>0.0..1.0</code>. Integer samples and levels use UInt16 units.</p>
+<p><code>step</code> and <code>offset</code> are xyz vectors for voxel spacing and grid origin.
+When both are omitted, the grid spans -1 to 1 on each axis. Call
+<code><a href="GR3.html#deletemesh%28mesh%29-instance-method">#deletemesh</a></code> when you no longer need the returned mesh ID.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L69" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L76" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1316,10 +1383,17 @@
         <a class="method-permalink" href="#createmesh%28n%2Cvertices%2Cnormals%2Ccolors%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Creates a mesh from <code>n</code> vertices. Positions, normals, and RGB colors
+each contain three components per vertex. Call <code><a href="GR3.html#deletemesh%28mesh%29-instance-method">#deletemesh</a></code> when
+you no longer need the returned mesh ID.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L190" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1340,7 +1414,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L179" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L191" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1361,7 +1435,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L186" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L198" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1376,14 +1450,16 @@
       
         <div class="doc">
           
-          <p>With no positions, creates all three midpoint slices. Otherwise creates
-only the requested slices. The caller owns the returned mesh IDs.</p>
+          <p>Returns <code>{x_mesh, y_mesh, z_mesh}</code>, using <code>nil</code> for unrequested slices.
+Each position is a fraction of the grid along its axis, clamped to
+<code>0.0..1.0</code>. With all positions omitted, creates three midpoint slices.
+Release each returned mesh ID with <code><a href="GR3.html#deletemesh%28mesh%29-instance-method">#deletemesh</a></code>.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L143" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L155" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1399,7 +1475,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L446" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L477" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1415,7 +1491,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L439" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L470" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1431,7 +1507,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L435" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L466" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1447,7 +1523,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L596" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L627" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1463,7 +1539,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L532" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L563" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1479,7 +1555,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L133" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1495,7 +1571,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L543" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L574" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1511,7 +1587,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L133" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1527,7 +1603,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L554" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L585" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1543,7 +1619,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L133" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1556,10 +1632,16 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
         <a class="method-permalink" href="#deletemesh%28mesh%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Releases the caller's reference to a mesh. Instances already in the
+draw list retain their references until <code><a href="GR3.html#clear-instance-method">#clear</a></code> or <code><a href="GR3.html#terminate-instance-method">#terminate</a></code>.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L246" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L270" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1575,7 +1657,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L250" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L274" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1591,7 +1673,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L281" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L305" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1607,7 +1689,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L261" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L285" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1623,7 +1705,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L428" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L459" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1639,7 +1721,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L174" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L186" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1652,10 +1734,19 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
         <a class="method-permalink" href="#drawmesh%28mesh%2Cn%2Cpositions%2Cdirections%2Cups%2Ccolors%2Cscales%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Adds <code>n</code> instances of a mesh. Each instance has an xyz position,
+forward direction, up direction, and scale. Its color is RGB in
+<code><a href="GR3.html#TRANSPARENCY_OPAQUE">TRANSPARENCY_OPAQUE</a></code> mode, RGB plus one alpha value in
+<code><a href="GR3.html#TRANSPARENCY_TRANSMIT">TRANSPARENCY_TRANSMIT</a></code> mode, or RGB plus three alpha values in
+<code><a href="GR3.html#TRANSPARENCY_FILTER">TRANSPARENCY_FILTER</a></code> mode.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L224" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L246" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1671,7 +1762,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L235" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L257" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1687,7 +1778,7 @@ only the requested slices. The caller owns the returned mesh IDs.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L617" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L648" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1709,7 +1800,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/molecule.cr#L16" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/molecule.cr#L16" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1722,10 +1813,17 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#drawslicemeshes%28grid%3AArray%28Array%28Array%28T%29%29%29%2C%2A%2Cx%3ANumber%7CNil%3Dnil%2Cy%3ANumber%7CNil%3Dnil%2Cz%3ANumber%7CNil%3Dnil%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Adds slices to the draw list and releases their temporary mesh IDs.
+The x, y and z positions are fractions of the grid along each axis.
+With all positions omitted, draws the three midpoint slices.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L159" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L174" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1741,7 +1839,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L272" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L296" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1757,7 +1855,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L605" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L636" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1773,7 +1871,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/molecule.cr#L4" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/molecule.cr#L4" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1789,7 +1887,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L453" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L484" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1805,7 +1903,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L636" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L667" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1821,7 +1919,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L589" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L620" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1837,7 +1935,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L565" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L596" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1853,7 +1951,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L133" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1869,7 +1967,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L573" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L604" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1885,7 +1983,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L133" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1901,7 +1999,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L581" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L612" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1917,7 +2015,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L133" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1930,10 +2028,16 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#export%28filename%2Cwidth%2Cheight%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Renders the draw list to a file. The filename extension selects the
+format, and the width and height are in pixels.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L368" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L398" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1949,7 +2053,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L121" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L127" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1965,7 +2069,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L654" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L685" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1981,7 +2085,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L648" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L679" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1997,7 +2101,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L310" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L336" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2010,10 +2114,16 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#getcameraprojectionparameters-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns <code>{vertical_field_of_view, near_plane, far_plane}</code>. The field
+of view is in degrees.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L304" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L330" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2029,7 +2139,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L672" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L703" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2045,7 +2155,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L666" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L697" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2061,7 +2171,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L134" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L142" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2074,10 +2184,16 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#geterror%28clear%3ABool%3Dtrue%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns <code>{code, line, file}</code> for the most recent native error.
+Use <code>clear: false</code> to inspect it without clearing it.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L125" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L133" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2093,7 +2209,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L138" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L146" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2109,7 +2225,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L162" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L172" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2122,10 +2238,16 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#getimage%28width%2Cheight%2Cuse_alpha%3Dtrue%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Renders the current draw list into a byte slice. Each pixel is RGB
+when <code>use_alpha</code> is false and RGBA when it is true.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L166" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L178" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2141,7 +2263,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L356" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L384" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2157,7 +2279,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L350" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L378" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2173,7 +2295,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L332" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L360" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2186,10 +2308,16 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#getlightsources%28max_num_lights%3D16%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns <code>{directions, colors}</code> for up to the requested number of lights.
+Both arrays are flat with three components per light.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L322" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L350" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2205,7 +2333,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L397" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L427" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2221,7 +2349,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L142" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L150" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2237,7 +2365,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L474" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L505" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2253,7 +2381,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L415" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L446" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2266,10 +2394,15 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#getviewmatrix-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns the column-major 4 by 4 view matrix as a flat static array.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L409" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L440" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2290,7 +2423,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L102" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L105" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2303,10 +2436,16 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#init%28attributes%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Initializes GR3 with a flat list of attribute/value pairs. An explicit
+<code><a href="GR3.html#IA_END_OF_LIST">IA_END_OF_LIST</a></code> terminator is optional for Crystal arrays.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L106" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L111" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2322,7 +2461,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L509" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L540" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2343,7 +2482,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L108" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L118" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2359,7 +2498,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L372" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L402" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2375,7 +2514,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L393" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L423" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2391,7 +2530,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L387" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L417" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2407,7 +2546,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L658" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L689" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2423,7 +2562,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L318" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L344" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2439,7 +2578,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L300" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L324" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2455,7 +2594,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L662" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L693" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2471,7 +2610,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L360" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L388" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2487,7 +2626,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L314" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L340" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2503,7 +2642,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L346" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L374" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2519,7 +2658,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L336" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L364" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2535,7 +2674,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L146" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L154" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2551,7 +2690,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L383" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L413" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2567,7 +2706,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L405" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L435" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2583,7 +2722,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L401" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L431" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2599,7 +2738,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L364" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L392" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2615,7 +2754,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L470" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L501" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2631,7 +2770,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L419" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L450" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2647,7 +2786,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L461" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L492" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2663,7 +2802,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L457" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L488" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2676,10 +2815,15 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#terminate-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Releases the GR3 context, including its draw list and native meshes.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L117" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L123" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2695,7 +2839,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L478" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L509" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2708,10 +2852,17 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
         <a class="method-permalink" href="#triangulate%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns the isosurface triangles and their vertex normals as native
+struct values copied into a Crystal array. The input grid, level,
+spacing, and origin have the same meaning as in <code><a href="GR3.html#createisosurfacemesh%28data%2Cisolevel%2Cdim_x%2Cdim_y%2Cdim_z%2Cstride_x%2Cstride_y%2Cstride_z%2Cstep_x%2Cstep_y%2Cstep_z%2Coffset_x%2Coffset_y%2Coffset_z%29-instance-method">#createisosurfacemesh</a></code>.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L78" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L88" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2727,7 +2878,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L488" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L519" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2748,7 +2899,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L91" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L101" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2764,7 +2915,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L154" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L164" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2780,7 +2931,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L158" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L168" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2796,7 +2947,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L640" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L671" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2817,7 +2968,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L114" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3/voxels.cr#L124" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2833,7 +2984,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L644" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L675" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2849,7 +3000,7 @@ flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L93" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr3.cr#L96" target="_blank">View source</a>]
         
       </div>
     </div>

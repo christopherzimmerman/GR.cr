@@ -205,7 +205,9 @@
     Overview
   </h2>
 
-  <p>Public constants from gr.h (GR 0.73.29).</p>
+  <p>Draws with GR using the current GKS workstation.</p>
+<p>Use <code><a href="GR.html#beginprint%28pathname%29-instance-method">#beginprint</a></code> with a block for file output or <code><a href="GR.html#updatews-instance-method">#updatews</a></code> to submit
+drawing commands to the current workstation.</p>
 
 
 
@@ -260,42 +262,42 @@
   </h2>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L8" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L12" target="_blank">
         gr.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/constants.cr#L2" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/constants.cr#L2" target="_blank">
         gr/constants.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/libgr.cr#L1" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/libgr.cr#L1" target="_blank">
         gr/libgr.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/makino.cr#L1" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/makino.cr#L1" target="_blank">
         gr/makino.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/metadata.cr#L5" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/metadata.cr#L5" target="_blank">
         gr/metadata.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/volume.cr#L5" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/volume.cr#L5" target="_blank">
         gr/volume.cr
       </a>
     
@@ -1785,7 +1787,7 @@
       <li class="entry-summary">
         <a href="#axis%28spec%3AString%2C%2A%2Cmin%3DFloat64%3A%3ANAN%2Cmax%3DFloat64%3A%3ANAN%2Ctick%3DFloat64%3A%3ANAN%2Corg%3DFloat64%3A%3ANAN%2Cposition%3DFloat64%3A%3ANAN%2Cmajor_count%3D1%2Ctick_size%3DFloat64%3A%3ANAN%2Clabel_position%3DFloat64%3A%3ANAN%2Cdraw_axis_line%3ABool%3Dtrue%2Clabel_orientation%3D0%2C%26%29-instance-method" class="signature"><strong>#axis</strong>(spec : String, *, min = <span class="t">Float64</span><span class="t">::</span><span class="t">NAN</span>, max = <span class="t">Float64</span><span class="t">::</span><span class="t">NAN</span>, tick = <span class="t">Float64</span><span class="t">::</span><span class="t">NAN</span>, org = <span class="t">Float64</span><span class="t">::</span><span class="t">NAN</span>, position = <span class="t">Float64</span><span class="t">::</span><span class="t">NAN</span>, major_count = <span class="n">1</span>, tick_size = <span class="t">Float64</span><span class="t">::</span><span class="t">NAN</span>, label_position = <span class="t">Float64</span><span class="t">::</span><span class="t">NAN</span>, draw_axis_line : Bool = <span class="n">true</span>, label_orientation = <span class="n">0</span>, &)</a>
         
-          <div class="summary"><p>The axis and its native ticks and labels are valid only inside the block.</p></div>
+          <div class="summary"><p>Computes an <code>&quot;X&quot;</code>, <code>&quot;Y&quot;</code>, or <code>&quot;TIMESTAMP&quot;</code> axis.</p></div>
         
       </li>
     
@@ -1802,10 +1804,14 @@
       <li class="entry-summary">
         <a href="#beginprint%28pathname%29-instance-method" class="signature"><strong>#beginprint</strong>(pathname)</a>
         
+          <div class="summary"><p>Opens a file workstation.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#beginprint%28pathname%2C%26%29-instance-method" class="signature"><strong>#beginprint</strong>(pathname, &)</a>
+        
+          <div class="summary"><p>Draws to a file and closes its workstation when the block exits.</p></div>
         
       </li>
     
@@ -1836,6 +1842,8 @@
     
       <li class="entry-summary">
         <a href="#cellarray%28xmin%2Cxmax%2Cymin%2Cymax%2Cdimx%2Cdimy%2Ccolor%29-instance-method" class="signature"><strong>#cellarray</strong>(xmin, xmax, ymin, ymax, dimx, dimy, color)</a>
+        
+          <div class="summary"><p>Draws indexed colors in a <code>dimx</code> by <code>dimy</code> raster.</p></div>
         
       </li>
     
@@ -1877,10 +1885,14 @@
       <li class="entry-summary">
         <a href="#contour%28xa%2Cxb%2Cxc%2Cxd%2Ci4%29-instance-method" class="signature"><strong>#contour</strong>(xa, xb, xc, xd, i4)</a>
         
+          <div class="summary"><p>Draws contour lines from sorted x and y coordinates, contour levels, and z values in that order.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#contourf%28xa%2Cxb%2Cxc%2Cxd%2Ci4%29-instance-method" class="signature"><strong>#contourf</strong>(xa, xb, xc, xd, i4)</a>
+        
+          <div class="summary"><p>Draws filled contour bands.</p></div>
         
       </li>
     
@@ -1892,14 +1904,14 @@
       <li class="entry-summary">
         <a href="#cpubasedvolume%28nx%2Cny%2Cnz%2Cdata%2Calgorithm%3DVOLUME_MIP%2C%2A%2Cmin%3D-1.0%2Cmax%3D-1.0%2Clower%3Dnil%2Cupper%3Dnil%29-instance-method" class="signature"><strong>#cpubasedvolume</strong>(nx, ny, nz, data, algorithm = <span class="t">VOLUME_MIP</span>, *, min = <span class="n">-1.0</span>, max = <span class="n">-1.0</span>, lower = <span class="n">nil</span>, upper = <span class="n">nil</span>)</a>
         
-          <div class="summary"><p>Flat input is in native order with x varying fastest.</p></div>
+          <div class="summary"><p>Draws a flat volume with x varying fastest, then y, then z.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#cpubasedvolume_2pass%28nx%2Cny%2Cnz%2Cdata%2Calgorithm%3DVOLUME_MIP%2Ccontext%3APointer%28LibGR%3A%3ACpuBasedVolume2PassT%29%7CNil%3Dnil%2C%2A%2Cmin%3D-1.0%2Cmax%3D-1.0%2Clower%3Dnil%2Cupper%3Dnil%29-instance-method" class="signature"><strong>#cpubasedvolume_2pass</strong>(nx, ny, nz, data, algorithm = <span class="t">VOLUME_MIP</span>, context : Pointer(LibGR::CpuBasedVolume2PassT) | Nil = <span class="n">nil</span>, *, min = <span class="n">-1.0</span>, max = <span class="n">-1.0</span>, lower = <span class="n">nil</span>, upper = <span class="n">nil</span>)</a>
         
-          <div class="summary"><p>Pass the returned context back on the second call to draw and release it.</p></div>
+          <div class="summary"><p>Computes a volume image and returns native state containing <code>dmin</code> and <code>dmax</code>.</p></div>
         
       </li>
     
@@ -1921,6 +1933,8 @@
       <li class="entry-summary">
         <a href="#delaunay%28x%2Cy%29-instance-method" class="signature"><strong>#delaunay</strong>(x, y)</a>
         
+          <div class="summary"><p>Returns the number of triangles and an array of zero-based vertex indices.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -1941,6 +1955,8 @@
       <li class="entry-summary">
         <a href="#drawaxes%28x_axis%3Dnil%2Cy_axis%3Dnil%2Coptions%3DAXES_SIMPLE_AXES%29-instance-method" class="signature"><strong>#drawaxes</strong>(x_axis = <span class="n">nil</span>, y_axis = <span class="n">nil</span>, options = <span class="t">AXES_SIMPLE_AXES</span>)</a>
         
+          <div class="summary"><p>Draws axes from the pointers yielded by <code><a href="GR.html#axis%28spec%3AString%2C%2A%2Cmin%3DFloat64%3A%3ANAN%2Cmax%3DFloat64%3A%3ANAN%2Ctick%3DFloat64%3A%3ANAN%2Corg%3DFloat64%3A%3ANAN%2Cposition%3DFloat64%3A%3ANAN%2Cmajor_count%3D1%2Ctick_size%3DFloat64%3A%3ANAN%2Clabel_position%3DFloat64%3A%3ANAN%2Cdraw_axis_line%3ABool%3Dtrue%2Clabel_orientation%3D0%2C%26%29-instance-method">#axis</a></code>.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -1956,10 +1972,14 @@
       <li class="entry-summary">
         <a href="#drawimage%28xmin%2Cxmax%2Cymin%2Cymax%2Cwidth%2Cheight%2Cdata%2Cmodel%3D0%29-instance-method" class="signature"><strong>#drawimage</strong>(xmin, xmax, ymin, ymax, width, height, data, model = <span class="n">0</span>)</a>
         
+          <div class="summary"><p>Draws packed pixels as a raster in world coordinates.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#drawpath%28vertices%2Ccodes%2Cfill%29-instance-method" class="signature"><strong>#drawpath</strong>(vertices, codes, fill)</a>
+        
+          <div class="summary"><p>Draws a path from <code>{x, y}</code> pairs and numeric <code>PATH_*</code> codes.</p></div>
         
       </li>
     
@@ -2052,6 +2072,8 @@
       <li class="entry-summary">
         <a href="#gradient%28x%2Cy%2Cz%2Cnx%3Dx.size%2Cny%3Dy.size%29-instance-method" class="signature"><strong>#gradient</strong>(x, y, z, nx = x.size, ny = y.size)</a>
         
+          <div class="summary"><p>Returns the x and y derivatives on a regularly spaced grid.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -2082,7 +2104,7 @@
       <li class="entry-summary">
         <a href="#hexbin_2pass%28x%2Cy%2Cnbins%2Ccontext%3APointer%28LibGR%3A%3AHexbin2PassT%29%7CNil%3Dnil%29-instance-method" class="signature"><strong>#hexbin_2pass</strong>(x, y, nbins, context : Pointer(LibGR::Hexbin2PassT) | Nil = <span class="n">nil</span>)</a>
         
-          <div class="summary"><p>A first call returns the counts.</p></div>
+          <div class="summary"><p>Computes bin counts and returns native state with the largest count in <code>context.value.cntmax</code>.</p></div>
         
       </li>
     
@@ -2361,6 +2383,8 @@
       <li class="entry-summary">
         <a href="#interp2%28x%2Cy%2Cz%2Cxq%2Cyq%2Cmethod%2Cextrapval%29-instance-method" class="signature"><strong>#interp2</strong>(x, y, z, xq, yq, method, extrapval)</a>
         
+          <div class="summary"><p>Interpolates a z grid onto the Cartesian product of <code>xq</code> and <code>yq</code>.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -2370,6 +2394,8 @@
     
       <li class="entry-summary">
         <a href="#mathtex%28x%2Cx1%2Cc%29-instance-method" class="signature"><strong>#mathtex</strong>(x, x1, c)</a>
+        
+          <div class="summary"><p>Draws a formula in normalized device coordinates.</p></div>
         
       </li>
     
@@ -2391,10 +2417,14 @@
       <li class="entry-summary">
         <a href="#nonuniformcellarray%28x%2Cy%2Cdimx%2Cdimy%2Ccolor%29-instance-method" class="signature"><strong>#nonuniformcellarray</strong>(x, y, dimx, dimy, color)</a>
         
+          <div class="summary"><p>Draws a raster with nonuniform cell spacing.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#nonuniformpolarcellarray%28phi%2Cr%2Cdimphi%2Cdimr%2Ccolor%2C%2A%2Cx_org%3D0.0%2Cy_org%3D0.0%29-instance-method" class="signature"><strong>#nonuniformpolarcellarray</strong>(phi, r, dimphi, dimr, color, *, x_org = <span class="n">0.0</span>, y_org = <span class="n">0.0</span>)</a>
+        
+          <div class="summary"><p>Draws a polar raster with uneven spacing.</p></div>
         
       </li>
     
@@ -2416,20 +2446,28 @@
       <li class="entry-summary">
         <a href="#path%28x%2Cy%2Ccodes%29-instance-method" class="signature"><strong>#path</strong>(x, y, codes)</a>
         
+          <div class="summary"><p>Draws a path using GR path commands such as <code>M</code>, <code>L</code>, and <code>C</code>.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#polarcellarray%28x_org%2Cy_org%2Cphimin%2Cphimax%2Crmin%2Crmax%2Cdimphi%2Cdimr%2Ccolor%29-instance-method" class="signature"><strong>#polarcellarray</strong>(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, color)</a>
+        
+          <div class="summary"><p>Draws indexed colors in polar coordinates around <code>{x_org, y_org}</code>.</p></div>
         
       </li>
     
       <li class="entry-summary">
         <a href="#polygonmesh3d%28x%2Cy%2Cz%2Cfaces%2Ccolors%29-instance-method" class="signature"><strong>#polygonmesh3d</strong>(x, y, z, faces, colors)</a>
         
+          <div class="summary"><p>Draws faces with one packed color per face.</p></div>
+        
       </li>
     
       <li class="entry-summary">
         <a href="#polyline%28x%2Cy%2Clinewidth%3Dnil%2Cline_z%3Dnil%29-instance-method" class="signature"><strong>#polyline</strong>(x, y, linewidth = <span class="n">nil</span>, line_z = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Draws a line through matching x and y coordinates in world coordinates.</p></div>
         
       </li>
     
@@ -2440,6 +2478,8 @@
     
       <li class="entry-summary">
         <a href="#polymarker%28x%2Cy%2Cmarkersize%3Dnil%2Cmarker_z%3Dnil%29-instance-method" class="signature"><strong>#polymarker</strong>(x, y, markersize = <span class="n">nil</span>, marker_z = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Draws the current marker symbol at matching x and y coordinates.</p></div>
         
       </li>
     
@@ -2460,6 +2500,8 @@
     
       <li class="entry-summary">
         <a href="#readimage%28path%29-instance-method" class="signature"><strong>#readimage</strong>(path)</a>
+        
+          <div class="summary"><p>Reads an image as <code>{width, height, pixels}</code>, with packed pixels in row order.</p></div>
         
       </li>
     
@@ -2600,6 +2642,8 @@
     
       <li class="entry-summary">
         <a href="#setcolormapfromrgb%28r%2Cg%2Cb%2Cx%3Dnil%29-instance-method" class="signature"><strong>#setcolormapfromrgb</strong>(r, g, b, x = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Sets a custom colormap from equal-length RGB component arrays.</p></div>
         
       </li>
     
@@ -2796,6 +2840,8 @@
       <li class="entry-summary">
         <a href="#setviewport%28xmin%2Cxmax%2Cymin%2Cymax%29-instance-method" class="signature"><strong>#setviewport</strong>(xmin, xmax, ymin, ymax)</a>
         
+          <div class="summary"><p>Sets where the world-coordinate window appears in normalized device coordinates (NDC).</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -2805,6 +2851,8 @@
     
       <li class="entry-summary">
         <a href="#setwindow%28xmin%2Cxmax%2Cymin%2Cymax%29-instance-method" class="signature"><strong>#setwindow</strong>(xmin, xmax, ymin, ymax)</a>
+        
+          <div class="summary"><p>Sets the coordinate bounds of the drawing in world coordinates.</p></div>
         
       </li>
     
@@ -2836,7 +2884,7 @@
       <li class="entry-summary">
         <a href="#shade%28x%2Cy%2C%2A%2Clines%3ABool%3Dfalse%2Cxform%3DXFORM_LINEAR%2Croi%3Dinqwindow%2Cdims%3D%7B1200%2C1200%7D%29-instance-method" class="signature"><strong>#shade</strong>(x, y, *, lines : Bool = <span class="n">false</span>, xform = <span class="t">XFORM_LINEAR</span>, roi = inqwindow, dims = {<span class="n">1200</span>, <span class="n">1200</span>})</a>
         
-          <div class="summary"><p>Compute and transform a raster of point or line densities.</p></div>
+          <div class="summary"><p>Returns a flat raster of point or line densities after applying <code>xform</code>.</p></div>
         
       </li>
     
@@ -2848,6 +2896,8 @@
       <li class="entry-summary">
         <a href="#shadelines%28x%2Cy%2C%2A%2Cdims%3D%7B1200%2C1200%7D%2Cxform%3DXFORM_LINEAR%29-instance-method" class="signature"><strong>#shadelines</strong>(x, y, *, dims = {<span class="n">1200</span>, <span class="n">1200</span>}, xform = <span class="t">XFORM_LINEAR</span>)</a>
         
+          <div class="summary"><p>Draws a raster of line densities.</p></div>
+        
       </li>
     
       <li class="entry-summary">
@@ -2857,6 +2907,8 @@
     
       <li class="entry-summary">
         <a href="#shadepoints%28x%2Cy%2C%2A%2Cdims%3D%7B1200%2C1200%7D%2Cxform%3DXFORM_LINEAR%29-instance-method" class="signature"><strong>#shadepoints</strong>(x, y, *, dims = {<span class="n">1200</span>, <span class="n">1200</span>}, xform = <span class="t">XFORM_LINEAR</span>)</a>
+        
+          <div class="summary"><p>Draws a raster of point densities in the current window.</p></div>
         
       </li>
     
@@ -2872,6 +2924,8 @@
     
       <li class="entry-summary">
         <a href="#surface%28xa%2Cxb%2Cxc%2Ci2%29-instance-method" class="signature"><strong>#surface</strong>(xa, xb, xc, i2)</a>
+        
+          <div class="summary"><p>Draws a height field in the given <code>OPTION_*</code> mode.</p></div>
         
       </li>
     
@@ -2939,6 +2993,8 @@
     
       <li class="entry-summary">
         <a href="#updatews-instance-method" class="signature"><strong>#updatews</strong></a>
+        
+          <div class="summary"><p>Flushes drawing commands to the current workstation.</p></div>
         
       </li>
     
@@ -3056,7 +3112,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L49" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L54" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3072,7 +3128,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L624" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L675" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3088,7 +3144,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L630" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L681" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3104,7 +3160,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L492" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L536" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3120,7 +3176,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L529" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L576" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3136,7 +3192,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L205" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L240" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3152,7 +3208,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L533" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L580" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3167,13 +3223,16 @@
       
         <div class="doc">
           
-          <p>The axis and its native ticks and labels are valid only inside the block.</p>
+          <p>Computes an <code>&quot;X&quot;</code>, <code>&quot;Y&quot;</code>, or <code>&quot;TIMESTAMP&quot;</code> axis. Omitted limits use the
+current window, and an omitted tick interval lets GR choose the spacing.
+The axis pointer and its native ticks and labels are valid only inside
+the block. Call <code><a href="GR.html#drawaxis%28axis%29-instance-method">#drawaxis</a></code> or <code><a href="GR.html#drawaxes%28x_axis%3Dnil%2Cy_axis%3Dnil%2Coptions%3DAXES_SIMPLE_AXES%29-instance-method">#drawaxes</a></code> there.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L497" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L544" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3189,7 +3248,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L752" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L819" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3205,7 +3264,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L826" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L893" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3218,10 +3277,16 @@
         <a class="method-permalink" href="#beginprint%28pathname%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Opens a file workstation. GR chooses the format from the extension.
+Call <code><a href="GR.html#endprint-instance-method">#endprint</a></code> when drawing is complete.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L636" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L689" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3234,10 +3299,18 @@
         <a class="method-permalink" href="#beginprint%28pathname%2C%26%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws to a file and closes its workstation when the block exits.</p>
+<pre><code class="language-crystal"><span class="t">GR</span>.beginprint(<span class="s">&quot;line.svg&quot;</span>) <span class="k">do</span>
+  <span class="t">GR</span>.polyline([<span class="n">0.0</span>, <span class="n">1.0</span>], [<span class="n">0.0</span>, <span class="n">1.0</span>])
+<span class="k">end</span></code></pre>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L640" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L700" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3253,7 +3326,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L649" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L709" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3269,7 +3342,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L802" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L869" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3285,7 +3358,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/makino.cr#L33" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/makino.cr#L33" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3301,7 +3374,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1081" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1162" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3317,7 +3390,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L822" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L889" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3330,10 +3403,16 @@
         <a class="method-permalink" href="#cellarray%28xmin%2Cxmax%2Cymin%2Cymax%2Cdimx%2Cdimy%2Ccolor%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws indexed colors in a <code>dimx</code> by <code>dimy</code> raster. Supply rows of
+<code>dimx</code> color indices or a flat array with x varying fastest.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L115" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L132" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3349,7 +3428,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L843" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L910" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3365,7 +3444,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L32" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L37" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3381,7 +3460,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L24" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L28" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3397,7 +3476,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L453" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L497" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3413,7 +3492,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L45" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L50" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3429,7 +3508,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L583" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L634" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3445,7 +3524,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L57" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L62" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3458,10 +3537,17 @@
         <a class="method-permalink" href="#contour%28xa%2Cxb%2Cxc%2Cxd%2Ci4%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws contour lines from sorted x and y coordinates, contour levels,
+and z values in that order. The z grid is indexed by row (y), then
+column (x), or flattened with x varying fastest.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L183" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L216" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3474,10 +3560,16 @@
         <a class="method-permalink" href="#contourf%28xa%2Cxb%2Cxc%2Cxd%2Ci4%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws filled contour bands. The coordinate, level, and grid arguments
+follow the same order as in <code><a href="GR.html#contour%28xa%2Cxb%2Cxc%2Cxd%2Ci4%29-instance-method">#contour</a></code>.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L189" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L224" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3493,7 +3585,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L441" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L485" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3508,14 +3600,17 @@
       
         <div class="doc">
           
-          <p>Flat input is in native order with x varying fastest. Bounds, when given,
-are {x, y, z} vectors in world coordinates.</p>
+          <p>Draws a flat volume with x varying fastest, then y, then z. GR must
+use an orthographic or perspective projection. The optional <code>lower</code>
+and <code>upper</code> bounds are xyz vectors in world coordinates.</p>
+<p>Returns <code>{min, max}</code> for the colormap. A negative input limit asks
+GR to compute that limit from the rendered data.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/volume.cr#L10" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/volume.cr#L14" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3530,14 +3625,16 @@ are {x, y, z} vectors in world coordinates.</p>
       
         <div class="doc">
           
-          <p>Pass the returned context back on the second call to draw and release it.
-Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
+          <p>Computes a volume image and returns native state containing <code>dmin</code>
+and <code>dmax</code>. Pass that state back to draw and release it. Set its
+action to <code><a href="GR.html#TWO_PASS_CLEANUP">TWO_PASS_CLEANUP</a></code> before the second call to release it
+without drawing.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/volume.cr#L21" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/volume.cr#L27" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3553,7 +3650,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L437" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L481" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3569,7 +3666,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L53" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L58" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3585,7 +3682,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L12" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L16" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3598,10 +3695,16 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#delaunay%28x%2Cy%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns the number of triangles and an array of zero-based vertex
+indices. Each consecutive triple describes one triangle.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L891" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L960" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3617,7 +3720,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L879" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L946" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3633,7 +3736,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L683" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L743" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3649,7 +3752,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L711" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L773" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3662,10 +3765,16 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#drawaxes%28x_axis%3Dnil%2Cy_axis%3Dnil%2Coptions%3DAXES_SIMPLE_AXES%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws axes from the pointers yielded by <code><a href="GR.html#axis%28spec%3AString%2C%2A%2Cmin%3DFloat64%3A%3ANAN%2Cmax%3DFloat64%3A%3ANAN%2Ctick%3DFloat64%3A%3ANAN%2Corg%3DFloat64%3A%3ANAN%2Cposition%3DFloat64%3A%3ANAN%2Cmajor_count%3D1%2Ctick_size%3DFloat64%3A%3ANAN%2Clabel_position%3DFloat64%3A%3ANAN%2Cdraw_axis_line%3ABool%3Dtrue%2Clabel_orientation%3D0%2C%26%29-instance-method">#axis</a></code>. Combine the
+<code>AXES_*</code> flags to add twin axes or a grid.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L541" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L590" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3681,7 +3790,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L537" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L584" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3697,7 +3806,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L765" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L832" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3710,10 +3819,17 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#drawimage%28xmin%2Cxmax%2Cymin%2Cymax%2Cwidth%2Cheight%2Cdata%2Cmodel%3D0%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws packed pixels as a raster in world coordinates. With
+<code><a href="GR.html#MODEL_RGB">MODEL_RGB</a></code>, the packed format is <code>0xAABBGGRR</code>. Provide rows of
+<code>width</code> pixels or a flat array with x varying fastest.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L726" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L793" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3726,10 +3842,16 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#drawpath%28vertices%2Ccodes%2Cfill%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a path from <code>{x, y}</code> pairs and numeric <code>PATH_*</code> codes. Use <code>nil</code>
+for a polyline or set <code>fill</code> to 1 for a filled path.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L691" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L753" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3745,7 +3867,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L675" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L735" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3761,7 +3883,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L462" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L506" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3777,7 +3899,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L756" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L823" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3793,7 +3915,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L830" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L897" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3809,7 +3931,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L653" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L713" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3825,7 +3947,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L806" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L873" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3841,7 +3963,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L687" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L747" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3857,7 +3979,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L110" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L125" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3873,7 +3995,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L679" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L739" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3894,7 +4016,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L922" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L991" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3910,7 +4032,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1213" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1296" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3926,7 +4048,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L236" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L275" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3942,7 +4064,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1207" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1290" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3958,7 +4080,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L760" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L827" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3979,7 +4101,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/metadata.cr#L11" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/metadata.cr#L11" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4000,7 +4122,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/metadata.cr#L20" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/metadata.cr#L20" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4013,10 +4135,16 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#gradient%28x%2Cy%2Cz%2Cnx%3Dx.size%2Cny%3Dy.size%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Returns the x and y derivatives on a regularly spaced grid. Each
+output is flat with x varying fastest.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L936" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1007" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4032,7 +4160,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L545" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L594" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4048,7 +4176,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L549" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L598" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4064,7 +4192,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L246" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L285" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4080,7 +4208,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L218" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L253" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4096,7 +4224,7 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L223" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L258" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4111,14 +4239,17 @@ Set its action to TWO_PASS_CLEANUP to release it without drawing.</p>
       
         <div class="doc">
           
-          <p>A first call returns the counts. A second call uses and releases the state.
-Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
+          <p>Computes bin counts and returns native state with the largest count in
+<code>context.value.cntmax</code>. Returns <code>nil</code> if GR cannot bin the data.</p>
+<p>Pass the state to a second call with the same coordinates and bin count
+to draw and release it. Set <code>context.value.action</code> to <code><a href="GR.html#TWO_PASS_CLEANUP">TWO_PASS_CLEANUP</a></code>
+before the second call to release the state without drawing.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L230" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L269" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4134,7 +4265,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L611" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L662" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4150,7 +4281,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L731" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L798" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4166,7 +4297,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L16" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L20" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4182,7 +4313,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L834" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L901" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4198,7 +4329,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1024" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1105" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4214,7 +4345,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1015" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1096" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4230,7 +4361,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L346" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L387" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4246,7 +4377,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1038" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1119" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4262,7 +4393,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1189" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1272" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4278,7 +4409,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1198" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1281" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4294,7 +4425,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1033" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1114" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4310,7 +4441,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L587" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L638" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4326,7 +4457,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L592" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L643" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4342,7 +4473,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L606" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L657" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4358,7 +4489,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L566" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L615" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4374,7 +4505,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L578" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L629" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4390,7 +4521,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L36" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L41" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4406,7 +4537,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L385" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L426" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4422,7 +4553,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L367" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L408" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4438,7 +4569,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L376" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L417" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4454,7 +4585,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L777" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L844" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4470,7 +4601,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L285" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L326" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4486,7 +4617,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L267" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L308" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4502,7 +4633,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L276" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L317" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4518,7 +4649,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L312" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L353" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4534,7 +4665,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L303" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L344" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4550,7 +4681,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L294" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L335" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4566,7 +4697,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1180" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1263" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4582,7 +4713,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L785" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L852" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4598,7 +4729,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L793" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L860" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4619,7 +4750,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L597" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L648" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4635,7 +4766,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L394" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L435" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4651,7 +4782,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1076" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1157" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4667,7 +4798,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1057" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1138" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4683,7 +4814,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1048" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1129" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4699,7 +4830,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L859" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L926" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4715,7 +4846,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1006" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1087" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4731,7 +4862,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L483" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L527" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4747,7 +4878,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1098" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1179" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4763,7 +4894,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L474" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L518" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4779,7 +4910,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1107" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1188" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4795,7 +4926,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L158" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L183" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4811,7 +4942,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1116" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1197" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4827,7 +4958,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L333" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L374" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4843,7 +4974,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1124" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4859,7 +4990,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L174" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L201" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4875,7 +5006,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L162" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L187" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4891,7 +5022,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1066" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1147" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4907,7 +5038,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L743" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L810" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4923,7 +5054,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L416" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L460" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4939,7 +5070,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1150" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1231" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4955,7 +5086,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1155" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1236" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4971,7 +5102,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L407" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L449" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4987,7 +5118,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1089" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1170" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5000,10 +5131,17 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#interp2%28x%2Cy%2Cz%2Cxq%2Cyq%2Cmethod%2Cextrapval%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Interpolates a z grid onto the Cartesian product of <code>xq</code> and <code>yq</code>.
+Choose an <code>INTERP2_*</code> method and a value for samples outside the grid.
+The result is flat with x varying fastest.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L954" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1028" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5019,7 +5157,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1129" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1210" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5032,10 +5170,16 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#mathtex%28x%2Cx1%2Cc%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a formula in normalized device coordinates. Use text precision
+3 with <code><a href="GR.html#DEFAULT_MATH_FONT">DEFAULT_MATH_FONT</a></code> to select GR's bundled math renderer.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L166" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L193" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5051,7 +5195,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L789" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L856" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5067,7 +5211,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L810" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L877" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5083,7 +5227,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L657" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L717" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5096,10 +5240,17 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#nonuniformcellarray%28x%2Cy%2Cdimx%2Cdimy%2Ccolor%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a raster with nonuniform cell spacing. Each coordinate array
+can specify cell centers (one per cell) or edges (one more than the
+number of cells).</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L119" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L139" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5112,10 +5263,16 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#nonuniformpolarcellarray%28phi%2Cr%2Cdimphi%2Cdimr%2Ccolor%2C%2A%2Cx_org%3D0.0%2Cy_org%3D0.0%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a polar raster with uneven spacing. Each coordinate array may
+contain cell centers or edges. <code>phi</code> is in degrees.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L133" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L158" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5131,7 +5288,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L20" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L24" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5147,7 +5304,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L41" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L46" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5163,7 +5320,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L997" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1078" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5176,10 +5333,16 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#path%28x%2Cy%2Ccodes%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a path using GR path commands such as <code>M</code>, <code>L</code>, and <code>C</code>. Line
+and Bézier commands consume the corresponding number of x/y pairs.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L258" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L299" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5192,10 +5355,17 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#polarcellarray%28x_org%2Cy_org%2Cphimin%2Cphimax%2Crmin%2Crmax%2Cdimphi%2Cdimr%2Ccolor%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws indexed colors in polar coordinates around <code>{x_org, y_org}</code>.
+Angles are in degrees. Supply radial rows of <code>dimphi</code> colors or a
+flat array with the angle varying fastest.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L129" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L152" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5208,10 +5378,16 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#polygonmesh3d%28x%2Cy%2Cz%2Cfaces%2Ccolors%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws faces with one packed color per face. The <code>faces</code> array repeats
+a vertex count followed by that many one-based vertex indices.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1160" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1243" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5224,10 +5400,18 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#polyline%28x%2Cy%2Clinewidth%3Dnil%2Cline_z%3Dnil%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a line through matching x and y coordinates in world coordinates.</p>
+<p><code>linewidth</code> can be a single width or an array with one width per point.
+<code>line_z</code> can be a packed RGB color or an array of scalars mapped through
+the current colormap. Omitted attributes use the current line settings.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L61" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L71" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5243,7 +5427,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L195" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L230" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5256,10 +5440,18 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#polymarker%28x%2Cy%2Cmarkersize%3Dnil%2Cmarker_z%3Dnil%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws the current marker symbol at matching x and y coordinates.</p>
+<p><code>markersize</code> can be a single scale factor or one per point. An array
+passed as <code>marker_z</code> maps scalars through the current colormap. A scalar
+<code>marker_z</code> is a packed RGB color.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L70" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L85" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5275,7 +5467,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L200" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L235" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5291,7 +5483,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L847" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L914" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5307,7 +5499,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L949" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1020" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5320,10 +5512,16 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#readimage%28path%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Reads an image as <code>{width, height, pixels}</code>, with packed pixels in
+row order. A failed read returns <code>{0, 0, [] of Int32}</code>.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L715" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L779" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5339,7 +5537,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L445" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L489" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5355,7 +5553,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L905" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L974" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5371,7 +5569,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L814" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L881" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5387,7 +5585,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L867" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L934" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5403,7 +5601,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L457" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L501" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5419,7 +5617,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L871" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L938" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5435,7 +5633,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L863" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L930" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5451,7 +5649,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1029" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1110" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5467,7 +5665,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L875" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L942" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5483,7 +5681,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L421" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L465" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5499,7 +5697,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1146" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1227" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5515,7 +5713,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L707" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L769" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5531,7 +5729,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L703" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L765" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5547,7 +5745,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L839" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L906" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5563,7 +5761,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L818" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L885" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5579,7 +5777,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1020" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1101" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5595,7 +5793,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1011" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1092" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5611,7 +5809,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L773" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L840" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5627,7 +5825,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L321" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L362" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5643,7 +5841,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L338" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L379" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5659,7 +5857,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L325" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L366" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5675,7 +5873,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L351" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L392" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5691,7 +5889,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L425" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L469" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5707,7 +5905,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1185" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1268" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5723,7 +5921,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1194" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1277" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5739,7 +5937,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L602" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L653" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5755,7 +5953,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L562" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L611" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5768,10 +5966,16 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#setcolormapfromrgb%28r%2Cg%2Cb%2Cx%3Dnil%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Sets a custom colormap from equal-length RGB component arrays.
+Supply <code>x</code> for nonuniformly spaced color stops.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L571" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L622" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5787,7 +5991,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L399" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L440" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5803,7 +6007,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L748" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L815" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5819,7 +6023,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L381" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L422" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5835,7 +6039,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L363" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L404" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5851,7 +6055,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L372" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L413" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5867,7 +6071,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L781" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L848" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5883,7 +6087,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L281" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L322" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5899,7 +6103,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L263" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L304" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5915,7 +6119,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L272" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L313" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5931,7 +6135,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L308" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L349" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5947,7 +6151,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L299" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L340" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5963,7 +6167,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L290" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L331" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5979,7 +6183,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1176" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1259" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5995,7 +6199,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/metadata.cr#L6" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/metadata.cr#L6" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6011,7 +6215,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L390" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L431" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6027,7 +6231,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1072" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1153" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6043,7 +6247,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1053" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1134" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6059,7 +6263,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1138" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1219" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6075,7 +6279,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1044" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1125" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6091,7 +6295,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L855" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L922" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6107,7 +6311,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1002" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1083" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6123,7 +6327,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L479" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L523" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6139,7 +6343,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1094" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1175" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6155,7 +6359,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L488" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L532" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6171,7 +6375,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L449" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L493" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6187,7 +6391,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L735" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L802" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6203,7 +6407,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L470" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L514" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6219,7 +6423,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1103" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1184" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6235,7 +6439,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L359" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L400" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6251,7 +6455,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L329" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L370" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6267,7 +6471,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1120" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1201" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6283,7 +6487,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L317" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L358" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6299,7 +6503,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1203" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1286" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6315,7 +6519,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L355" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L396" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6331,7 +6535,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1134" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1215" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6347,7 +6551,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L553" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L602" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6363,7 +6567,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1062" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1143" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6379,7 +6583,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L739" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L806" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6392,10 +6596,16 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#setviewport%28xmin%2Cxmax%2Cymin%2Cymax%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Sets where the world-coordinate window appears in normalized device
+coordinates (NDC).</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L412" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L456" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6411,7 +6621,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1142" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1223" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6424,10 +6634,15 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#setwindow%28xmin%2Cxmax%2Cymin%2Cymax%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Sets the coordinate bounds of the drawing in world coordinates.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L403" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L445" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6443,7 +6658,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1085" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1166" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6459,7 +6674,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L342" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L383" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6475,7 +6690,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L433" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L477" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6491,7 +6706,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L429" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L473" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6507,7 +6722,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L972" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1048" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6522,13 +6737,15 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       
         <div class="doc">
           
-          <p>Compute and transform a raster of point or line densities.</p>
+          <p>Returns a flat raster of point or line densities after applying <code>xform</code>.
+<code>roi</code> is <code>{xmin, xmax, ymin, ymax}</code> in world coordinates.
+<code>dims</code> is <code>{width, height}</code>, with x varying fastest in the result.</p>
         </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L963" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1039" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6544,7 +6761,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L992" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1073" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6557,10 +6774,16 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#shadelines%28x%2Cy%2C%2A%2Cdims%3D%7B1200%2C1200%7D%2Cxform%3DXFORM_LINEAR%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a raster of line densities. Use a NaN coordinate to separate
+disconnected lines.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L988" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1069" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6576,7 +6799,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L979" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1055" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6589,10 +6812,17 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#shadepoints%28x%2Cy%2C%2A%2Cdims%3D%7B1200%2C1200%7D%2Cxform%3DXFORM_LINEAR%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a raster of point densities in the current window.
+<code>dims</code> gives the raster width and height, and <code>xform</code> selects the
+density-to-color transformation.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L984" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1063" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6608,7 +6838,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L241" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L280" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6624,7 +6854,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L769" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L836" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6637,10 +6867,17 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#surface%28xa%2Cxb%2Cxc%2Ci2%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Draws a height field in the given <code>OPTION_*</code> mode. Provide sorted x and
+y coordinates and either one z row per y coordinate or a flat z
+array with x varying fastest.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L178" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L208" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6656,7 +6893,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L143" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L168" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6672,7 +6909,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1112" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1193" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6688,7 +6925,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L851" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L918" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6704,7 +6941,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L170" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L197" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6720,7 +6957,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L147" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L172" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6736,7 +6973,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L616" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L667" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6752,7 +6989,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L209" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L244" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6773,7 +7010,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L80" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L95" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6789,7 +7026,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L557" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L606" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6805,7 +7042,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L931" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1000" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6821,7 +7058,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L883" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L950" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6837,7 +7074,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L466" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L510" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6850,10 +7087,15 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
         <a class="method-permalink" href="#updatews-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Flushes drawing commands to the current workstation.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L28" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L33" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6869,7 +7111,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L887" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L954" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6885,7 +7127,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L620" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L671" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6901,7 +7143,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L213" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L248" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6917,7 +7159,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L1221" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L1304" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6933,7 +7175,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/volume.cr#L55" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/volume.cr#L61" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6949,7 +7191,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/volume.cr#L47" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/volume.cr#L53" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6965,7 +7207,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/volume.cr#L51" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/volume.cr#L57" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -6981,7 +7223,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/volume.cr#L43" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/volume.cr#L49" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -7002,7 +7244,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr/volume.cr#L34" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr/volume.cr#L40" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -7018,7 +7260,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L669" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L729" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -7034,7 +7276,7 @@ Set the state's action to TWO_PASS_CLEANUP to release it without drawing.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr.cr#L663" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/08150c66157343e5681a54553fb7299f04ad2d70/src/gr.cr#L723" target="_blank">View source</a>]
         
       </div>
     </div>
