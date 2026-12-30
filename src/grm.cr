@@ -11,6 +11,8 @@ module GRM
 
   ERROR_MUTEX = Mutex.new(:reentrant)
 
+  @@initialized = false
+
   class Error < GRCommon::GRError
   end
 
@@ -66,11 +68,17 @@ module GRM
   end
 
   def render
-    with_status_check("render") { LibGRM.render }
+    with_status_check("render") do
+      initialize_context
+      LibGRM.render
+    end
   end
 
   def process_tree
-    with_status_check("process_tree") { LibGRM.process_tree }
+    with_status_check("process_tree") do
+      initialize_context
+      LibGRM.process_tree
+    end
   end
 
   def validate
@@ -78,7 +86,15 @@ module GRM
   end
 
   def finalize
-    ERROR_MUTEX.synchronize { LibGRM.finalize }
+    ERROR_MUTEX.synchronize do
+      LibGRM.finalize
+      @@initialized = false
+    end
+    nil
+  end
+
+  private def initialize_context
+    merge unless @@initialized
   end
 
   def export(path, export_xml : Bool)
@@ -86,19 +102,22 @@ module GRM
   end
 
   def export(path, export_xml = 0)
-    with_status_check("export") { LibGRM.export(path.to_s.check_no_null_byte, export_xml) }
+    with_status_check("export") do
+      initialize_context
+      LibGRM.export(path.to_s.check_no_null_byte, export_xml)
+    end
   end
 
   def dump_html(plot_id)
     ERROR_MUTEX.synchronize do
-      merge
+      initialize_context
       LibGRM.dump_html(plot_id || "grm")
     end
   end
 
   def dump_json_str
     ERROR_MUTEX.synchronize do
-      merge
+      initialize_context
       LibGRM.dump_json_str
     end
   end
@@ -125,7 +144,10 @@ module GRM
   end
 
   def graphics_tree
-    copy_dump(ERROR_MUTEX.synchronize { LibGRM.dump_graphics_tree_str })
+    ERROR_MUTEX.synchronize do
+      initialize_context
+      copy_dump(LibGRM.dump_graphics_tree_str)
+    end
   end
 
   private def copy_dump(pointer)
@@ -139,12 +161,15 @@ module GRM
   end
 
   def switch(id)
-    with_status_check("switch") { LibGRM.switch(id.to_u32) }
+    with_status_check("switch") do
+      initialize_context
+      LibGRM.switch(id.to_u32)
+    end
   end
 
   def max_plot_id
     ERROR_MUTEX.synchronize do
-      merge
+      initialize_context
       LibGRM.max_plot_id
     end
   end
@@ -163,7 +188,11 @@ module GRM
   {% end %}
 
   def merge(args : LibGRM::ArgsT? = nil)
-    with_status_check("merge") { LibGRM.merge(args || Pointer(Void).null.as(LibGRM::ArgsT)) }
+    with_status_check("merge") do
+      result = LibGRM.merge(args || Pointer(Void).null.as(LibGRM::ArgsT))
+      @@initialized = true if result != 0
+      result
+    end
   end
 
   def merge_hold(args : LibGRM::ArgsT? = nil)
@@ -202,7 +231,7 @@ module GRM
   def plot(x : Array(Number), y : Array(Number), z : Array(Number)? = nil,
            kind : String = "line", title : String? = nil,
            xlabel : String? = nil, ylabel : String? = nil, zlabel : String? = nil,
-           color : String? = nil)
+           color : String? = nil, **options)
     if x.size != y.size
       raise GRCommon::DimensionMismatchError.new(
         "X and Y arrays must have equal length: x=#{x.size}, y=#{y.size}"
@@ -221,18 +250,18 @@ module GRM
       )
     end
 
-    args = Args.new
-    begin
-      args.push("x", x.map(&.to_f64))
-      args.push("y", y.map(&.to_f64))
-      args.push("z", z.map(&.to_f64)) if z
-      args.push("kind", kind)
-      Args.push_labels(args.ptr, title, xlabel, ylabel, zlabel)
-      Args.push_color(args.ptr, kind, color) if color
-      plot(args)
-    ensure
-      args.delete
-    end
+    plot = Plot.new.kind(kind)
+    z ? plot.data(x, y, z) : plot.data(x, y)
+    plot.title(title) if title
+    plot.xlabel(xlabel) if xlabel
+    plot.ylabel(ylabel) if ylabel
+    plot.zlabel(zlabel) if zlabel
+    plot.color(color) if color
+    plot.options(**options).publish
+  end
+
+  def plot(y : Array(Number), **options)
+    plot(Array.new(y.size) { |i| i + 1 }, y, **options)
   end
 
   private def show_plot(plot, title, *, xlabel = nil, ylabel = nil, zlabel = nil, color = nil)
@@ -248,40 +277,44 @@ module GRM
               title : String? = nil,
               xlabel : String? = nil,
               ylabel : String? = nil,
-              color : String? = nil)
-    show_plot(Plot.new.data(x, y).scatter, title, xlabel: xlabel, ylabel: ylabel, color: color)
+              color : String? = nil, **options)
+    show_plot(Plot.new.data(x, y).scatter.options(**options), title, xlabel: xlabel, ylabel: ylabel, color: color)
   end
 
   def barplot(x : Array(Number), y : Array(Number),
               title : String? = nil,
               xlabel : String? = nil,
               ylabel : String? = nil,
-              color : String? = nil)
-    show_plot(Plot.new.data(x, y).barplot, title, xlabel: xlabel, ylabel: ylabel, color: color)
+              color : String? = nil, **options)
+    show_plot(Plot.new.data(x, y).barplot.options(**options), title, xlabel: xlabel, ylabel: ylabel, color: color)
+  end
+
+  def barplot(y : Array(Number), **options)
+    barplot(Array.new(y.size) { |i| i + 1 }, y, **options)
   end
 
   def stairs(x : Array(Number), y : Array(Number),
              title : String? = nil,
              xlabel : String? = nil,
              ylabel : String? = nil,
-             color : String? = nil)
-    show_plot(Plot.new.data(x, y).stairs, title, xlabel: xlabel, ylabel: ylabel, color: color)
+             color : String? = nil, **options)
+    show_plot(Plot.new.data(x, y).stairs.options(**options), title, xlabel: xlabel, ylabel: ylabel, color: color)
   end
 
   def stem(x : Array(Number), y : Array(Number),
            title : String? = nil,
            xlabel : String? = nil,
            ylabel : String? = nil,
-           color : String? = nil)
-    show_plot(Plot.new.data(x, y).stem, title, xlabel: xlabel, ylabel: ylabel, color: color)
+           color : String? = nil, **options)
+    show_plot(Plot.new.data(x, y).stem.options(**options), title, xlabel: xlabel, ylabel: ylabel, color: color)
   end
 
   def hexbin(x : Array(Number), y : Array(Number),
              title : String? = nil,
              xlabel : String? = nil,
              ylabel : String? = nil,
-             color : String? = nil)
-    show_plot(Plot.new.data(x, y).hexbin, title, xlabel: xlabel, ylabel: ylabel, color: color)
+             color : String? = nil, **options)
+    show_plot(Plot.new.data(x, y).hexbin.options(**options), title, xlabel: xlabel, ylabel: ylabel, color: color)
   end
 
   def histogram(data : Array(Number),
@@ -289,8 +322,8 @@ module GRM
                 title : String? = nil,
                 xlabel : String? = nil,
                 ylabel : String? = nil,
-                color : String? = nil)
-    show_plot(Plot.new.data(data).histogram(bins), title, xlabel: xlabel, ylabel: ylabel, color: color)
+                color : String? = nil, **options)
+    show_plot(Plot.new.data(data).histogram(bins).options(**options), title, xlabel: xlabel, ylabel: ylabel, color: color)
   end
 
   def plot3(x : Array(Number), y : Array(Number), z : Array(Number),
@@ -298,8 +331,8 @@ module GRM
             xlabel : String? = nil,
             ylabel : String? = nil,
             zlabel : String? = nil,
-            color : String? = nil)
-    show_plot(Plot.new.data(x, y, z).plot3, title, xlabel: xlabel, ylabel: ylabel, zlabel: zlabel, color: color)
+            color : String? = nil, **options)
+    show_plot(Plot.new.data(x, y, z).plot3.options(**options), title, xlabel: xlabel, ylabel: ylabel, zlabel: zlabel, color: color)
   end
 
   def scatter3(x : Array(Number), y : Array(Number), z : Array(Number),
@@ -307,76 +340,136 @@ module GRM
                xlabel : String? = nil,
                ylabel : String? = nil,
                zlabel : String? = nil,
-               color : String? = nil)
-    show_plot(Plot.new.data(x, y, z).scatter3, title, xlabel: xlabel, ylabel: ylabel, zlabel: zlabel, color: color)
+               color : String? = nil, **options)
+    show_plot(Plot.new.data(x, y, z).scatter3.options(**options), title, xlabel: xlabel, ylabel: ylabel, zlabel: zlabel, color: color)
   end
 
   def surface(x : Array(Number), y : Array(Number), z : Array(Array(Number)),
               title : String? = nil,
               xlabel : String? = nil,
               ylabel : String? = nil,
-              zlabel : String? = nil)
-    show_plot(Plot.new.data2d(x, y, z).surface, title, xlabel: xlabel, ylabel: ylabel, zlabel: zlabel)
+              zlabel : String? = nil, **options)
+    show_plot(Plot.new.data2d(x, y, z).surface.options(**options), title, xlabel: xlabel, ylabel: ylabel, zlabel: zlabel)
   end
 
   def contourf(x : Array(Number), y : Array(Number), z : Array(Array(Number)),
                title : String? = nil,
                xlabel : String? = nil,
-               ylabel : String? = nil)
-    show_plot(Plot.new.data2d(x, y, z).contourf, title, xlabel: xlabel, ylabel: ylabel)
+               ylabel : String? = nil, **options)
+    show_plot(Plot.new.data2d(x, y, z).contourf.options(**options), title, xlabel: xlabel, ylabel: ylabel)
   end
 
   def contour(x : Array(Number), y : Array(Number), z : Array(Array(Number)),
               title : String? = nil,
               xlabel : String? = nil,
-              ylabel : String? = nil)
-    show_plot(Plot.new.data2d(x, y, z).contour, title, xlabel: xlabel, ylabel: ylabel)
+              ylabel : String? = nil, **options)
+    show_plot(Plot.new.data2d(x, y, z).contour.options(**options), title, xlabel: xlabel, ylabel: ylabel)
   end
 
   def polarhistogram(theta : Array(Number),
                      title : String? = nil,
-                     color : String? = nil)
-    show_plot(Plot.new.data(theta).polarhistogram, title, color: color)
+                     color : String? = nil, **options)
+    show_plot(Plot.new.data(theta).polarhistogram.options(**options), title, color: color)
   end
 
   def polar(theta : Array(Number), r : Array(Number),
             title : String? = nil,
-            color : String? = nil)
-    show_plot(Plot.new.data(theta, r).polar, title, color: color)
+            color : String? = nil, **options)
+    show_plot(Plot.new.data(theta, r).polar.options(**options), title, color: color)
   end
 
   def heatmap(x : Array(Number), y : Array(Number), z : Array(Array(Number)),
               title : String? = nil,
               xlabel : String? = nil,
-              ylabel : String? = nil)
-    show_plot(Plot.new.data2d(x, y, z).heatmap, title, xlabel: xlabel, ylabel: ylabel)
+              ylabel : String? = nil, **options)
+    show_plot(Plot.new.data2d(x, y, z).heatmap.options(**options), title, xlabel: xlabel, ylabel: ylabel)
+  end
+
+  def heatmap(z : Array(Array(Number)), title : String? = nil, xlabel : String? = nil,
+              ylabel : String? = nil, **options)
+    show_plot(Plot.new.data_z(z).heatmap.options(**options), title, xlabel: xlabel, ylabel: ylabel)
   end
 
   def imshow(z : Array(Array(Number)),
-             title : String? = nil)
-    show_plot(Plot.new.data_image(z).imshow, title)
+             title : String? = nil, **options)
+    show_plot(Plot.new.data_image(z).imshow.options(**options), title)
   end
 
   def isosurface(c : Array(Array(Array(Number))),
                  isovalue : Number? = nil,
-                 title : String? = nil)
+                 title : String? = nil, **options)
     plot = Plot.new.data_volume(c).isosurface
     plot.isovalue(isovalue) if isovalue
-    show_plot(plot, title)
+    show_plot(plot.options(**options), title)
   end
 
+  def shade(x : Array(Number), y : Array(Number), title : String? = nil,
+            xlabel : String? = nil, ylabel : String? = nil, **options)
+    show_plot(Plot.new.data(x, y).shade.options(**options), title, xlabel: xlabel, ylabel: ylabel)
+  end
+
+  # Accept the earlier grid form by emitting one point per cell.
   def shade(x : Array(Number), y : Array(Number), z : Array(Array(Number)),
-            title : String? = nil,
-            xlabel : String? = nil,
-            ylabel : String? = nil)
+            title : String? = nil, xlabel : String? = nil, ylabel : String? = nil)
     show_plot(Plot.new.data2d(x, y, z).shade, title, xlabel: xlabel, ylabel: ylabel)
+  end
+
+  {% for kind in %w[wireframe nonuniform_heatmap polar_heatmap nonuniform_polar_heatmap] %}
+    def {{ kind.id }}(x : Array(Number), y : Array(Number), z : Array(Array(Number)),
+                      title : String? = nil, xlabel : String? = nil, ylabel : String? = nil, **options)
+      plot = Plot.new.data2d(x, y, z, edges: {{ kind.starts_with?("nonuniform") }}).{{ kind.id }}.options(**options)
+      show_plot(plot, title, xlabel: xlabel, ylabel: ylabel)
+    end
+  {% end %}
+
+  {% for kind in %w[tricontour trisurface] %}
+    def {{ kind.id }}(x : Array(Number), y : Array(Number), z : Array(Number),
+                      title : String? = nil, xlabel : String? = nil, ylabel : String? = nil, **options)
+      show_plot(Plot.new.data(x, y, z).{{ kind.id }}.options(**options), title, xlabel: xlabel, ylabel: ylabel)
+    end
+  {% end %}
+
+  def polar_scatter(theta : Array(Number), r : Array(Number), title : String? = nil, color : String? = nil)
+    show_plot(Plot.new.data(theta, r).polar_scatter, title, color: color)
+  end
+
+  def pie(values : Array(Number), title : String? = nil, **options)
+    show_plot(Plot.new.data(values).pie.options(**options), title)
+  end
+
+  def step(*args, **options)
+    stairs(*args, **options)
+  end
+
+  def tricont(*args, **options)
+    tricontour(*args, **options)
+  end
+
+  def trisurf(*args, **options)
+    trisurface(*args, **options)
+  end
+
+  def nonuniformheatmap(*args, **options)
+    nonuniform_heatmap(*args, **options)
+  end
+
+  def polarheatmap(*args, **options)
+    polar_heatmap(*args, **options)
+  end
+
+  def nonuniformpolarheatmap(*args, **options)
+    nonuniform_polar_heatmap(*args, **options)
+  end
+
+  def savefig(path : String | Path, *, export_xml = false)
+    export(path, export_xml)
   end
 
   def volume(c : Array(Array(Array(Number))),
              algorithm : String? = nil,
-             title : String? = nil)
+             title : String? = nil, **options)
     plot = Plot.new.data_volume(c).volume
     plot.algorithm(algorithm) if algorithm
-    show_plot(plot, title)
+    show_plot(plot.options(**options), title)
   end
 end

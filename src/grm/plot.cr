@@ -1,8 +1,14 @@
 require "./args"
+require "../gr_common/utils"
 
 module GRM
   # Crystal-style Plot class for method chaining
   class Plot
+    include GRCommon::Utils
+
+    alias Option = Bool | Int32 | Float64 | String | Array(Int32) | Array(Float64) | Tuple(Float64, Float64)
+
+    @options = {} of String => Option
     @title : String?
     @xlabel : String?
     @ylabel : String?
@@ -12,6 +18,7 @@ module GRM
     @z_data : Array(Float64)?
     @c_data : Array(Float64)?
     @c_dims : Array(Int32)?
+    @volume : Array(Array(Array(Float64)))?
     @z_dims : Array(Int32)?
     @nbins : Int32?
     @isovalue : Float64?
@@ -23,60 +30,96 @@ module GRM
     # The caller owns the returned arguments.
     def build_series_args : LibGRM::ArgsT
       args = GRM.args_new
-
       kind = @kind || "line"
-      GRM.args_push(args, "kind", "s", kind)
-
-      case kind
-      when "line", "scatter", "barplot", "stairs", "stem", "hexbin", "polar"
-        push_xy(args)
-      when "plot3", "scatter3"
-        push_xyz(args)
-      when "hist", "polar_histogram"
-        push_x(args)
-      when "surface", "contour", "contourf"
-        push_z_grid(args, include_dims: false)
-      when "heatmap", "shade"
-        push_z_grid(args, include_dims: true)
-      when "imshow"
-        push_c_grid(args, 2)
-      when "isosurface"
-        push_c_grid(args, 3)
-        if isovalue = @isovalue
-          GRM.args_push(args, "isovalue", "d", isovalue)
-        end
-      when "volume"
-        push_c_grid(args, 3)
-        if algorithm = @algorithm
-          GRM.args_push(args, "algorithm", "s", algorithm)
-        end
-      else
-        raise ArgumentError.new("unsupported kind: #{kind}")
-      end
-
-      if color = @color
-        Args.push_color(args, kind, color)
-      end
-      if nbins = @nbins
-        GRM.args_push(args, "num_bins", "i", nbins)
-      end
-
+      # GRM selects the nonuniform Cartesian renderer from coordinate spacing.
+      GRM.args_push(args, "kind", "s", kind == "nonuniform_heatmap" ? "heatmap" : kind)
+      push_data(args, kind)
+      push_options(args, kind)
       args
     rescue ex
       GRM.args_delete(args) if args
       raise ex
     end
 
-    private def with_plot_args(&)
-      GRM.with_args(build_series_args) do |args|
-        Args.push_labels(args, @title, @xlabel, @ylabel, @zlabel)
-        yield args
+    private def push_data(args, kind)
+      case kind
+      when "line", "scatter", "barplot", "stairs", "stem", "hexbin"
+        push_xy(args)
+        push_vector(args, "z", @z_data) if @z_data && !@z_dims && kind.in?("line", "scatter")
+      when "shade"
+        push_shade(args)
+      when "polar_line", "polar_scatter"
+        push_xy(args, "theta", "r")
+      when "plot3", "line3", "scatter3", "tricontour", "trisurface"
+        push_xyz(args)
+      when "hist", "histogram", "pie"
+        push_vector(args, "x", @x_data)
+      when "polar_histogram"
+        push_vector(args, "theta", @x_data)
+      else
+        push_field(args, kind)
       end
+    end
+
+    private def push_field(args, kind)
+      case kind
+      when "surface", "contour", "contourf", "wireframe"
+        @z_dims ? push_z_grid(args, include_dims: false) : push_xyz(args)
+      when "heatmap", "nonuniform_heatmap"
+        push_heatmap(args)
+      when "polar_heatmap", "nonuniform_polar_heatmap"
+        push_heatmap(args, polar: true)
+      when "imshow"
+        push_c_grid(args)
+      when "isosurface", "volume"
+        push_volume(args, kind)
+      else
+        raise ArgumentError.new("unsupported kind: #{kind}")
+      end
+    end
+
+    private def push_options(args, kind)
+      if color = @color
+        Args.push_color(args, kind, color)
+      end
+      if nbins = @nbins
+        GRM.args_push(args, "num_bins", "i", nbins)
+      end
+      if isovalue = @isovalue
+        GRM.args_push(args, "isovalue", "d", isovalue) if kind == "isosurface"
+      end
+      if algorithm = @algorithm
+        GRM.args_push(args, "algorithm", "s", algorithm) if kind == "volume"
+      end
+      @options.each { |key, value| push_option(args, key, value) }
+    end
+
+    private def push_option(args, key, value)
+      case value
+      when Bool                    then GRM.args_push(args, key, "i", value ? 1 : 0)
+      when Int32                   then GRM.args_push(args, key, "i", value)
+      when Float64                 then GRM.args_push(args, key, "d", value)
+      when String                  then GRM.args_push(args, key, "s", value)
+      when Array(Int32)            then GRM.args_push(args, key, "nI", value.size, value)
+      when Array(Float64)          then GRM.args_push(args, key, "nD", value.size, value)
+      when Tuple(Float64, Float64) then GRM.args_push(args, key, "dd", value[0], value[1])
+      end
+    end
+
+    # :nodoc:
+    def build_subplot_args(title = nil, xlabel = nil, ylabel = nil)
+      args = build_series_args
+      Args.push_labels(args, title || @title, xlabel || @xlabel, ylabel || @ylabel, @zlabel)
+      args
+    rescue ex
+      GRM.args_delete(args) if args
+      raise ex
     end
 
     # Data setting methods (chainable)
     def data(x : Array(Number))
       @x_data = x.map(&.to_f64)
+      @y_data = @z_data = @z_dims = nil
       self
     end
 
@@ -84,6 +127,7 @@ module GRM
       raise ArgumentError.new("x and y arrays must have the same size") if x.size != y.size
       @x_data = x.map(&.to_f64)
       @y_data = y.map(&.to_f64)
+      @z_data = @z_dims = nil
       self
     end
 
@@ -92,23 +136,26 @@ module GRM
       @x_data = x.map(&.to_f64)
       @y_data = y.map(&.to_f64)
       @z_data = z.map(&.to_f64)
+      @z_dims = nil
       self
     end
 
     private def grid_size(grid, name)
       raise ArgumentError.new("#{name} must be non-empty") if grid.empty?
       cols = grid.first.size
+      raise ArgumentError.new("#{name} must be non-empty") if cols == 0
       unless grid.all? { |row| row.size == cols }
         raise ArgumentError.new("all rows of #{name} must have the same length")
       end
       {grid.size, cols}
     end
 
-    # 2D data helper for surface/contourf/heatmap/shade (z: rows x cols)
-    def data2d(x : Array(Number), y : Array(Number), z : Array(Array(Number)))
+    # z is indexed by row, then column. Heatmaps can also accept cell edges.
+    def data2d(x : Array(Number), y : Array(Number), z : Array(Array(Number)), *, edges : Bool = false)
       rows, cols = grid_size(z, "z")
-      raise ArgumentError.new("x length must equal columns (#{x.size} != #{cols})") unless x.size == cols
-      raise ArgumentError.new("y length must equal rows (#{y.size} != #{rows})") unless y.size == rows
+      extra = edges ? 1 : 0
+      raise ArgumentError.new("x length must be #{cols + extra}") unless x.size == cols + extra
+      raise ArgumentError.new("y length must be #{rows + extra}") unless y.size == rows + extra
 
       @x_data = x.map(&.to_f64)
       @y_data = y.map(&.to_f64)
@@ -116,6 +163,7 @@ module GRM
     end
 
     def data_z(z : Array(Array(Number)))
+      @x_data = @y_data = nil
       set_z_grid(z, *grid_size(z, "z"))
     end
 
@@ -128,30 +176,33 @@ module GRM
     def data_image(c : Array(Array(Number)))
       rows, cols = grid_size(c, "c")
 
+      @volume = nil
       @c_data = c.flatten.map(&.to_f64)
       @c_dims = [cols, rows]
       self
     end
 
+    # Volumes are indexed [x][y][z].
     def data_volume(c : Array(Array(Array(Number))))
-      raise ArgumentError.new("c must be non-empty") if c.empty?
-      dim_x = c.size
-      dim_y = c.first.size
-      dim_z = c.first.first.size
-      raise ArgumentError.new("all rows must have the same length") unless c.all? { |row| row.size == dim_y }
-      raise ArgumentError.new("all columns must have the same length") unless c.all? { |row| row.all? { |col| col.size == dim_z } }
+      volume_shape(c)
+      @volume = c.map(&.map(&.map(&.to_f64)))
+      @c_data = @c_dims = nil
+      self
+    end
 
-      flattened = Array(Float64).new(dim_x * dim_y * dim_z)
-      c.each do |plane|
-        plane.each do |row|
-          row.each do |value|
-            flattened << value.to_f64
-          end
-        end
-      end
+    def kind(value : String)
+      @kind = value == "polar" ? "polar_line" : value
+      self
+    end
 
-      @c_data = flattened
-      @c_dims = [dim_x, dim_y, dim_z]
+    # Forwards additional arguments using their native GRM names.
+    def option(key : String, value : Option)
+      @options[key] = value
+      self
+    end
+
+    def options(**values)
+      values.each { |key, value| option(key.to_s, value) }
       self
     end
 
@@ -176,12 +227,13 @@ module GRM
       self
     end
 
-    def hexbin
-      @kind = "hexbin"
-      self
+    def hexbin(bins : Int32? = nil)
+      @nbins = bins
+      kind("hexbin")
     end
 
     def histogram(bins : Int32 = 50)
+      raise ArgumentError.new("bins must be positive") unless bins > 0
       @kind = "hist"
       @nbins = bins
       self
@@ -228,15 +280,20 @@ module GRM
       self
     end
 
-    def polarhistogram
-      @kind = "polar_histogram"
-      self
+    def polarhistogram(bins : Int32? = nil)
+      @nbins = bins
+      kind("polar_histogram")
     end
 
     def polar
-      @kind = "polar"
-      self
+      kind("polar_line")
     end
+
+    {% for kind in %w[wireframe tricontour trisurface nonuniform_heatmap polar_heatmap nonuniform_polar_heatmap polar_scatter pie] %}
+      def {{ kind.id }}
+        kind({{ kind }})
+      end
+    {% end %}
 
     def shade(m : Int32? = nil, n : Int32? = nil)
       @kind = "shade"
@@ -254,6 +311,9 @@ module GRM
     end
 
     def algorithm(value : String)
+      unless value.in?("emission", "absorption", "mip")
+        raise ArgumentError.new("unknown volume algorithm: #{value}")
+      end
       @algorithm = value
       self
     end
@@ -284,87 +344,166 @@ module GRM
       self
     end
 
-    def show
-      with_plot_args do |args|
-        GRM.clear
-        GRM.plot(args)
+    # :nodoc:
+    def publish
+      GRM::ERROR_MUTEX.synchronize do
+        GRM.with_args(build_subplot_args) do |args|
+          GRM.switch(0)
+          GRM.clear
+          GRM.plot(args)
+        end
       end
+    end
+
+    def show
+      publish
       self
     end
 
     def render
-      GRM.render
-      self
+      show
     end
 
-    def save(path : String, *, export_xml : Bool = false)
-      with_plot_args do |args|
-        GRM.plot(args)
+    def save(path : String | Path, *, export_xml : Bool = false)
+      GRM::ERROR_MUTEX.synchronize do
+        publish
         GRM.export(path, export_xml)
       end
       self
     end
 
     def to_html(plot_id : String? = nil) : String
-      show
-      String.new(GRM.dump_html(plot_id))
+      with_merged_plot { GRM.html(plot_id) }
     end
 
     def to_json : String
-      String.new(GRM.dump_json_str)
+      with_merged_plot { GRM.json }
     end
 
-    private def push_x(args)
-      x_data = @x_data
-      raise ArgumentError.new("x data is required") unless x_data
-      GRM.args_push(args, "x", "nD", x_data.size, x_data)
+    private def with_merged_plot(&)
+      GRM::ERROR_MUTEX.synchronize do
+        GRM.with_args(build_subplot_args) do |args|
+          GRM.switch(0)
+          GRM.clear
+          GRM.merge(args)
+          yield
+        end
+      end
     end
 
-    private def push_xy(args)
-      x_data = @x_data
-      y_data = @y_data
-      raise ArgumentError.new("x and y data are required") unless x_data && y_data
-      GRM.args_push(args, "x", "nD", x_data.size, x_data)
-      GRM.args_push(args, "y", "nD", y_data.size, y_data)
+    private def push_vector(args, key, values)
+      raise ArgumentError.new("#{key} data is required") if values.nil? || values.empty?
+      GRM.args_push(args, key, "nD", values.size, values)
+    end
+
+    private def push_xy(args, x_key = "x", y_key = "y")
+      push_vector(args, x_key, @x_data)
+      push_vector(args, y_key, @y_data)
+    end
+
+    private def push_shade(args)
+      x, y = @x_data, @y_data
+      if @z_dims && x && y
+        push_vector(args, "x", y.flat_map { x })
+        push_vector(args, "y", y.flat_map { |value| Array.new(x.size, value) })
+      else
+        push_xy(args)
+      end
     end
 
     private def push_xyz(args)
-      x_data = @x_data
-      y_data = @y_data
-      z_data = @z_data
-      raise ArgumentError.new("x, y, and z data are required") unless x_data && y_data && z_data
-      GRM.args_push(args, "x", "nD", x_data.size, x_data)
-      GRM.args_push(args, "y", "nD", y_data.size, y_data)
-      GRM.args_push(args, "z", "nD", z_data.size, z_data)
+      raise ArgumentError.new("z must be a vector for this plot") if @z_dims
+      push_xy(args)
+      push_vector(args, "z", @z_data)
     end
 
     private def push_z_grid(args, include_dims : Bool)
       z_data = @z_data
       z_dims = @z_dims
       raise ArgumentError.new("z grid data is required") unless z_data && z_dims
-      GRM.args_push(args, "z", "nD", z_data.size, z_data)
+
       if include_dims
         GRM.args_push(args, "z_dims", "ii", z_dims[0], z_dims[1])
+      else
+        x, y = @x_data, @y_data
+        unless x && y && x.size == z_dims[0] && y.size == z_dims[1]
+          raise ArgumentError.new("expected one coordinate per grid column and row")
+        end
+        push_xy(args)
       end
-      if x_data = @x_data
-        GRM.args_push(args, "x", "nD", x_data.size, x_data)
-      end
-      if y_data = @y_data
-        GRM.args_push(args, "y", "nD", y_data.size, y_data)
+      push_vector(args, "z", z_data)
+    end
+
+    private def push_heatmap(args, *, polar = false)
+      push_z_grid(args, include_dims: true)
+      x, y, dims = @x_data, @y_data, @z_dims
+      if x && y && dims
+        x, y = heatmap_coordinates(x, y, dims[0], polar)
+        push_vector(args, polar ? "theta" : "x", x)
+        push_vector(args, polar ? "r" : "y", y)
       end
     end
 
-    private def push_c_grid(args, dims : Int32)
+    private def heatmap_coordinates(x, y, columns, polar)
+      # GRM's polar renderer reads one theta and one radius per cell. Its
+      # Cartesian renderer expects edges only when their spacing is irregular.
+      edges = x.size > columns
+      return edges ? {cell_centers(x), cell_centers(y)} : {x, y} if polar
+      irregular = !equidistant?(x) || !equidistant?(y)
+      if edges && !irregular
+        {cell_centers(x), cell_centers(y)}
+      elsif !edges && irregular
+        {cell_edges(x), cell_edges(y)}
+      else
+        {x, y}
+      end
+    end
+
+    private def equidistant?(coordinates)
+      return true if coordinates.size < 3
+      step = coordinates[1] - coordinates[0]
+      coordinates.each_cons_pair.all? { |left, right| ((right - left) - step).abs <= 1e-9 }
+    end
+
+    private def cell_centers(edges)
+      edges.each_cons_pair.map { |left, right| (left + right) / 2 }.to_a
+    end
+
+    private def cell_edges(centers)
+      if centers.size == 1
+        return [centers[0] - 0.5, centers[0] + 0.5]
+      end
+      edges = cell_centers(centers)
+      edges.unshift(2 * centers[0] - edges[0])
+      edges << 2 * centers[-1] - edges[-1]
+    end
+
+    private def push_c_grid(args)
       c_data = @c_data
       c_dims = @c_dims
-      raise ArgumentError.new("c grid data is required") unless c_data && c_dims
-      raise ArgumentError.new("c_dims must have length #{dims}") unless c_dims.size == dims
+      raise ArgumentError.new("image data is required") unless c_data && c_dims
       GRM.args_push(args, "c", "nD", c_data.size, c_data)
-      if dims == 2
-        GRM.args_push(args, "c_dims", "ii", c_dims[0], c_dims[1])
-      else
-        GRM.args_push(args, "c_dims", "nI", 3, c_dims)
+      GRM.args_push(args, "c_dims", "ii", c_dims[0], c_dims[1])
+    end
+
+    private def push_volume(args, kind)
+      volume = @volume || raise ArgumentError.new("volume data is required")
+      nx, ny, nz = volume_shape(volume)
+      values = kind == "isosurface" ? isosurface_values(volume, nx, ny, nz) : volume_x_fastest(volume, nx, ny, nz)
+      GRM.args_push(args, "c", "nD", values.size, values)
+      GRM.args_push(args, "c_dims", "nI", 3, [nx, ny, nz])
+    end
+
+    private def isosurface_values(volume, nx, ny, nz)
+      unless nx == ny && ny == nz && nx >= 2
+        raise ArgumentError.new("GRM isosurface requires a cubic grid with at least two voxels per axis")
       end
+      values = volume.flatten
+      low, high = values.minmax
+      unless values.all?(&.finite?) && low < high
+        raise ArgumentError.new("isosurface requires finite and varying data")
+      end
+      values
     end
   end
 end

@@ -1,6 +1,7 @@
 require "./plot"
 
 module GRM
+  # Arranges plots in a row-major grid using GRM's native subplot layout.
   class Figure
     @@next_plot_id = 1
 
@@ -10,15 +11,26 @@ module GRM
     @title : String?
     @xlabel : String?
     @ylabel : String?
+    @size : Tuple(Int32, Int32)?
     @created = false
-    @dirty = true
 
-    def initialize
-      @plot_id = @@next_plot_id
-      @@next_plot_id += 1
+    def initialize(*, @columns : Int32 = 1)
+      @plot_id = GRM::ERROR_MUTEX.synchronize do
+        id = @@next_plot_id
+        @@next_plot_id = id + 1
+        id
+      end
+      validate_layout
     end
 
-    def initialize(@plot_id : Int32)
+    def initialize(@plot_id : Int32, *, @columns : Int32 = 1)
+      validate_layout
+      GRM::ERROR_MUTEX.synchronize { @@next_plot_id = {@@next_plot_id, @plot_id + 1}.max }
+    end
+
+    private def validate_layout
+      raise ArgumentError.new("plot ID must be non-negative") if @plot_id < 0
+      raise ArgumentError.new("columns must be positive") if @columns <= 0
     end
 
     def add_plot(& : Plot -> Plot)
@@ -27,84 +39,100 @@ module GRM
 
     def add_plot(plot : Plot)
       @plots << plot
-      @dirty = true
       self
     end
 
     def show
-      return self if @plots.empty? || !@dirty
-
-      clear_plot if @created
-      @plots.each_with_index do |plot, index|
-        GRM.with_args(plot.build_series_args) do |args|
-          GRM.args_push(args, "plot_id", "i", @plot_id)
-          # Figure labels belong to the last series only.
-          Args.push_labels(args, @title, @xlabel, @ylabel) if index == @plots.size - 1
-          GRM.merge(args)
-        end
-      end
-
-      @created = true
-      @dirty = false
-      self
-    end
-
-    def save(path : String, *, export_xml : Bool = false)
       return self if @plots.empty?
 
-      select_plot
-      GRM.export(path, export_xml)
+      with_figure { GRM.plot }
       self
     end
 
+    def save(path : String | Path, *, export_xml : Bool = false)
+      return self if @plots.empty?
+
+      with_figure do
+        GRM.plot if export_xml
+        GRM.export(path, export_xml)
+      end
+      self
+    end
+
+    # Default labels for the plots in this figure, replaced by subsequent calls.
     def title(text : String)
       @title = text
-      @dirty = true
       self
     end
 
     def xlabel(text : String)
       @xlabel = text
-      @dirty = true
       self
     end
 
     def ylabel(text : String)
       @ylabel = text
-      @dirty = true
+      self
+    end
+
+    def size(width : Int32, height : Int32)
+      raise ArgumentError.new("figure dimensions must be positive") unless width > 0 && height > 0
+      @size = {width, height}
       self
     end
 
     def to_html(id : String? = nil) : String
       return "" if @plots.empty?
 
-      select_plot
-      String.new(GRM.dump_html(id))
+      with_figure { GRM.html(id) }
     end
 
     def to_json : String
       return "{}" if @plots.empty?
 
-      select_plot
-      String.new(GRM.dump_json_str)
+      with_figure { GRM.json }
     end
 
     def clear
-      clear_plot if @created
-      @plots.clear
-      @created = false
-      @dirty = true
+      GRM::ERROR_MUTEX.synchronize do
+        if @created
+          GRM.switch(@plot_id)
+          GRM.clear
+        end
+        @plots.clear
+        @created = false
+      end
       self
     end
 
-    private def select_plot
-      show
-      GRM.switch(@plot_id)
+    private def with_figure(&)
+      GRM::ERROR_MUTEX.synchronize do
+        GRM.with_args do |args|
+          if size = @size
+            GRM.args_push(args, "size", "ii", size[0], size[1])
+          end
+          push_subplots(args)
+          GRM.switch(@plot_id)
+          GRM.clear
+          GRM.merge(args)
+          @created = true
+          yield
+        end
+      end
     end
 
-    private def clear_plot
-      GRM.switch(@plot_id)
-      GRM.clear
+    private def push_subplots(args)
+      subplots = [] of LibGRM::ArgsT
+      @plots.each_with_index do |plot, index|
+        subplot = plot.build_subplot_args(@title, @xlabel, @ylabel)
+        subplots << subplot
+        GRM.args_push(subplot, "row", "i", index // @columns)
+        GRM.args_push(subplot, "col", "i", index % @columns)
+      end
+      GRM.args_push(args, "subplots", "nA", subplots.size, subplots)
+    rescue ex
+      subplots.try &.each { |subplot| GRM.args_delete(subplot) }
+      raise ex
     end
   end
 end
