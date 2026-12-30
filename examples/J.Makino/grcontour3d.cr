@@ -5,8 +5,8 @@ step = 1.0 / n
 x = Array(Float64).new(n) { |i| i * step + step / 2 }
 y = Array(Float64).new(n) { |i| i * step + step / 2 }
 z = Array(Float64).new(n * n) do |index|
-  i = index // n
-  j = index % n
+  i = index % n
+  j = index // n
   (Math.sin(x[i] * Math::PI * 2) * Math.sin(y[j] * Math::PI) + 1) / 2
 end
 levels = Array(Float64).new(11) { |i| i * 0.1 }
