@@ -336,7 +336,7 @@ module GR
     fun version = gr_version : LibC::Char*
 
     # Shading
-    fun shade = gr_shade(n : LibC::Int, x : LibC::Double*, y : LibC::Double*, lines : LibC::Int, flip : LibC::Int, h : LibC::Double*, xform : LibC::Int, bins : LibC::Int, dims : LibC::Int*)
+    fun shade = gr_shade(n : LibC::Int, x : LibC::Double*, y : LibC::Double*, lines : LibC::Int, xform : LibC::Int, roi : LibC::Double*, width : LibC::Int, height : LibC::Int, bins : LibC::Int*)
     fun shadepoints = gr_shadepoints(n : LibC::Int, x : LibC::Double*, y : LibC::Double*, xform : LibC::Int, w : LibC::Int, h : LibC::Int)
     fun shadelines = gr_shadelines(n : LibC::Int, x : LibC::Double*, y : LibC::Double*, xform : LibC::Int, w : LibC::Int, h : LibC::Int)
 
@@ -344,7 +344,7 @@ module GR
     fun panzoom = gr_panzoom(x : LibC::Double, y : LibC::Double, zoom : LibC::Double, angle : LibC::Double, xmin : LibC::Double*, xmax : LibC::Double*, ymin : LibC::Double*, ymax : LibC::Double*)
 
     # Boundary finding
-    fun findboundary = gr_findboundary(n : LibC::Int, x : LibC::Double*, y : LibC::Double*, threshold : LibC::Double, callback : (LibC::Double, LibC::Double -> LibC::Double), orientation : LibC::Int, n_out : LibC::Int*) : LibC::Int
+    fun findboundary = gr_findboundary(n : LibC::Int, x : LibC::Double*, y : LibC::Double*, radius : LibC::Double, callback : (LibC::Double, LibC::Double -> LibC::Double), capacity : LibC::Int, contour : LibC::Int*) : LibC::Int
 
     # Resampling
     fun setresamplemethod = gr_setresamplemethod(flag : LibC::UInt)

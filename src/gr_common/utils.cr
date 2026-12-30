@@ -8,17 +8,30 @@ module GRCommon
       Pointer(Int32).malloc(a.size) { |i| a[i].to_i32 }
     end
 
-    private def int32_color(color)
-      if color.responds_to?(:flatten)
-        int32(color.flatten)
-      else
-        int32(color)
+    # Grid data is ordered by rows, with x varying fastest.
+    private def grid_buffer(data : Array(Array(T)), width, height, name) forall T
+      raise ArgumentError.new("invalid grid dimensions") unless width > 0 && height > 0
+      unless data.size == height && data.all? { |row| row.size == width }
+        raise ArgumentError.new("#{name} must have #{height} rows of #{width} elements")
+      end
+      data.flatten
+    end
+
+    private def grid_buffer(data, width, height, name)
+      raise ArgumentError.new("invalid grid dimensions") unless width > 0 && height > 0
+      ensure_buffer_size(data, width.to_i64 * height, name)
+      data
+    end
+
+    private def ensure_buffer_size(data, count, name)
+      unless count >= 0 && data.size >= count
+        raise ArgumentError.new("#{name} must contain at least #{count} elements")
       end
     end
 
     private def uint8_ptr(codes)
       slice = codes.is_a?(String) ? codes.to_slice : codes
-      Pointer(UInt8).malloc(slice.size) { |i| slice[i] }
+      Pointer(UInt8).malloc(slice.size) { |i| slice[i].to_u8 }
     end
 
     # Converts a String to a C string (null-terminated UInt8 pointer)

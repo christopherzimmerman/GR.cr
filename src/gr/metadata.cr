@@ -10,7 +10,7 @@ module GR
   def getmetadata(path : Path | String) : String?
     # In 0.73.29 gr_getmetadata closes the FILE* a second time after the
     # stream reader consumes it. Open the stream ourselves to avoid that.
-    stream = Metadata.open(path.to_s.check_no_null_byte)
+    stream = NativeMemory.open(path.to_s.check_no_null_byte)
     return if stream.null?
     getmetadatafromstream(stream)
   end
@@ -23,11 +23,11 @@ module GR
     begin
       String.new(data)
     ensure
-      Metadata.free(data)
+      NativeMemory.free(data)
     end
   end
 
-  private module Metadata
+  private module NativeMemory
     {% if flag?(:win32) %}
       # The official MinGW DLLs use MSVCRT even when Crystal uses UCRT.
       # Both the FILE* and the returned allocation must use GKS's runtime.

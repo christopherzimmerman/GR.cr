@@ -175,4 +175,67 @@ describe GR do
       end
     end
   end
+
+  it "round-trips packed image data and rejects short native buffers" do
+    expect_raises(ArgumentError) { GR.drawimage(0, 1, 0, 1, 2, 2, [0_u32]) }
+    expect_raises(ArgumentError) { GR.cellarray(0, 1, 0, 1, 2, 2, [[1], [2, 3]]) }
+    expect_raises(ArgumentError) { GR.drawpath([{0, 0}, {1, 1}], [GR::MOVETO], 0) }
+    expect_raises(ArgumentError) { GR.polygonmesh3d([0], [0], [0], [3, 1, 2, 3], [0]) }
+    expect_png do |path|
+      GR.beginprint(path) do
+        GR.drawimage(0, 1, 0, 1, 2, 2, [[0xff0000ff_u32, 0xff00ff00_u32], [0xffff0000_u32, 0xffffffff_u32]])
+        GR.drawpath([{0, 0}, {1, 1}], nil, 0)
+      end
+      width, height, pixels = GR.readimage(path)
+      width.should be > 0
+      height.should be > 0
+      pixels.size.should eq(width * height)
+    end
+    GR.readimage(File.tempname).should eq({0, 0, [] of Int32})
+  end
+
+  it "accepts rectangular grids and reduces odd point counts safely" do
+    x = [0, 1, 2]
+    y = [0, 1]
+    z = [[0, 1, 2], [2, 3, 4]]
+    GR.gradient(x, y, z).should eq({[1.0] * 6, [2.0] * 6})
+    expect_raises(ArgumentError) { GR.gradient(x, y, [[0], [1]]) }
+    GR.reducepoints(x, x, 0).should eq({[] of Float64, [] of Float64})
+    GR.reducepoints(x, x, 1).should eq({[2.0], [2.0]})
+    GR.reducepoints(x, x, 5).should eq({x, x})
+    n, indices = GR.delaunay([0, 1, 0], [0, 0, 1])
+    n.should eq(1)
+    indices.sort.should eq([0, 1, 2])
+    GR.shade([0.2, 0.5, 0.8], [0.2, 0.5, 0.8], dims: {4, 3}).size.should eq(12)
+  end
+
+  it "calculates and renders a two-pass CPU volume" do
+    old_projection = GR.inqprojectiontype
+    _, _, width, height, _ = GR.inqvolumeflags
+    begin
+      GR.setprojectiontype(GR::PROJECTION_ORTHOGRAPHIC)
+      GR.setpicturesizeforvolume(24, 24)
+      expect_png do |path|
+        GR.beginprint(path) do
+          data = [0.0, 0.5, 1.0, 0.5, 0.5, 1.0, 0.5, 0.0]
+          context = GR.cpubasedvolume_2pass(2, 2, 2, data) || raise "Could not compute volume"
+          context.value.dmax.should be >= context.value.dmin
+          GR.cpubasedvolume_2pass(2, 2, 2, data, context: context).should be_nil
+        end
+      end
+      kernel = GR.volume_interp_tri_linear
+      GR.volume_interp_tri_linear_init(0.2, 0.2, 0.2)
+      point = GR::LibGR::Point3dT.new(x: 0.5, y: 0.5, z: 0.5)
+      sample = GR::LibGR::DataPoint3dT.new(pt: point, data: 1.0)
+      expect_png do |path|
+        GR.beginprint(path) do
+          low, high = GR.volume_nogrid([sample], GR::VOLUME_MIP, kernel, 0.2)
+          high.should be >= low
+        end
+      end
+    ensure
+      GR.setpicturesizeforvolume(width, height)
+      GR.setprojectiontype(old_projection)
+    end
+  end
 end

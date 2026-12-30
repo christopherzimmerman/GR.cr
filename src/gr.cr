@@ -2,6 +2,7 @@ require "./gr_common/config.cr"
 require "./gr/constants"
 require "./gr/libgr"
 require "./gr/metadata"
+require "./gr/volume"
 require "./gr_common/utils"
 
 module GR
@@ -112,7 +113,7 @@ module GR
   end
 
   def cellarray(xmin, xmax, ymin, ymax, dimx, dimy, color)
-    LibGR.cellarray(xmin, xmax, ymin, ymax, dimx, dimy, 1, 1, dimx, dimy, int32_color(color))
+    LibGR.cellarray(xmin, xmax, ymin, ymax, dimx, dimy, 1, 1, dimx, dimy, int32(grid_buffer(color, dimx, dimy, "color")))
   end
 
   def nonuniformcellarray(x, y, dimx, dimy, color)
@@ -122,21 +123,21 @@ module GR
 
     dx = (dimx == x.size ? -dimx : dimx)
     dy = (dimy == y.size ? -dimy : dimy)
-    LibGR.nonuniformcellarray(float64(x), float64(y), dx, dy, 1, 1, dimx, dimy, int32_color(color))
+    LibGR.nonuniformcellarray(float64(x), float64(y), dx, dy, 1, 1, dimx, dimy, int32(grid_buffer(color, dimx, dimy, "color")))
   end
 
   def polarcellarray(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, color)
-    LibGR.polarcellarray(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, 1, 1, dimphi, dimr, int32_color(color))
+    LibGR.polarcellarray(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, 1, 1, dimphi, dimr, int32(grid_buffer(color, dimphi, dimr, "color")))
   end
 
-  def nonuniformpolarcellarray(phi, r, dimphi, dimr, color)
+  def nonuniformpolarcellarray(phi, r, dimphi, dimr, color, *, x_org = 0.0, y_org = 0.0)
     if phi.size < dimphi || phi.size > dimphi + 1 || r.size < dimr || r.size > dimr + 1
       raise ArgumentError.new("size mismatch")
     end
 
     dphi = (dimphi == phi.size ? -dimphi : dimphi)
     dr = (dimr == r.size ? -dimr : dimr)
-    LibGR.nonuniformpolarcellarray(0, 0, float64(phi), float64(r), dphi, dr, 1, 1, dimphi, dimr, int32_color(color))
+    LibGR.nonuniformpolarcellarray(x_org, y_org, float64(phi), float64(r), dphi, dr, 1, 1, dimphi, dimr, int32(grid_buffer(color, dimphi, dimr, "color")))
   end
 
   def text(x, x1, c)
@@ -175,21 +176,18 @@ module GR
   end
 
   def surface(xa, xb, xc, i2)
-    expected = xa.size * xb.size
-    raise ArgumentError.new("size mismatch") unless xc.size == expected
+    xc = grid_buffer(xc, xa.size, xb.size, "z")
     LibGR.surface(xa.size, xb.size, float64(xa), float64(xb), float64(xc), i2)
   end
 
   def contour(xa, xb, xc, xd, i4)
-    expected = xa.size * xb.size
-    raise ArgumentError.new("size mismatch") unless xd.size == expected
+    xd = grid_buffer(xd, xa.size, xb.size, "z")
     LibGR.contour(xa.size, xb.size, xc.size, float64(xa), float64(xb),
       float64(xc), float64(xd), i4)
   end
 
   def contourf(xa, xb, xc, xd, i4)
-    expected = xa.size * xb.size
-    raise ArgumentError.new("size mismatch") unless xd.size == expected
+    xd = grid_buffer(xd, xa.size, xb.size, "z")
     LibGR.contourf(xa.size, xb.size, xc.size, float64(xa), float64(xb),
       float64(xc), float64(xd), i4)
   end
@@ -572,6 +570,7 @@ module GR
 
   def setcolormapfromrgb(r, g, b, x = nil)
     n = ensure_same_length(r, g, b)
+    ensure_same_length(r, x) if x
     x_ptr = x.nil? ? Pointer(Float64).null : float64(x)
     LibGR.setcolormapfromrgb(n, float64(r), float64(g), float64(b), x_ptr)
   end
@@ -691,11 +690,14 @@ module GR
 
   def drawpath(vertices, codes, fill)
     n = vertices.size
+    return if n == 0
+    codes = codes.to_slice if codes.is_a?(String)
+    ensure_buffer_size(codes, n, "codes") if codes
     ptr = Pointer(LibGR::VertexT).malloc(n)
     vertices.each_with_index do |(x, y), i|
       ptr[i] = LibGR::VertexT.new(x: x.to_f64, y: y.to_f64)
     end
-    LibGR.drawpath(n, ptr, uint8_ptr(codes), fill)
+    LibGR.drawpath(n, ptr, codes ? uint8_ptr(codes) : Pointer(UInt8).null, fill)
   end
 
   def setarrowstyle(style)
@@ -711,21 +713,19 @@ module GR
   end
 
   def readimage(path)
-    width = Pointer(Int32).malloc
-    height = Pointer(Int32).malloc
-    data = Pointer(Pointer(Int32)).malloc
-    LibGR.readimage(to_cchar(path), width, height, data)
-    if width.value > 0 && height.value > 0 && !data.value.null?
-      size = width.value * height.value
-      pixels = Array(Int32).new(size) { |i| data.value[i] }
-      {width.value, height.value, pixels}
-    else
-      {0, 0, [] of Int32}
+    status = LibGR.readimage(to_cchar(path), out width, out height, out pixels)
+    return {0, 0, [] of Int32} unless status == 0 && !pixels.null?
+
+    begin
+      {width, height, Slice.new(pixels, width * height).to_a}
+    ensure
+      NativeMemory.free(pixels)
     end
   end
 
   def drawimage(xmin, xmax, ymin, ymax, width, height, data, model = 0)
-    LibGR.drawimage(xmin, xmax, ymin, ymax, width, height, int32(data), model)
+    pixels = grid_buffer(data, width, height, "data").map(&.to_i32!)
+    LibGR.drawimage(xmin, xmax, ymin, ymax, width, height, pixels, model)
   end
 
   def importgraphics(path)
@@ -746,7 +746,7 @@ module GR
   end
 
   def setcoordxform(mat)
-    LibGR.setcoordxform(float64(mat))
+    LibGR.setcoordxform(float64(grid_buffer(mat, 2, 3, "matrix")))
   end
 
   def begingraphics(path)
@@ -768,6 +768,10 @@ module GR
 
   def startlistener
     LibGR.startlistener
+  end
+
+  def setcallback(callback)
+    LibGR.setcallback(callback)
   end
 
   def inqgrplotport
@@ -809,6 +813,22 @@ module GR
 
   def resizeselection(type, x, y)
     LibGR.resizeselection(type, x, y)
+  end
+
+  def setbboxcallback(id, callback, hit_callback = nil)
+    LibGR.setbboxcallback(id, callback, hit_callback)
+  end
+
+  def cancelbboxcallback
+    LibGR.cancelbboxcallback
+  end
+
+  def beginpartial(id, callback)
+    LibGR.beginpartial(id, callback)
+  end
+
+  def endpartial(id)
+    LibGR.endpartial(id)
   end
 
   def inqbbox
@@ -870,27 +890,32 @@ module GR
 
   def delaunay(x, y)
     n = ensure_same_length(x, y)
-    ntri = Pointer(Int32).malloc
-    triangles = Pointer(Pointer(Int32)).malloc
-    LibGR.delaunay(n, float64(x), float64(y), ntri, triangles)
-    if ntri.value > 0 && !triangles.value.null?
-      count = ntri.value * 3
-      data = Array(Int32).new(count) { |i| triangles.value[i] }
-      {ntri.value, data}
-    else
-      {0, [] of Int32}
+    return {0, [] of Int32} if n < 3
+
+    LibGR.delaunay(n, float64(x), float64(y), out count, out triangles)
+    return {0, [] of Int32} if triangles.null?
+
+    begin
+      {count, Slice.new(triangles, count * 3).to_a}
+    ensure
+      NativeMemory.free(triangles)
     end
   end
 
   def reducepoints(x, y, n_out)
     n = ensure_same_length(x, y)
-    x_out = Pointer(Float64).malloc(n_out)
-    y_out = Pointer(Float64).malloc(n_out)
-    LibGR.reducepoints(n, float64(x), float64(y), n_out, x_out, y_out)
-    {
-      Array(Float64).new(n_out) { |i| x_out[i] },
-      Array(Float64).new(n_out) { |i| y_out[i] },
-    }
+    raise ArgumentError.new("n_out must be non-negative") if n_out < 0
+    return {x.map(&.to_f64), y.map(&.to_f64)} if n_out >= n
+
+    x_out = Array(Float64).new(n_out, 0.0)
+    y_out = Array(Float64).new(n_out, 0.0)
+    paired = n_out - n_out % 2
+    LibGR.reducepoints(n, float64(x), float64(y), paired, x_out, y_out) if paired > 0
+    if n_out.odd?
+      x_out[-1] = x[n - 1].to_f64
+      y_out[-1] = y[n - 1].to_f64
+    end
+    {x_out, y_out}
   end
 
   # Returns indices of the input points along the boundary.
@@ -909,6 +934,9 @@ module GR
   end
 
   def gradient(x, y, z, nx = x.size, ny = y.size)
+    ensure_buffer_size(x, nx, "x")
+    ensure_buffer_size(y, ny, "y")
+    z = grid_buffer(z, nx, ny, "z")
     u = Pointer(Float64).malloc(nx * ny)
     v = Pointer(Float64).malloc(nx * ny)
     LibGR.gradient(nx, ny, float64(x), float64(y), float64(z), u, v)
@@ -919,23 +947,46 @@ module GR
   end
 
   def quiver(x, y, u, v, color)
-    LibGR.quiver(x.size, y.size, float64(x), float64(y), float64(u), float64(v), color)
+    LibGR.quiver(x.size, y.size, float64(x), float64(y),
+      float64(grid_buffer(u, x.size, y.size, "u")), float64(grid_buffer(v, x.size, y.size, "v")), color)
   end
 
   def interp2(x, y, z, xq, yq, method, extrapval)
+    z = grid_buffer(z, x.size, y.size, "z")
     zq = Pointer(Float64).malloc(xq.size * yq.size)
     LibGR.interp2(x.size, y.size, float64(x), float64(y), float64(z), xq.size, yq.size,
       float64(xq), float64(yq), zq, method, extrapval)
     Array(Float64).new(xq.size * yq.size) { |i| zq[i] }
   end
 
-  def shade(x, y, lines, flip, h, xform, bins, dims)
-    LibGR.shade(x.size, float64(x), float64(y), lines, flip, float64(h), xform, bins, int32(dims))
+  # Compute and transform a raster of point or line densities.
+  def shade(x, y, *, lines : Bool = false, xform = XFORM_LINEAR, roi = inqwindow, dims = {1200, 1200})
+    width, height = dims
+    raise ArgumentError.new("invalid raster dimensions") unless width > 0 && height > 0
+
+    bins = Array(Int32).new(width * height, 0)
+    shade(x, y, lines ? 1 : 0, xform, roi, width, height, bins)
+    bins
+  end
+
+  def shade(x, y, lines, xform, roi, width, height, bins)
+    n = ensure_same_length(x, y)
+    ensure_buffer_size(roi, 4, "roi")
+    ensure_buffer_size(bins, width.to_i64 * height, "bins") unless bins.is_a?(Pointer)
+    LibGR.shade(n, float64(x), float64(y), lines, xform, float64(roi), width, height, bins)
   end
 
   def shadepoints(x, y, xform, w, h)
     n = ensure_same_length(x, y)
     LibGR.shadepoints(n, float64(x), float64(y), xform, w, h)
+  end
+
+  def shadepoints(x, y, *, dims = {1200, 1200}, xform = XFORM_LINEAR)
+    shadepoints(x, y, xform, dims[0], dims[1])
+  end
+
+  def shadelines(x, y, *, dims = {1200, 1200}, xform = XFORM_LINEAR)
+    shadelines(x, y, xform, dims[0], dims[1])
   end
 
   def shadelines(x, y, xform, w, h)
@@ -1108,7 +1159,18 @@ module GR
 
   def polygonmesh3d(x, y, z, faces, colors)
     npoints = ensure_same_length(x, y, z)
-    LibGR.polygonmesh3d(npoints, float64(x), float64(y), float64(z), colors.size, int32(faces), int32(colors))
+    offset = 0
+    colors.size.times do
+      count = faces[offset]? || raise ArgumentError.new("missing face")
+      offset += 1
+      raise ArgumentError.new("invalid face size") unless 3 <= count <= faces.size - offset
+      count.times do
+        raise ArgumentError.new("invalid vertex index") unless 1 <= faces[offset] <= npoints
+        offset += 1
+      end
+    end
+    raise ArgumentError.new("extra face data") unless offset == faces.size
+    LibGR.polygonmesh3d(npoints, float64(x), float64(y), float64(z), colors.size, int32(faces), colors.map(&.to_i32!))
   end
 
   def setmathfont(font)
