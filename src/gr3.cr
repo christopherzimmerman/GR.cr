@@ -6,6 +6,9 @@ require "./gr3/molecule"
 require "./gr/constants"
 require "./gr_common/utils"
 
+# Builds and renders 3D scenes. The draw list holds instances of GR3
+# meshes until `clear` or `terminate`. Use `export` to render the list
+# to a file or `getimage` to read the rendered pixels.
 module GR3
   include GRCommon::Utils
   extend self
@@ -103,6 +106,8 @@ module GR3
     with_error_check { LibGR3.init(attrib_list || Pointer(Int32).null) }
   end
 
+  # Initializes GR3 with a flat list of attribute/value pairs. An explicit
+  # `IA_END_OF_LIST` terminator is optional for Crystal arrays.
   def init(attributes)
     entries = attributes.map(&.to_i32).to_a
     entries.pop if entries.size.odd? && entries.last == IA_END_OF_LIST
@@ -114,6 +119,7 @@ module GR3
     init(entries.to_unsafe)
   end
 
+  # Releases the GR3 context, including its draw list and native meshes.
   def terminate
     with_error_check { LibGR3.terminate }
   end
@@ -122,6 +128,8 @@ module GR3
     with_error_check { LibGR3.free(pointer) }
   end
 
+  # Returns `{code, line, file}` for the most recent native error.
+  # Use `clear: false` to inspect it without clearing it.
   def geterror(clear : Bool = true)
     line = 0
     file = Pointer(LibC::Char).null
@@ -147,6 +155,8 @@ module GR3
     with_error_check { LibGR3.setlogcallback(log_func) }
   end
 
+  # Removes all objects from the draw list. Meshes still owned by the
+  # caller can be reused.
   def clear
     with_error_check { LibGR3.clear }
   end
@@ -163,6 +173,8 @@ module GR3
     with_error_check { LibGR3.getimage(width, height, use_alpha, pixels) }
   end
 
+  # Renders the current draw list into a byte slice. Each pixel is RGB
+  # when `use_alpha` is false and RGBA when it is true.
   def getimage(width, height, use_alpha = true)
     raise ArgumentError.new("invalid image dimensions") unless width > 0 && height > 0
     bpp = use_alpha ? 4 : 3
@@ -187,6 +199,9 @@ module GR3
     createmesh(n, vertices, normals, colors)
   end
 
+  # Creates a mesh from `n` vertices. Positions, normals, and RGB colors
+  # each contain three components per vertex. Call `deletemesh` when
+  # you no longer need the returned mesh ID.
   def createmesh(n, vertices, normals, colors)
     vertices, normals, colors = mesh_buffers(n, vertices, normals, colors)
     mesh_ptr = uninitialized Int32
@@ -194,6 +209,8 @@ module GR3
     mesh_ptr
   end
 
+  # Creates a mesh from vertex attributes and zero-based triangle indices.
+  # Each consecutive triple of indices describes one triangle.
   def createindexedmesh(number_of_vertices, vertices, normals, colors,
                         number_of_indices, indices)
     vertices, normals, colors = mesh_buffers(number_of_vertices, vertices, normals, colors)
@@ -221,6 +238,11 @@ module GR3
     createindexedmesh(number_of_vertices, vertices, normals, colors, number_of_indices, indices)
   end
 
+  # Adds `n` instances of a mesh. Each instance has an xyz position,
+  # forward direction, up direction, and scale. Its color is RGB in
+  # `TRANSPARENCY_OPAQUE` mode, RGB plus one alpha value in
+  # `TRANSPARENCY_TRANSMIT` mode, or RGB plus three alpha values in
+  # `TRANSPARENCY_FILTER` mode.
   def drawmesh(mesh, n, positions, directions, ups, colors, scales)
     positions = float_buffer(positions, n * 3, "positions")
     directions = float_buffer(directions, n * 3, "directions")
@@ -243,6 +265,8 @@ module GR3
     end
   end
 
+  # Releases the caller's reference to a mesh. Instances already in the
+  # draw list retain their references until `clear` or `terminate`.
   def deletemesh(mesh)
     with_error_check { LibGR3.deletemesh(mesh) }
   end
@@ -301,6 +325,8 @@ module GR3
     with_error_check { LibGR3.setcameraprojectionparameters(vertical_field_of_view, znear, zfar) }
   end
 
+  # Returns `{vertical_field_of_view, near_plane, far_plane}`. The field
+  # of view is in degrees.
   def getcameraprojectionparameters
     vfov = znear = zfar = 0_f32
     getcameraprojectionparameters(pointerof(vfov), pointerof(znear), pointerof(zfar))
@@ -319,6 +345,8 @@ module GR3
     with_error_check { LibGR3.setbackgroundcolor(red, green, blue, alpha) }
   end
 
+  # Returns `{directions, colors}` for up to the requested number of lights.
+  # Both arrays are flat with three components per light.
   def getlightsources(max_num_lights = 16)
     raise ArgumentError.new("maximum light count must be non-negative") if max_num_lights < 0
     return {[] of Float32, [] of Float32} if max_num_lights == 0
@@ -365,6 +393,8 @@ module GR3
     with_error_check { LibGR3.setquality(quality) }
   end
 
+  # Renders the draw list to a file. The filename extension selects the
+  # format, and the width and height are in pixels.
   def export(filename, width, height)
     with_error_check { LibGR3.export(filename, width, height) }
   end
@@ -406,6 +436,7 @@ module GR3
     with_error_check { LibGR3.setorthographicprojection(left, right, bottom, top, znear, zfar) }
   end
 
+  # Returns the column-major 4 by 4 view matrix as a flat static array.
   def getviewmatrix
     matrix = StaticArray(Float32, 16).new(0_f32)
     getviewmatrix(matrix)

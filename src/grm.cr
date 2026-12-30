@@ -6,6 +6,9 @@ require "./grm/args"
 require "./grm/plot"
 require "./grm/figure"
 
+# Creates and renders plots with GRM. Use `Plot` for one subplot,
+# `Figure` for a grid of subplots, or `Args` to pass native GRM keys
+# directly.
 module GRM
   extend self
 
@@ -85,6 +88,8 @@ module GRM
     ERROR_MUTEX.synchronize { LibGRM.validate != 0 }
   end
 
+  # Releases the native GRM context and its plot state. Crystal `Plot`
+  # and `Figure` objects can still rebuild that state from their data.
   def finalize
     ERROR_MUTEX.synchronize do
       LibGRM.finalize
@@ -97,6 +102,9 @@ module GRM
     merge unless @@initialized
   end
 
+  # Writes the active figure using the format selected by the filename.
+  # Set `export_xml` to attach the graphics tree where the native format
+  # supports it.
   def export(path, export_xml : Bool)
     export(path, export_xml ? 1 : 0)
   end
@@ -108,6 +116,8 @@ module GRM
     end
   end
 
+  # Returns the native HTML buffer. Use `html` for a managed string.
+  # Nonempty buffers must be released with the C runtime used by GRM.
   def dump_html(plot_id)
     ERROR_MUTEX.synchronize do
       initialize_context
@@ -115,6 +125,9 @@ module GRM
     end
   end
 
+  # Returns the native GRM serialization buffer. Use `json` for a managed
+  # string with standard JSON number syntax. Nonempty buffers must be
+  # released with the C runtime used by GRM.
   def dump_json_str
     ERROR_MUTEX.synchronize do
       initialize_context
@@ -122,6 +135,9 @@ module GRM
     end
   end
 
+  # Returns an HTML fragment for the active figure. The embedding page
+  # must provide JSTerm. Use a distinct `plot_id` for each fragment on the
+  # same page. IDs accept letters, digits, underscores, and hyphens.
   def html(plot_id : String? = nil)
     if plot_id && !plot_id.matches?(/\A[A-Za-z0-9_-]+\z/)
       raise ArgumentError.new("invalid HTML plot ID")
@@ -129,6 +145,8 @@ module GRM
     copy_dump(dump_html(plot_id))
   end
 
+  # Serializes the active figure as JSON. Nonfinite numeric values become
+  # JSON `null`.
   def json
     # GRM spells integral doubles with a trailing dot and uses NAN for gaps.
     # Keep quoted strings intact while making the dump valid JSON.
@@ -143,6 +161,7 @@ module GRM
     end
   end
 
+  # Returns the native graphics tree and its data context as XML.
   def graphics_tree
     ERROR_MUTEX.synchronize do
       initialize_context
@@ -160,6 +179,8 @@ module GRM
     end
   end
 
+  # Activates the figure identified by a nonnegative ID. GRM creates
+  # the figure if it does not yet exist.
   def switch(id)
     with_status_check("switch") do
       initialize_context
@@ -228,6 +249,9 @@ module GRM
   end
 
   # High-level convenience helpers (Plot-based)
+  # Draws matching coordinate arrays and returns the native success code.
+  # Omitted `kind` selects a line plot. Extra keyword arguments use native
+  # GRM key names.
   def plot(x : Array(Number), y : Array(Number), z : Array(Number)? = nil,
            kind : String = "line", title : String? = nil,
            xlabel : String? = nil, ylabel : String? = nil, zlabel : String? = nil,
@@ -260,6 +284,7 @@ module GRM
     plot.options(**options).publish
   end
 
+  # Draws y values at consecutive x coordinates starting at 1.
   def plot(y : Array(Number), **options)
     plot(Array.new(y.size) { |i| i + 1 }, y, **options)
   end
@@ -403,6 +428,8 @@ module GRM
     show_plot(plot.options(**options), title)
   end
 
+  # Draws a Cartesian point-density plot. Use native `x_bins` and `y_bins`
+  # options to set the raster dimensions.
   def shade(x : Array(Number), y : Array(Number), title : String? = nil,
             xlabel : String? = nil, ylabel : String? = nil, **options)
     show_plot(Plot.new.data(x, y).shade.options(**options), title, xlabel: xlabel, ylabel: ylabel)

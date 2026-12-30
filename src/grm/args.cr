@@ -1,11 +1,15 @@
 require "./libgrm"
 
 module GRM
-  # Managed argument container
+  # Owns a native GRM argument container. Strings and numeric arrays are
+  # copied by GRM. Inserting another `Args` transfers ownership of its native
+  # container to the parent and invalidates the original Crystal handle.
   class Args
     @ptr : LibGRM::ArgsT
     getter? deleted : Bool
 
+    # Borrows the underlying native pointer. The pointer becomes invalid
+    # when its native owner deletes the container.
     def ptr : LibGRM::ArgsT
       raise ArgumentError.new("Argument container is already consumed or deleted") if @deleted
       @ptr
@@ -43,6 +47,16 @@ module GRM
       @deleted = false
     end
 
+    # Creates a container from native GRM keys and Crystal values.
+    #
+    # ```
+    # args = GRM::Args.new(kind: "line", x: [1.0, 2.0], y: [2.0, 4.0])
+    # begin
+    #   GRM.plot(args)
+    # ensure
+    #   args.delete
+    # end
+    # ```
     def initialize(**args)
       initialize
       args.each { |key, value| push(key.to_s, value) }
@@ -67,6 +81,8 @@ module GRM
       raise ex
     end
 
+    # Releases the native container and any children it owns. Repeated
+    # calls after deleting or transferring it are harmless.
     def delete
       return if @deleted
       @deleted = true
@@ -109,6 +125,8 @@ module GRM
       GRM.args_push(ptr, key, "d", value.to_f64)
     end
 
+    # Transfers a child container to this container. Use the parent to
+    # manage its lifetime from this point on.
     def push(key : String, value : Args)
       raise ArgumentError.new("Argument container cannot own itself") if same?(value)
       GRM.args_push(ptr, key, "a", value.ptr)
@@ -133,6 +151,8 @@ module GRM
       GRM.args_push(ptr, key, "nD", data.size, data.to_unsafe)
     end
 
+    # Transfers distinct child containers to this container as a native
+    # argument array, for example under the `subplots` or `series` key.
     def push(key : String, values : Array(Args))
       raise ArgumentError.new("Array value for key '#{key}' cannot be empty") if values.empty?
       if values.includes?(self) || values.uniq.size != values.size
@@ -143,6 +163,8 @@ module GRM
       values.each(&.mark_deleted!)
     end
 
+    # Stores a rectangular numeric matrix as a flat array and writes its
+    # dimensions as `[columns, rows]` under `"<key>_dims"`.
     def push(key : String, values : Array(Array(T))) forall T
       raise ArgumentError.new("Array value for key '#{key}' cannot be empty") if values.empty?
       cols = values.first.size

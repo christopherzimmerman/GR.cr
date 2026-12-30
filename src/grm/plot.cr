@@ -2,7 +2,16 @@ require "./args"
 require "../gr_common/utils"
 
 module GRM
-  # Crystal-style Plot class for method chaining
+  # Configures one GRM subplot. Chain data, plot type, labels, and native
+  # options, then call `show` or `save`. A new plot defaults to a line.
+  #
+  # ```
+  # GRM::Plot.new.data([0, 1, 2], [1, 2, 4])
+  #   .scatter
+  #   .xlabel("Time")
+  #   .options(x_grid: false)
+  #   .save("scatter.png")
+  # ```
   class Plot
     include GRCommon::Utils
 
@@ -27,7 +36,8 @@ module GRM
     getter kind : String?
     getter color : String?
 
-    # The caller owns the returned arguments.
+    # Builds a native argument container for this plot. The caller owns
+    # it and can use `GRM.with_args` to release it after use.
     def build_series_args : LibGRM::ArgsT
       args = GRM.args_new
       kind = @kind || "line"
@@ -116,13 +126,16 @@ module GRM
       raise ex
     end
 
-    # Data setting methods (chainable)
+    # Sets a single vector of samples for a histogram, polar histogram,
+    # or pie chart.
     def data(x : Array(Number))
       @x_data = x.map(&.to_f64)
       @y_data = @z_data = @z_dims = nil
       self
     end
 
+    # Sets matching x and y vectors for Cartesian plots. For polar
+    # plots these vectors represent angle in radians and radius.
     def data(x : Array(Number), y : Array(Number))
       raise ArgumentError.new("x and y arrays must have the same size") if x.size != y.size
       @x_data = x.map(&.to_f64)
@@ -131,6 +144,7 @@ module GRM
       self
     end
 
+    # Sets matching x, y and z vectors for 3D or scattered-data plots.
     def data(x : Array(Number), y : Array(Number), z : Array(Number))
       raise ArgumentError.new("x, y, and z arrays must have the same size") if x.size != y.size || x.size != z.size
       @x_data = x.map(&.to_f64)
@@ -150,7 +164,10 @@ module GRM
       {grid.size, cols}
     end
 
-    # z is indexed by row, then column. Heatmaps can also accept cell edges.
+    # Sets a grid indexed as `z[row][column]`, with x along columns and
+    # y along rows. Set `edges: true` for heatmaps with one more
+    # coordinate than cells along each axis. With a polar heatmap, x
+    # means theta and y means radius. Polar edges are converted to centers.
     def data2d(x : Array(Number), y : Array(Number), z : Array(Array(Number)), *, edges : Bool = false)
       rows, cols = grid_size(z, "z")
       extra = edges ? 1 : 0
@@ -162,6 +179,7 @@ module GRM
       set_z_grid(z, rows, cols)
     end
 
+    # Sets a heatmap grid whose coordinates are inferred from the dimensions.
     def data_z(z : Array(Array(Number)))
       @x_data = @y_data = nil
       set_z_grid(z, *grid_size(z, "z"))
@@ -173,6 +191,8 @@ module GRM
       self
     end
 
+    # Sets image samples in row order for `imshow`. All rows must have
+    # the same number of columns.
     def data_image(c : Array(Array(Number)))
       rows, cols = grid_size(c, "c")
 
@@ -201,12 +221,13 @@ module GRM
       self
     end
 
+    # Sets native GRM keys in one call. For example,
+    # `options(x_lim: {0.0, 5.0}, colormap: 44, x_grid: false)`.
     def options(**values)
       values.each { |key, value| option(key.to_s, value) }
       self
     end
 
-    # Plot type methods (chainable)
     def scatter
       @kind = "scatter"
       self
@@ -249,7 +270,7 @@ module GRM
       self
     end
 
-    # Grid dimensions come from the data. Keep the optional m and n parameters for callers.
+    # Selects a surface plot. Grid dimensions are inferred from the supplied data.
     def surface(m : Int32? = nil, n : Int32? = nil)
       @kind = "surface"
       self
@@ -280,6 +301,8 @@ module GRM
       self
     end
 
+    # Selects a polar histogram of angles in radians. GRM chooses the bin
+    # count when `bins` is omitted.
     def polarhistogram(bins : Int32? = nil)
       @nbins = bins
       kind("polar_histogram")
@@ -318,7 +341,6 @@ module GRM
       self
     end
 
-    # Label methods (chainable)
     def title(text : String)
       @title = text
       self
@@ -355,6 +377,7 @@ module GRM
       end
     end
 
+    # Draws this plot on the current workstation.
     def show
       publish
       self
@@ -364,6 +387,9 @@ module GRM
       show
     end
 
+    # Writes this plot to a file. The filename extension selects the
+    # format. Set `export_xml` to attach the graphics tree to supported
+    # formats such as SVG.
     def save(path : String | Path, *, export_xml : Bool = false)
       GRM::ERROR_MUTEX.synchronize do
         publish
@@ -372,10 +398,13 @@ module GRM
       self
     end
 
+    # Returns a JSTerm HTML fragment for this plot. See `GRM.html` for
+    # embedding requirements.
     def to_html(plot_id : String? = nil) : String
       with_merged_plot { GRM.html(plot_id) }
     end
 
+    # Serializes the current plot data and options as JSON.
     def to_json : String
       with_merged_plot { GRM.json }
     end

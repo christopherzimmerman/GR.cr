@@ -66,6 +66,13 @@ module GR3
     end
   end
 
+  # Creates an isosurface mesh from `grid[x][y][z]`. The grid needs at
+  # least two samples along each axis. Floating-point samples and levels
+  # are scaled from `0.0..1.0`. Integer samples and levels use UInt16 units.
+  #
+  # `step` and `offset` are xyz vectors for voxel spacing and grid origin.
+  # When both are omitted, the grid spans -1 to 1 on each axis. Call
+  # `deletemesh` when you no longer need the returned mesh ID.
   def createisosurfacemesh(grid : Array(Array(Array(T))), isolevel = 0.5, *, step = nil, offset = nil) forall T
     voxels = VoxelGrid.new(grid, step, offset)
     createisosurfacemesh(voxels.data, VoxelGrid.intensity(isolevel), *voxels.native_args)
@@ -75,6 +82,9 @@ module GR3
     createisosurfacemesh(grid, isolevel, step: step, offset: offset)
   end
 
+  # Returns the isosurface triangles and their vertex normals as native
+  # struct values copied into a Crystal array. The input grid, level,
+  # spacing, and origin have the same meaning as in `createisosurfacemesh`.
   def triangulate(grid : Array(Array(Array(T))), isolevel = 0.5, *, step = nil, offset = nil) forall T
     voxels = VoxelGrid.new(grid, step, offset)
     triangles = Pointer(LibGR3::TriangleT).null
@@ -138,8 +148,10 @@ module GR3
     end
   {% end %}
 
-  # With no positions, creates all three midpoint slices. Otherwise creates
-  # only the requested slices. The caller owns the returned mesh IDs.
+  # Returns `{x_mesh, y_mesh, z_mesh}`, using `nil` for unrequested slices.
+  # Each position is a fraction of the grid along its axis, clamped to
+  # `0.0..1.0`. With all positions omitted, creates three midpoint slices.
+  # Release each returned mesh ID with `deletemesh`.
   def createslicemeshes(grid : Array(Array(Array(T))), *, x : Number? = nil, y : Number? = nil, z : Number? = nil,
                         step = nil, offset = nil) forall T
     x = y = z = 0.5 if x.nil? && y.nil? && z.nil?
@@ -156,6 +168,9 @@ module GR3
     end
   end
 
+  # Adds slices to the draw list and releases their temporary mesh IDs.
+  # The x, y and z positions are fractions of the grid along each axis.
+  # With all positions omitted, draws the three midpoint slices.
   def drawslicemeshes(grid : Array(Array(Array(T))), *, x : Number? = nil, y : Number? = nil, z : Number? = nil,
                       step = nil, offset = nil, translation = {0.0, 0.0, 0.0}, direction = {0.0, 0.0, 1.0},
                       up = {0.0, 1.0, 0.0}, color = {1.0, 1.0, 1.0}, scale = {1.0, 1.0, 1.0}) forall T

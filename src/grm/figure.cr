@@ -14,6 +14,8 @@ module GRM
     @size : Tuple(Int32, Int32)?
     @created = false
 
+    # Creates a figure with an automatically assigned ID and the given
+    # number of subplot columns.
     def initialize(*, @columns : Int32 = 1)
       @plot_id = GRM::ERROR_MUTEX.synchronize do
         id = @@next_plot_id
@@ -23,6 +25,8 @@ module GRM
       validate_layout
     end
 
+    # Creates a figure that uses the given GRM figure ID. Use a distinct
+    # ID to keep this figure separate from other active figures.
     def initialize(@plot_id : Int32, *, @columns : Int32 = 1)
       validate_layout
       GRM::ERROR_MUTEX.synchronize { @@next_plot_id = {@@next_plot_id, @plot_id + 1}.max }
@@ -33,15 +37,19 @@ module GRM
       raise ArgumentError.new("columns must be positive") if @columns <= 0
     end
 
+    # Yields a new plot and adds the plot returned by the block.
     def add_plot(& : Plot -> Plot)
       add_plot(yield Plot.new)
     end
 
+    # Adds the subplot at the next position in row-major order.
+    # The figure uses the current plot settings each time it renders.
     def add_plot(plot : Plot)
       @plots << plot
       self
     end
 
+    # Draws the subplots together on the current workstation.
     def show
       return self if @plots.empty?
 
@@ -49,6 +57,9 @@ module GRM
       self
     end
 
+    # Writes the figure to an image or document. The filename extension
+    # selects the format. `export_xml` embeds the GRM graphics tree in
+    # supported formats such as SVG.
     def save(path : String | Path, *, export_xml : Bool = false)
       return self if @plots.empty?
 
@@ -59,40 +70,48 @@ module GRM
       self
     end
 
-    # Default labels for the plots in this figure, replaced by subsequent calls.
+    # Overrides the title in every subplot. Set titles on the individual
+    # plots to give each subplot its own title.
     def title(text : String)
       @title = text
       self
     end
 
+    # Overrides the x-axis label in every subplot.
     def xlabel(text : String)
       @xlabel = text
       self
     end
 
+    # Overrides the y-axis label in every subplot.
     def ylabel(text : String)
       @ylabel = text
       self
     end
 
+    # Sets the figure width and height in pixels.
     def size(width : Int32, height : Int32)
       raise ArgumentError.new("figure dimensions must be positive") unless width > 0 && height > 0
       @size = {width, height}
       self
     end
 
+    # Returns a JSTerm HTML fragment for these subplots. See `GRM.html`
+    # for the embedding requirements.
     def to_html(id : String? = nil) : String
       return "" if @plots.empty?
 
       with_figure { GRM.html(id) }
     end
 
+    # Serializes the current subplot data and options as JSON.
     def to_json : String
       return "{}" if @plots.empty?
 
       with_figure { GRM.json }
     end
 
+    # Removes the subplots so the figure can be populated again.
     def clear
       GRM::ERROR_MUTEX.synchronize do
         if @created

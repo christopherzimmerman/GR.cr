@@ -5,6 +5,10 @@ require "./gr/metadata"
 require "./gr/volume"
 require "./gr_common/utils"
 
+# Draws with GR using the current GKS workstation.
+#
+# Use `beginprint` with a block for file output or `updatews` to submit
+# drawing commands to the current workstation.
 module GR
   include GRCommon::Utils
   extend self
@@ -25,6 +29,7 @@ module GR
     LibGR.closegks
   end
 
+  # Flushes drawing commands to the current workstation.
   def updatews
     LibGR.updatews
   end
@@ -58,6 +63,11 @@ module GR
     LibGR.configurews
   end
 
+  # Draws a line through matching x and y coordinates in world coordinates.
+  #
+  # `linewidth` can be a single width or an array with one width per point.
+  # `line_z` can be a packed RGB color or an array of scalars mapped through
+  # the current colormap. Omitted attributes use the current line settings.
   def polyline(x, y, linewidth = nil, line_z = nil)
     n = ensure_same_length(x, y)
     return LibGR.polyline(n, float64(x), float64(y)) if linewidth.nil? && line_z.nil?
@@ -67,6 +77,11 @@ module GR
     gdp(x, y, GDP_DRAW_LINES, sizes.zip(colors).flat_map(&.to_a))
   end
 
+  # Draws the current marker symbol at matching x and y coordinates.
+  #
+  # `markersize` can be a single scale factor or one per point. An array
+  # passed as `marker_z` maps scalars through the current colormap. A scalar
+  # `marker_z` is a packed RGB color.
   def polymarker(x, y, markersize = nil, marker_z = nil)
     n = ensure_same_length(x, y)
     return LibGR.polymarker(n, float64(x), float64(y)) if markersize.nil? && marker_z.nil?
@@ -112,10 +127,15 @@ module GR
     LibGR.fillarea(n, float64(x), float64(y))
   end
 
+  # Draws indexed colors in a `dimx` by `dimy` raster. Supply rows of
+  # `dimx` color indices or a flat array with x varying fastest.
   def cellarray(xmin, xmax, ymin, ymax, dimx, dimy, color)
     LibGR.cellarray(xmin, xmax, ymin, ymax, dimx, dimy, 1, 1, dimx, dimy, int32(grid_buffer(color, dimx, dimy, "color")))
   end
 
+  # Draws a raster with nonuniform cell spacing. Each coordinate array
+  # can specify cell centers (one per cell) or edges (one more than the
+  # number of cells).
   def nonuniformcellarray(x, y, dimx, dimy, color)
     if x.size < dimx || x.size > dimx + 1 || y.size < dimy || y.size > dimy + 1
       raise ArgumentError.new("size mismatch")
@@ -126,10 +146,15 @@ module GR
     LibGR.nonuniformcellarray(float64(x), float64(y), dx, dy, 1, 1, dimx, dimy, int32(grid_buffer(color, dimx, dimy, "color")))
   end
 
+  # Draws indexed colors in polar coordinates around `{x_org, y_org}`.
+  # Angles are in degrees. Supply radial rows of `dimphi` colors or a
+  # flat array with the angle varying fastest.
   def polarcellarray(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, color)
     LibGR.polarcellarray(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, 1, 1, dimphi, dimr, int32(grid_buffer(color, dimphi, dimr, "color")))
   end
 
+  # Draws a polar raster with uneven spacing. Each coordinate array may
+  # contain cell centers or edges. `phi` is in degrees.
   def nonuniformpolarcellarray(phi, r, dimphi, dimr, color, *, x_org = 0.0, y_org = 0.0)
     if phi.size < dimphi || phi.size > dimphi + 1 || r.size < dimr || r.size > dimr + 1
       raise ArgumentError.new("size mismatch")
@@ -163,6 +188,8 @@ module GR
     text_bounds(4) { |tbx, tby| LibGR.inqtextx(x, y, to_cchar(c), opts, tbx, tby) }
   end
 
+  # Draws a formula in normalized device coordinates. Use text precision
+  # 3 with `DEFAULT_MATH_FONT` to select GR's bundled math renderer.
   def mathtex(x, x1, c)
     LibGR.mathtex(x, x1, to_cchar(c))
   end
@@ -175,17 +202,25 @@ module GR
     text_bounds(4) { |tbx, tby| LibGR.inqtextext(x, y, to_cchar(c), tbx, tby) }
   end
 
+  # Draws a height field in the given `OPTION_*` mode. Provide sorted x and
+  # y coordinates and either one z row per y coordinate or a flat z
+  # array with x varying fastest.
   def surface(xa, xb, xc, i2)
     xc = grid_buffer(xc, xa.size, xb.size, "z")
     LibGR.surface(xa.size, xb.size, float64(xa), float64(xb), float64(xc), i2)
   end
 
+  # Draws contour lines from sorted x and y coordinates, contour levels,
+  # and z values in that order. The z grid is indexed by row (y), then
+  # column (x), or flattened with x varying fastest.
   def contour(xa, xb, xc, xd, i4)
     xd = grid_buffer(xd, xa.size, xb.size, "z")
     LibGR.contour(xa.size, xb.size, xc.size, float64(xa), float64(xb),
       float64(xc), float64(xd), i4)
   end
 
+  # Draws filled contour bands. The coordinate, level, and grid arguments
+  # follow the same order as in `contour`.
   def contourf(xa, xb, xc, xd, i4)
     xd = grid_buffer(xd, xa.size, xb.size, "z")
     LibGR.contourf(xa.size, xb.size, xc.size, float64(xa), float64(xb),
@@ -225,8 +260,12 @@ module GR
     LibGR.hexbin(n, float64(x), float64(y), nbins)
   end
 
-  # A first call returns the counts. A second call uses and releases the state.
-  # Set the state's action to TWO_PASS_CLEANUP to release it without drawing.
+  # Computes bin counts and returns native state with the largest count in
+  # `context.value.cntmax`. Returns `nil` if GR cannot bin the data.
+  #
+  # Pass the state to a second call with the same coordinates and bin count
+  # to draw and release it. Set `context.value.action` to `TWO_PASS_CLEANUP`
+  # before the second call to release the state without drawing.
   def hexbin_2pass(x, y, nbins, context : LibGR::Hexbin2PassT*? = nil)
     n = ensure_same_length(x, y)
     result = LibGR.hexbin_2pass(n, float64(x), float64(y), nbins, context || Pointer(LibGR::Hexbin2PassT).null)
@@ -255,6 +294,8 @@ module GR
     {x, y, z}
   end
 
+  # Draws a path using GR path commands such as `M`, `L`, and `C`. Line
+  # and Bézier commands consume the corresponding number of x/y pairs.
   def path(x, y, codes)
     n = ensure_same_length(x, y)
     LibGR.path(n, float64(x), float64(y), to_cchar(codes))
@@ -400,6 +441,7 @@ module GR
     LibGR.setcolorrep(index, red, green, blue)
   end
 
+  # Sets the coordinate bounds of the drawing in world coordinates.
   def setwindow(xmin, xmax, ymin, ymax)
     LibGR.setwindow(xmin, xmax, ymin, ymax)
   end
@@ -409,6 +451,8 @@ module GR
     {xmin, xmax, ymin, ymax}
   end
 
+  # Sets where the world-coordinate window appears in normalized device
+  # coordinates (NDC).
   def setviewport(xmin, xmax, ymin, ymax)
     LibGR.setviewport(xmin, xmax, ymin, ymax)
   end
@@ -493,7 +537,10 @@ module GR
     LibGR.axes(x_tick, y_tick, x_org, y_org, major_x, major_y, tick_size)
   end
 
-  # The axis and its native ticks and labels are valid only inside the block.
+  # Computes an `"X"`, `"Y"`, or `"TIMESTAMP"` axis. Omitted limits use the
+  # current window, and an omitted tick interval lets GR choose the spacing.
+  # The axis pointer and its native ticks and labels are valid only inside
+  # the block. Call `drawaxis` or `drawaxes` there.
   def axis(spec : String, *, min = Float64::NAN, max = Float64::NAN, tick = Float64::NAN,
            org = Float64::NAN, position = Float64::NAN, major_count = 1, tick_size = Float64::NAN,
            label_position = Float64::NAN, draw_axis_line : Bool = true, label_orientation = 0, &)
@@ -538,6 +585,8 @@ module GR
     LibGR.drawaxis(axis)
   end
 
+  # Draws axes from the pointers yielded by `axis`. Combine the
+  # `AXES_*` flags to add twin axes or a grid.
   def drawaxes(x_axis = nil, y_axis = nil, options = AXES_SIMPLE_AXES)
     LibGR.drawaxes(x_axis, y_axis, options)
   end
@@ -568,6 +617,8 @@ module GR
     index
   end
 
+  # Sets a custom colormap from equal-length RGB component arrays.
+  # Supply `x` for nonuniformly spaced color stops.
   def setcolormapfromrgb(r, g, b, x = nil)
     n = ensure_same_length(r, g, b)
     ensure_same_length(r, x) if x
@@ -633,10 +684,19 @@ module GR
     {new_amin, new_amax}
   end
 
+  # Opens a file workstation. GR chooses the format from the extension.
+  # Call `endprint` when drawing is complete.
   def beginprint(pathname)
     LibGR.beginprint(to_cchar(pathname))
   end
 
+  # Draws to a file and closes its workstation when the block exits.
+  #
+  # ```
+  # GR.beginprint("line.svg") do
+  #   GR.polyline([0.0, 1.0], [0.0, 1.0])
+  # end
+  # ```
   def beginprint(pathname, &)
     beginprint(pathname)
     begin
@@ -688,6 +748,8 @@ module GR
     LibGR.fillarc(xmin, xmax, ymin, ymax, a1, a2)
   end
 
+  # Draws a path from `{x, y}` pairs and numeric `PATH_*` codes. Use `nil`
+  # for a polyline or set `fill` to 1 for a filled path.
   def drawpath(vertices, codes, fill)
     n = vertices.size
     return if n == 0
@@ -712,6 +774,8 @@ module GR
     LibGR.drawarrow(x1, y1, x2, y2)
   end
 
+  # Reads an image as `{width, height, pixels}`, with packed pixels in
+  # row order. A failed read returns `{0, 0, [] of Int32}`.
   def readimage(path)
     status = LibGR.readimage(to_cchar(path), out width, out height, out pixels)
     return {0, 0, [] of Int32} if status != 0 || pixels.null?
@@ -723,6 +787,9 @@ module GR
     end
   end
 
+  # Draws packed pixels as a raster in world coordinates. With
+  # `MODEL_RGB`, the packed format is `0xAABBGGRR`. Provide rows of
+  # `width` pixels or a flat array with x varying fastest.
   def drawimage(xmin, xmax, ymin, ymax, width, height, data, model = 0)
     pixels = grid_buffer(data, width, height, "data").map(&.to_i32!)
     LibGR.drawimage(xmin, xmax, ymin, ymax, width, height, pixels, model)
@@ -888,6 +955,8 @@ module GR
     LibGR.uselinespec(to_cchar(linespec))
   end
 
+  # Returns the number of triangles and an array of zero-based vertex
+  # indices. Each consecutive triple describes one triangle.
   def delaunay(x, y)
     n = ensure_same_length(x, y)
     return {0, [] of Int32} if n < 3
@@ -933,6 +1002,8 @@ module GR
     LibGR.trisurface(n, float64(x), float64(y), float64(z))
   end
 
+  # Returns the x and y derivatives on a regularly spaced grid. Each
+  # output is flat with x varying fastest.
   def gradient(x, y, z, nx = x.size, ny = y.size)
     ensure_buffer_size(x, nx, "x")
     ensure_buffer_size(y, ny, "y")
@@ -951,6 +1022,9 @@ module GR
       float64(grid_buffer(u, x.size, y.size, "u")), float64(grid_buffer(v, x.size, y.size, "v")), color)
   end
 
+  # Interpolates a z grid onto the Cartesian product of `xq` and `yq`.
+  # Choose an `INTERP2_*` method and a value for samples outside the grid.
+  # The result is flat with x varying fastest.
   def interp2(x, y, z, xq, yq, method, extrapval)
     z = grid_buffer(z, x.size, y.size, "z")
     zq = Pointer(Float64).malloc(xq.size * yq.size)
@@ -959,7 +1033,9 @@ module GR
     Array(Float64).new(xq.size * yq.size) { |i| zq[i] }
   end
 
-  # Compute and transform a raster of point or line densities.
+  # Returns a flat raster of point or line densities after applying `xform`.
+  # `roi` is `{xmin, xmax, ymin, ymax}` in world coordinates.
+  # `dims` is `{width, height}`, with x varying fastest in the result.
   def shade(x, y, *, lines : Bool = false, xform = XFORM_LINEAR, roi = inqwindow, dims = {1200, 1200})
     width, height = dims
     raise ArgumentError.new("invalid raster dimensions") unless width > 0 && height > 0
@@ -981,10 +1057,15 @@ module GR
     LibGR.shadepoints(n, float64(x), float64(y), xform, w, h)
   end
 
+  # Draws a raster of point densities in the current window.
+  # `dims` gives the raster width and height, and `xform` selects the
+  # density-to-color transformation.
   def shadepoints(x, y, *, dims = {1200, 1200}, xform = XFORM_LINEAR)
     shadepoints(x, y, xform, dims[0], dims[1])
   end
 
+  # Draws a raster of line densities. Use a NaN coordinate to separate
+  # disconnected lines.
   def shadelines(x, y, *, dims = {1200, 1200}, xform = XFORM_LINEAR)
     shadelines(x, y, xform, dims[0], dims[1])
   end
@@ -1157,6 +1238,8 @@ module GR
     {width, height, device_pixel_ratio}
   end
 
+  # Draws faces with one packed color per face. The `faces` array repeats
+  # a vertex count followed by that many one-based vertex indices.
   def polygonmesh3d(x, y, z, faces, colors)
     npoints = ensure_same_length(x, y, z)
     offset = 0

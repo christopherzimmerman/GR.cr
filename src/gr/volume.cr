@@ -5,8 +5,12 @@ require "../gr_common/utils"
 module GR
   include GRCommon::Utils
 
-  # Flat input is in native order with x varying fastest. Bounds, when given,
-  # are {x, y, z} vectors in world coordinates.
+  # Draws a flat volume with x varying fastest, then y, then z. GR must
+  # use an orthographic or perspective projection. The optional `lower`
+  # and `upper` bounds are xyz vectors in world coordinates.
+  #
+  # Returns `{min, max}` for the colormap. A negative input limit asks
+  # GR to compute that limit from the rendered data.
   def cpubasedvolume(nx, ny, nz, data, algorithm = VOLUME_MIP, *, min = -1.0, max = -1.0,
                      lower = nil, upper = nil)
     pixels = volume_buffer(nx, ny, nz, data)
@@ -16,8 +20,10 @@ module GR
     {dmin, dmax}
   end
 
-  # Pass the returned context back on the second call to draw and release it.
-  # Set its action to TWO_PASS_CLEANUP to release it without drawing.
+  # Computes a volume image and returns native state containing `dmin`
+  # and `dmax`. Pass that state back to draw and release it. Set its
+  # action to `TWO_PASS_CLEANUP` before the second call to release it
+  # without drawing.
   def cpubasedvolume_2pass(nx, ny, nz, data, algorithm = VOLUME_MIP, context : LibGR::CpuBasedVolume2PassT*? = nil,
                            *, min = -1.0, max = -1.0, lower = nil, upper = nil)
     pixels = volume_buffer(nx, ny, nz, data)
