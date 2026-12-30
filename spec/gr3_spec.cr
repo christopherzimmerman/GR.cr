@@ -90,4 +90,20 @@ describe GR3 do
       GR3.isosurface(2, 2, 2, [0] * 8, 0.5, nil, [8, 2, 1])
     end
   end
+
+  it "frames a molecule and draws its atoms, bonds, and spins" do
+    GR3.init([GR3::IA_NUM_THREADS, 1])
+    carbon = GR3::ATOM_NUMBERS[:C]
+    oxygen = GR3::ATOM_NUMBERS["O"]
+    colors = [GR3::ATOM_COLORS[carbon], GR3::ATOM_COLORS[oxygen]]
+    radii = [GR3::ATOM_RADII[carbon], GR3::ATOM_RADII[oxygen]]
+    GR3.drawmolecule([[0, 0, 0], [0.6, 0, 0]], colors, radii,
+      spins: [[0, 0, 1], [0, 0, 1]], tilt: 30)
+    expect_png { |path| GR3.export(path, 64, 64) }
+    GR3.clear
+    GR3.drawmolecule([0, 0, 0])
+    expect_png { |path| GR3.export(path, 64, 64) }
+  ensure
+    GR3.terminate
+  end
 end

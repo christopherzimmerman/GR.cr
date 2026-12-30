@@ -2,6 +2,7 @@ require "./gr_common/config.cr"
 require "./gr_common/exceptions"
 require "./gr3/libgr3"
 require "./gr3/voxels"
+require "./gr3/molecule"
 require "./gr/constants"
 require "./gr_common/utils"
 
@@ -583,6 +584,10 @@ module GR3
 
   def drawspins(n, positions, directions, colors, cone_radius, cylinder_radius,
                 cone_height, cylinder_height)
+    return if n == 0
+    positions = float_buffer(positions, n * 3, "positions")
+    directions = float_buffer(directions, n * 3, "directions")
+    colors = float_buffer(colors, n * 3, "colors")
     with_error_check do
       LibGR3.drawspins(n, positions, directions, colors, cone_radius, cylinder_radius,
         cone_height, cylinder_height)
@@ -590,6 +595,11 @@ module GR3
   end
 
   def drawmolecule(n, positions, colors, radii, bond_radius, bond_color, bond_delta)
+    return if n == 0
+    positions = float_buffer(positions, n * 3, "positions")
+    colors = float_buffer(colors, n * 3, "colors")
+    radii = float_buffer(radii, n, "radii")
+    bond_color = float_buffer(bond_color, 3, "bond color")
     with_error_check { LibGR3.drawmolecule(n, positions, colors, radii, bond_radius, bond_color, bond_delta) }
   end
 
