@@ -1,6 +1,7 @@
 require "./gr_common/config.cr"
 require "./gr_common/exceptions"
 require "./gr3/libgr3"
+require "./gr/constants"
 require "./gr_common/utils"
 
 module GR3
@@ -58,6 +59,10 @@ module GR3
   SURFACE_GRCOLOR     =  8
   SURFACE_GRZSHADED   = 16
 
+  VOLUME_EMISSION   = 0
+  VOLUME_ABSORPTION = 1
+  VOLUME_MIP        = 2
+
   ERROR_MESSAGES = [
     "none",
     "invalid value",
@@ -91,14 +96,20 @@ module GR3
     end
   end
 
-  def init(attrib_list = nil)
-    with_error_check do
-      if attrib_list
-        LibGR3.init(attrib_list)
-      else
-        LibGR3.init(nil)
-      end
+  # Native pointers must point to an attribute list terminated by IA_END_OF_LIST.
+  def init(attrib_list : Pointer(Int32)? = nil)
+    with_error_check { LibGR3.init(attrib_list || Pointer(Int32).null) }
+  end
+
+  def init(attributes)
+    entries = attributes.map(&.to_i32).to_a
+    entries.pop if entries.size.odd? && entries.last == IA_END_OF_LIST
+    raise ArgumentError.new("expected GR3 attribute/value pairs") if entries.size.odd?
+    entries.each_slice(2) do |pair|
+      raise ArgumentError.new("unexpected GR3 attribute terminator") if pair[0] == IA_END_OF_LIST
     end
+    entries << IA_END_OF_LIST
+    init(entries.to_unsafe)
   end
 
   def terminate
@@ -107,6 +118,15 @@ module GR3
 
   def free(pointer)
     with_error_check { LibGR3.free(pointer) }
+  end
+
+  def geterror(clear : Bool = true)
+    line = 0
+    file = Pointer(LibC::Char).null
+    ERROR_MUTEX.synchronize do
+      code = geterror(clear ? 1 : 0, pointerof(line), pointerof(file))
+      {code, line, file.null? ? nil : String.new(file)}
+    end
   end
 
   def geterror(clear, line, file)
@@ -142,6 +162,7 @@ module GR3
   end
 
   def getimage(width, height, use_alpha = true)
+    raise ArgumentError.new("invalid image dimensions") unless width > 0 && height > 0
     bpp = use_alpha ? 4 : 3
     pixels = Bytes.new(width * height * bpp)
     with_error_check { LibGR3.getimage(width, height, use_alpha ? 1 : 0, pixels.to_unsafe) }
@@ -152,13 +173,20 @@ module GR3
     with_error_check { LibGR3.drawimage(xmin, xmax, ymin, ymax, width, height, drawable_type) }
   end
 
-  def createmesh_nocopy(n, vertices, normals, colors)
+  # GR3 takes ownership of pointers allocated by its C runtime.
+  def createmesh_nocopy(n, vertices : Float32*, normals : Float32*, colors : Float32*)
     mesh_ptr = uninitialized Int32
     with_error_check { LibGR3.createmesh_nocopy(pointerof(mesh_ptr), n, vertices, normals, colors) }
     mesh_ptr
   end
 
+  # Crystal-managed buffers must be copied before GR3 retains the mesh.
+  def createmesh_nocopy(n, vertices, normals, colors)
+    createmesh(n, vertices, normals, colors)
+  end
+
   def createmesh(n, vertices, normals, colors)
+    vertices, normals, colors = mesh_buffers(n, vertices, normals, colors)
     mesh_ptr = uninitialized Int32
     with_error_check { LibGR3.createmesh(pointerof(mesh_ptr), n, vertices, normals, colors) }
     mesh_ptr
@@ -166,6 +194,8 @@ module GR3
 
   def createindexedmesh(number_of_vertices, vertices, normals, colors,
                         number_of_indices, indices)
+    vertices, normals, colors = mesh_buffers(number_of_vertices, vertices, normals, colors)
+    indices = mesh_indices(indices, number_of_indices, number_of_vertices)
     mesh_ptr = uninitialized Int32
     with_error_check do
       LibGR3.createindexedmesh(pointerof(mesh_ptr), number_of_vertices, vertices,
@@ -174,8 +204,9 @@ module GR3
     mesh_ptr
   end
 
-  def createindexedmesh_nocopy(number_of_vertices, vertices, normals, colors,
-                               number_of_indices, indices)
+  # GR3 takes ownership of pointers allocated by its C runtime.
+  def createindexedmesh_nocopy(number_of_vertices, vertices : Float32*, normals : Float32*, colors : Float32*,
+                               number_of_indices, indices : Int32*)
     mesh_ptr = uninitialized Int32
     with_error_check do
       LibGR3.createindexedmesh_nocopy(pointerof(mesh_ptr), number_of_vertices, vertices,
@@ -184,11 +215,25 @@ module GR3
     mesh_ptr
   end
 
+  def createindexedmesh_nocopy(number_of_vertices, vertices, normals, colors, number_of_indices, indices)
+    createindexedmesh(number_of_vertices, vertices, normals, colors, number_of_indices, indices)
+  end
+
   def drawmesh(mesh, n, positions, directions, ups, colors, scales)
+    positions = float_buffer(positions, n * 3, "positions")
+    directions = float_buffer(directions, n * 3, "directions")
+    ups = float_buffer(ups, n * 3, "ups")
+    colors = float_buffer(colors, n * 3, "colors")
+    scales = float_buffer(scales, n * 3, "scales")
     with_error_check { LibGR3.drawmesh(mesh, n, positions, directions, ups, colors, scales) }
   end
 
   def drawmesh_grlike(mesh, n, positions, directions, ups, colors, scales)
+    positions = float_buffer(positions, n * 3, "positions")
+    directions = float_buffer(directions, n * 3, "directions")
+    ups = float_buffer(ups, n * 3, "ups")
+    colors = float_buffer(colors, n * 3, "colors")
+    scales = float_buffer(scales, n * 3, "scales")
     with_error_check { LibGR3.drawmesh_grlike(mesh, n, positions, directions, ups, colors, scales) }
   end
 
@@ -197,18 +242,36 @@ module GR3
   end
 
   def drawconemesh(n, positions, directions, colors, radii, lengths)
+    positions = float_buffer(positions, n * 3, "positions")
+    directions = float_buffer(directions, n * 3, "directions")
+    colors = float_buffer(colors, n * 3, "colors")
+    radii = float_buffer(radii, n, "radii")
+    lengths = float_buffer(lengths, n, "lengths")
     with_error_check { LibGR3.drawconemesh(n, positions, directions, colors, radii, lengths) }
   end
 
   def drawcylindermesh(n, positions, directions, colors, radii, lengths)
+    positions = float_buffer(positions, n * 3, "positions")
+    directions = float_buffer(directions, n * 3, "directions")
+    colors = float_buffer(colors, n * 3, "colors")
+    radii = float_buffer(radii, n, "radii")
+    lengths = float_buffer(lengths, n, "lengths")
     with_error_check { LibGR3.drawcylindermesh(n, positions, directions, colors, radii, lengths) }
   end
 
   def drawspheremesh(n, positions, colors, radii)
+    positions = float_buffer(positions, n * 3, "positions")
+    colors = float_buffer(colors, n * 3, "colors")
+    radii = float_buffer(radii, n, "radii")
     with_error_check { LibGR3.drawspheremesh(n, positions, colors, radii) }
   end
 
   def drawcubemesh(n, positions, directions, ups, colors, scales)
+    positions = float_buffer(positions, n * 3, "positions")
+    directions = float_buffer(directions, n * 3, "directions")
+    ups = float_buffer(ups, n * 3, "ups")
+    colors = float_buffer(colors, n * 3, "colors")
+    scales = float_buffer(scales, n * 3, "scales")
     with_error_check { LibGR3.drawcubemesh(n, positions, directions, ups, colors, scales) }
   end
 
@@ -224,6 +287,12 @@ module GR3
     with_error_check { LibGR3.setcameraprojectionparameters(vertical_field_of_view, znear, zfar) }
   end
 
+  def getcameraprojectionparameters
+    vfov = znear = zfar = 0_f32
+    getcameraprojectionparameters(pointerof(vfov), pointerof(znear), pointerof(zfar))
+    {vfov, znear, zfar}
+  end
+
   def getcameraprojectionparameters(vfov, znear, zfar)
     with_error_check { LibGR3.getcameraprojectionparameters(vfov, znear, zfar) }
   end
@@ -236,16 +305,34 @@ module GR3
     with_error_check { LibGR3.setbackgroundcolor(red, green, blue, alpha) }
   end
 
+  def getlightsources(max_num_lights = 16)
+    raise ArgumentError.new("maximum light count must be non-negative") if max_num_lights < 0
+    return {[] of Float32, [] of Float32} if max_num_lights == 0
+
+    positions = Array(Float32).new(max_num_lights * 3, 0_f32)
+    colors = Array(Float32).new(max_num_lights * 3, 0_f32)
+    count = getlightsources(max_num_lights, positions, colors)
+    {positions.first(count * 3), colors.first(count * 3)}
+  end
+
   def getlightsources(max_num_lights, positions, colors)
     with_error_check { LibGR3.getlightsources(max_num_lights, positions, colors) }
   end
 
   def setlightsources(num_lights, positions, colors)
+    positions = float_buffer(positions, num_lights * 3, "positions")
+    colors = float_buffer(colors, num_lights * 3, "colors")
     with_error_check { LibGR3.setlightsources(num_lights, positions, colors) }
   end
 
   def setlightparameters(ambient, diffuse, specular, specular_power)
     with_error_check { LibGR3.setlightparameters(ambient, diffuse, specular, specular_power) }
+  end
+
+  def getlightparameters
+    ambient = diffuse = specular = power = 0_f32
+    getlightparameters(pointerof(ambient), pointerof(diffuse), pointerof(specular), pointerof(power))
+    {ambient, diffuse, specular, power}
   end
 
   def getlightparameters(ambient, diffuse, specular, specular_power)
@@ -272,13 +359,17 @@ module GR3
       File.read(filename).to_slice
     when ".html"
       "<iframe src=\"files/#{filename}\" width=#{width} height=#{height}></iframe>"
-    else
-      nil
     end
   end
 
   def setobjectid(id)
     with_error_check { LibGR3.setobjectid(id) }
+  end
+
+  def selectid(x, y, width, height)
+    id = 0
+    selectid(x, y, width, height, pointerof(id))
+    id
   end
 
   def selectid(x, y, width, height, selection_id)
@@ -297,12 +388,18 @@ module GR3
     with_error_check { LibGR3.setorthographicprojection(left, right, bottom, top, znear, zfar) }
   end
 
+  def getviewmatrix
+    matrix = StaticArray(Float32, 16).new(0_f32)
+    getviewmatrix(matrix)
+    matrix
+  end
+
   def getviewmatrix(m)
     with_error_check { LibGR3.getviewmatrix(m) }
   end
 
   def setviewmatrix(m)
-    with_error_check { LibGR3.setviewmatrix(m) }
+    with_error_check { LibGR3.setviewmatrix(float_buffer(m, 16, "matrix")) }
   end
 
   def createheightmapmesh(heightmap, num_columns, num_rows)
@@ -313,13 +410,19 @@ module GR3
     with_error_check { LibGR3.drawheightmap(heightmap, num_columns, num_rows, positions, scales) }
   end
 
-  def createsurfacemesh(nx, ny, px, py, pz, option)
+  def createsurfacemesh(x, y, z, option = SURFACE_DEFAULT)
+    createsurfacemesh(x.size, y.size, x, y, z, option)
+  end
+
+  def createsurfacemesh(nx, ny, px, py, pz, option = SURFACE_DEFAULT)
+    px, py, pz = surface_buffers(nx, ny, px, py, pz)
     mesh_ptr = uninitialized Int32
     with_error_check { LibGR3.createsurfacemesh(pointerof(mesh_ptr), nx, ny, px, py, pz, option) }
     mesh_ptr
   end
 
   def createsurface3dmesh(ncols, nrows, px, py, pz)
+    px, py, pz = surface3d_buffers(ncols, nrows, px, py, pz)
     mesh_ptr = uninitialized Int32
     with_error_check { LibGR3.createsurface3dmesh(pointerof(mesh_ptr), ncols, nrows, px, py, pz) }
     mesh_ptr
@@ -329,7 +432,16 @@ module GR3
     with_error_check { LibGR3.drawsurface(mesh) }
   end
 
+  def surface(x, y, z, option)
+    surface(x.size, y.size, x, y, z, option)
+  end
+
   def surface(nx, ny, px, py, pz, option)
+    px, py, pz = if option == GR::OPTION_3D_MESH
+                   surface3d_buffers(nx, ny, px, py, pz)
+                 else
+                   surface_buffers(nx, ny, px, py, pz)
+                 end
     with_error_check { LibGR3.surface(nx, ny, px, py, pz, option) }
   end
 
@@ -433,11 +545,17 @@ module GR3
     end
   end
 
-  def drawtubemesh(n, points, colors, radii, num_steps, num_segments)
+  def drawtubemesh(n, points, colors, radii, num_steps = 10, num_segments = 20)
+    points = float_buffer(points, n * 3, "points")
+    colors = float_buffer(colors, n * 3, "colors")
+    radii = float_buffer(radii, n, "radii")
     with_error_check { LibGR3.drawtubemesh(n, points, colors, radii, num_steps, num_segments) }
   end
 
-  def createtubemesh(n, points, colors, radii, num_steps, num_segments)
+  def createtubemesh(n, points, colors, radii, num_steps = 10, num_segments = 20)
+    points = float_buffer(points, n * 3, "points")
+    colors = float_buffer(colors, n * 3, "colors")
+    radii = float_buffer(radii, n, "radii")
     mesh_ptr = uninitialized Int32
     with_error_check { LibGR3.createtubemesh(pointerof(mesh_ptr), n, points, colors, radii, num_steps, num_segments) }
     mesh_ptr
@@ -467,6 +585,12 @@ module GR3
     with_error_check { LibGR3.volume_2pass(nx, ny, nz, data, algorithm, dmin_ptr, dmax_ptr, context) }
   end
 
+  def getalphamode
+    mode = 0
+    getalphamode(pointerof(mode))
+    mode
+  end
+
   def getalphamode(mode)
     with_error_check { LibGR3.getalphamode(mode) }
   end
@@ -479,8 +603,60 @@ module GR3
     with_error_check { LibGR3.setclipping(xmin, xmax, ymin, ymax, zmin, zmax) }
   end
 
+  def getclipping
+    xmin = xmax = ymin = ymax = zmin = zmax = 0_f32
+    getclipping(pointerof(xmin), pointerof(xmax), pointerof(ymin), pointerof(ymax), pointerof(zmin), pointerof(zmax))
+    {xmin, xmax, ymin, ymax, zmin, zmax}
+  end
+
   def getclipping(xmin, xmax, ymin, ymax, zmin, zmax)
     with_error_check { LibGR3.getclipping(xmin, xmax, ymin, ymax, zmin, zmax) }
+  end
+
+  private def surface_buffers(nx, ny, x, y, z : Array(Array(T))) forall T
+    surface_buffers(nx, ny, x, y, grid_buffer(z, nx, ny, "z"))
+  end
+
+  private def surface_buffers(nx, ny, x, y, z)
+    raise ArgumentError.new("surfaces need at least two points per axis") unless nx >= 2 && ny >= 2
+    {float_buffer(x, nx, "x"), float_buffer(y, ny, "y"), float_buffer(z, nx * ny, "z")}
+  end
+
+  private def surface3d_buffers(nx, ny, x, y, z)
+    raise ArgumentError.new("surfaces need at least two points per axis") unless nx >= 2 && ny >= 2
+    count = nx * ny
+    {float_buffer(x, count, "x"), float_buffer(y, count, "y"), float_buffer(z, count, "z")}
+  end
+
+  private def mesh_buffers(n, vertices, normals, colors)
+    {float_buffer(vertices, n * 3, "vertices"), float_buffer(normals, n * 3, "normals"),
+     float_buffer(colors, n * 3, "colors")}
+  end
+
+  private def mesh_indices(data : Int32*, count, vertex_count)
+    data
+  end
+
+  private def mesh_indices(data, count, vertex_count)
+    ensure_buffer_size(data, count, "indices")
+    Array(Int32).new(count) do |i|
+      index = data[i]
+      raise ArgumentError.new("invalid mesh vertex index") unless 0 <= index < vertex_count
+      index.to_i32
+    end
+  end
+
+  private def float_buffer(data : Float32*, count, name)
+    data
+  end
+
+  private def float_buffer(data : Array(Array(T)), count, name) forall T
+    float_buffer(data.flatten, count, name)
+  end
+
+  private def float_buffer(data, count, name)
+    ensure_buffer_size(data, count, name)
+    Pointer(Float32).malloc(count) { |i| data[i].to_f32 }
   end
 
   private def error_message(error_code)

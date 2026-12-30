@@ -17,4 +17,39 @@ describe GR3 do
       GR3.terminate
     end
   end
+
+  it "packs initialization attributes and reads camera and light state without output pointers" do
+    expect_raises(ArgumentError) { GR3.init([GR3::IA_FRAMEBUFFER_WIDTH]) }
+    GR3.init([GR3::IA_FRAMEBUFFER_WIDTH, 32, GR3::IA_FRAMEBUFFER_HEIGHT, 32, GR3::IA_NUM_THREADS, 1])
+    GR3.setcameraprojectionparameters(45, 1, 20)
+    GR3.getcameraprojectionparameters.should eq({45_f32, 1_f32, 20_f32})
+    GR3.setlightsources(1, [[1, 0, 0]], [[0.25, 0.5, 1]])
+    GR3.getlightsources.should eq({[1_f32, 0_f32, 0_f32], [0.25_f32, 0.5_f32, 1_f32]})
+    GR3.setlightparameters(0.5, 0.25, 0.5, 8)
+    GR3.getlightparameters.should eq({0.5_f32, 0.25_f32, 0.5_f32, 8_f32})
+    GR3.setclipping(-1, 1, -2, 2, -3, 3)
+    GR3.getclipping.should eq({-1_f32, 1_f32, -2_f32, 2_f32, -3_f32, 3_f32})
+    GR3.getviewmatrix.size.should eq(16)
+    GR3.getalphamode.should eq(GR3::TRANSPARENCY_OPAQUE)
+    GR3.geterror.should eq({0, 0, nil})
+  ensure
+    GR3.terminate
+  end
+
+  it "copies Crystal-managed meshes and rejects bad vertex buffers" do
+    GR3.init
+    vertices = [[0, 0, 0], [1, 0, 0], [0, 1, 0]]
+    normals = [[0, 0, 1]] * 3
+    colors = [[1, 0, 0]] * 3
+    expect_raises(ArgumentError) { GR3.createmesh(3, vertices, normals, [1]) }
+    expect_raises(ArgumentError) { GR3.createindexedmesh(3, vertices, normals, colors, 3, [0, 1, 3]) }
+    mesh = GR3.createmesh_nocopy(3, vertices, normals, colors)
+    GR3.deletemesh(mesh)
+    indexed = GR3.createindexedmesh_nocopy(3, vertices, normals, colors, 3, [0, 1, 2])
+    GR3.deletemesh(indexed)
+    surface = GR3.createsurfacemesh([0, 1, 2], [0, 1], [[0, 1, 2], [1, 2, 3]])
+    GR3.deletemesh(surface)
+  ensure
+    GR3.terminate
+  end
 end
