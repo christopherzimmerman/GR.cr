@@ -142,18 +142,8 @@
       
         <ul>
   
-  <li class="parent " data-id="gr/GRM/Args" data-name="grm::args">
+  <li class=" " data-id="gr/GRM/Args" data-name="grm::args">
       <a href="GRM/Args.html">Args</a>
-      
-        <ul>
-  
-  <li class=" " data-id="gr/GRM/Args/Reference" data-name="grm::args::reference">
-      <a href="GRM/Args/Reference.html">Reference</a>
-      
-    </li>
-  
-</ul>
-
       
     </li>
   
@@ -167,8 +157,18 @@
       
     </li>
   
-  <li class=" " data-id="gr/GRM/Plot" data-name="grm::plot">
+  <li class="parent " data-id="gr/GRM/Plot" data-name="grm::plot">
       <a href="GRM/Plot.html">Plot</a>
+      
+        <ul>
+  
+  <li class=" " data-id="gr/GRM/Plot/Option" data-name="grm::plot::option">
+      <a href="GRM/Plot/Option.html">Option</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -247,8 +247,8 @@ export LD_LIBRARY_PATH=&quot;$GRDIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}&quo
   </svg>
 </a>API Overview</h2>
 <ul>
-<li><code>libGR</code>, <code>libGR3</code>, <code>libGRM</code> : call native functions directly.</li>
-<li><code><a href="GR.html">GR</a></code>, <code><a href="GR3.html">GR3</a></code>, <code><a href="GRM.html">GRM</a></code> : call module function customized for Crystal.</li>
+<li><code>GR::LibGR</code>, <code>GR3::LibGR3</code>, and <code>GRM::LibGRM</code> expose the native C functions.</li>
+<li><code><a href="GR.html">GR</a></code>, <code><a href="GR3.html">GR3</a></code>, and <code><a href="GRM.html">GRM</a></code> provide Crystal arrays, return values, and resource management.</li>
 </ul>
 <pre><code class="language-crystal">  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
   │     <span class="t">GRM</span>      │  │      <span class="t">GR</span>      │  │      <span class="t">GR3</span>     │
@@ -256,7 +256,7 @@ export LD_LIBRARY_PATH=&quot;$GRDIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}&quo
   │ │  <span class="t">LibGRM</span>  │ │  │ │  <span class="t">LibGR</span>   │ │  │ │  <span class="t">LibGR3</span>  │ │
   │ └──────────┘ │  │ └──────────┘ │  │ └──────────┘ │
   └──────────────┘  └──────────────┘  └──────────────┘</code></pre>
-<p>GR.cr is still immature, but even in its current state, GRM can be used to create good quality figures.</p>
+<p>The GRM helpers use GRM for plot creation, layout, and rendering. Use <code><a href="GRM/Args.html">GRM::Args</a></code> to pass native GRM arguments directly.</p>
 <h2><a id="quick-start" class="anchor" href="#quick-start">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
@@ -320,27 +320,64 @@ plot <span class="o">=</span> <span class="t">GRM</span><span class="t">::</span
   .title(<span class="s">&quot;3D Surface&quot;</span>)
 
 plot.show</code></pre>
-<h3><a id="supported-features" class="anchor" href="#supported-features">
+<h3><a id="multiple-plots" class="anchor" href="#multiple-plots">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
   </svg>
-</a>Supported Features</h3>
+</a>Multiple Plots</h3>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;grm&quot;</span>
+
+figure <span class="o">=</span> <span class="t">GRM</span><span class="t">::</span><span class="t">Figure</span>.new(columns: <span class="n">2</span>).size(<span class="n">900</span>, <span class="n">450</span>)
+  .add_plot(<span class="o">&amp;</span>.data([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], [<span class="n">1</span>, <span class="n">4</span>, <span class="n">9</span>]).title(<span class="s">&quot;Growth&quot;</span>))
+  .add_plot(<span class="o">&amp;</span>.data([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>], [<span class="n">3</span>, <span class="n">1</span>, <span class="n">2</span>]).scatter.title(<span class="s">&quot;Measurements&quot;</span>))
+
+figure.save(<span class="s">&quot;comparison.svg&quot;</span>, export_xml: <span class="n">true</span>)</code></pre>
+<p><code>GRM::Plot#options</code> accepts native GRM keys such as <code>x_lim: {0.0, 4.0}</code>,
+<code>x_grid: false</code>, and <code>colormap: 44</code>.
+<code>Plot#to_json</code> and <code>Figure#to_json</code> serialize the current data and options for that object.</p>
+<h3><a id="supported-plot-types" class="anchor" href="#supported-plot-types">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Supported Plot Types</h3>
 <ul>
-<li>2D Plots: line, scatter, barplot, histogram, stem, stairs, hexbin, polar</li>
-<li>3D Plots: plot3, surface, contour, scatter3</li>
-<li>Output: PNG, HTML, JSON export</li>
-<li>API: High-level functions and object-oriented interface</li>
+<li>Cartesian plots include line, scatter, bar, histogram, stem, stairs, hexbin, shade, and pie.</li>
+<li>Heatmaps support Cartesian and polar coordinates, including nonuniform grids.</li>
+<li>3D and scalar-field plots include wireframe, surface, contour, filled contour, triangular
+contour and surface, 3D line and scatter, volume, isosurface, and image display.</li>
+<li>GRM exports plot images, HTML, and JSON. Use <code>save</code> for image files and <code>to_html</code> or
+<code>to_json</code> for strings.</li>
 </ul>
-<p>Note: Multiple 2D plots in one figure do not currently work.</p>
-<h2><a id="usage" class="anchor" href="#usage">
+<p>Matrices passed to <code>data2d</code> are indexed by row and column, with x varying
+fastest. Use <code>edges: true</code> for cell boundaries. GRM's polar heatmap renderer
+uses one angle and radius per cell, so the wrapper converts polar boundaries
+to cell centers.</p>
+<h2><a id="gr3-voxel-grids" class="anchor" href="#gr3-voxel-grids">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
   </svg>
-</a>Usage</h2>
-<p>Please see the example directory.</p>
-<p>With GR and GR3 modules, you can do more serious visualization.
-However, you may find that GR.cr is not fully implemented.
-In that case, please send me a pull request.</p>
+</a>GR3 Voxel Grids</h2>
+<p>Nested arrays passed to <code><a href="GR3.html">GR3</a></code> and <code><a href="GRM.html">GRM</a></code> volume helpers are indexed as
+<code>grid[x][y][z]</code>. GR3 slice and triangulation helpers accept integer UInt16
+intensities or floating-point samples in <code>0.0..1.0</code>. They take optional
+<code>step:</code> and <code>offset:</code> vectors in x, y, z order.</p>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;gr3&quot;</span>
+
+grid <span class="o">=</span> <span class="t">Array</span>.new(<span class="n">4</span>) { <span class="o">|</span>x<span class="o">|</span> <span class="t">Array</span>.new(<span class="n">3</span>) { <span class="t">Array</span>.new(<span class="n">2</span>, x <span class="o">/</span> <span class="n">3.0</span>) } }
+
+<span class="t">GR3</span>.init
+<span class="k">begin</span>
+  <span class="t">GR3</span>.cameralookat(<span class="n">3</span>, <span class="n">3</span>, <span class="n">3</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">1</span>)
+  <span class="t">GR3</span>.drawslicemeshes(grid, x: <span class="n">0.5</span>, z: <span class="n">0.25</span>)
+  <span class="t">GR3</span>.export(<span class="s">&quot;slices.png&quot;</span>, <span class="n">640</span>, <span class="n">480</span>)
+<span class="k">ensure</span>
+  <span class="t">GR3</span>.terminate
+<span class="k">end</span></code></pre>
+<p>The <code>create*slicemesh</code> and <code>createisosurfacemesh</code> methods return mesh IDs
+that the caller releases with <code>GR3.deletemesh</code>. The direct GR3 and GRM
+<code>isosurface</code> rendering calls require a cubic grid. Use
+<code>GR3.createisosurfacemesh</code> and <code>GR3.drawmesh</code> for rectangular grids.</p>
+<p>See the <a href="examples">examples directory</a> for GR, GR3, and GRM usage.</p>
 <h2><a id="development" class="anchor" href="#development">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
@@ -349,8 +386,9 @@ In that case, please send me a pull request.</p>
 <p>Low-level bindings are automatically generated by <a href="https://github.com/crystal-lang/crystal_lib">crystal_lib</a>.</p>
 <p>GR.cr is a library under development, so even small improvements like fixing typos are welcome! Please feel free to send us your PR.
 The author is not familiar with Crystal, so it may be written in an inefficient way, and you may be able to fix it.</p>
+<p>Run <code>crystal spec</code> with GR installed and <code>ameba</code> to check the code.</p>
 <ul>
-<li>Look at <a href="https://github.com/red-data-tools/GR.rb">GR.rb</a> and implement the missing methods!</li>
+<li>Use <a href="https://github.com/red-data-tools/GR.rb">GR.rb</a> and the GR headers as references for bindings.</li>
 <li>Report bugs</li>
 <li>Fix bugs and submit pull requests</li>
 <li>Write, clarify, or fix documentation</li>

@@ -142,18 +142,8 @@
       
         <ul>
   
-  <li class="parent " data-id="gr/GRM/Args" data-name="grm::args">
+  <li class=" " data-id="gr/GRM/Args" data-name="grm::args">
       <a href="GRM/Args.html">Args</a>
-      
-        <ul>
-  
-  <li class=" " data-id="gr/GRM/Args/Reference" data-name="grm::args::reference">
-      <a href="GRM/Args/Reference.html">Reference</a>
-      
-    </li>
-  
-</ul>
-
       
     </li>
   
@@ -167,8 +157,18 @@
       
     </li>
   
-  <li class=" " data-id="gr/GRM/Plot" data-name="grm::plot">
+  <li class="parent " data-id="gr/GRM/Plot" data-name="grm::plot">
       <a href="GRM/Plot.html">Plot</a>
+      
+        <ul>
+  
+  <li class=" " data-id="gr/GRM/Plot/Option" data-name="grm::plot::option">
+      <a href="GRM/Plot/Option.html">Option</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -235,35 +235,35 @@
   </h2>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L8" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L9" target="_blank">
         grm.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm/args.cr#L3" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/args.cr#L3" target="_blank">
         grm/args.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm/figure.cr#L3" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/figure.cr#L3" target="_blank">
         grm/figure.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm/libgrm.cr#L1" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/libgrm.cr#L1" target="_blank">
         grm/libgrm.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm/plot.cr#L3" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm/plot.cr#L4" target="_blank">
         grm/plot.cr
       </a>
     
@@ -285,7 +285,7 @@
   <dl>
     
       <dt class="entry-const" id="ERROR_MUTEX">
-        <strong>ERROR_MUTEX</strong> = <code><span class="t">Mutex</span>.new</code>
+        <strong>ERROR_MUTEX</strong> = <code><span class="t">Mutex</span>.new(<span class="n">:reentrant</span>)</code>
       </dt>
       
     
@@ -307,7 +307,7 @@
   <ul class="list-summary">
     
       <li class="entry-summary">
-        <a href="#with_args%28args%3ALibGRM%3A%3AArgsT%3Dargs_new%2C%26%3ALibGRM%3A%3AArgsT-%3EVoid%29-class-method" class="signature"><strong>.with_args</strong>(args : LibGRM::ArgsT = args_new, & : LibGRM::ArgsT -> Void)</a>
+        <a href="#with_args%28args%3ALibGRM%3A%3AArgsT%3Dargs_new%2C%26%29-class-method" class="signature"><strong>.with_args</strong>(args : LibGRM::ArgsT = args_new, &)</a>
         
           <div class="summary"><p>Takes ownership of the arguments and releases them even if the block raises.</p></div>
         
@@ -347,7 +347,12 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#barplot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#barplot</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#barplot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#barplot</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#barplot%28y%3AArray%28Number%29%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#barplot</strong>(y : Array(Number), **options)</a>
         
       </li>
     
@@ -362,12 +367,12 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#contour%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#contour</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#contour%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#contour</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#contourf%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#contourf</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#contourf%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#contourf</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
@@ -397,27 +402,67 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#get_box%28x1%2Cy1%2Cx2%2Cy2%2Ckeep_aspect_ratio%3ABool%3Dfalse%29-instance-method" class="signature"><strong>#get_box</strong>(x1, y1, x2, y2, keep_aspect_ratio : Bool = <span class="n">false</span>)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#hexbin%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#hexbin</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#graphics_tree-instance-method" class="signature"><strong>#graphics_tree</strong></a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#histogram%28data%3AArray%28Number%29%2Cbins%3AInt32%3D50%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#histogram</strong>(data : Array(Number), bins : Int32 = <span class="n">50</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#imshow%28z%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#imshow</strong>(z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#heatmap%28z%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#heatmap</strong>(z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#isosurface%28c%3AArray%28Array%28Array%28Number%29%29%29%2Cisovalue%3ANumber%7CNil%3Dnil%2Ctitle%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#isosurface</strong>(c : Array(Array(Array(Number))), isovalue : Number | Nil = <span class="n">nil</span>, title : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#hexbin%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#hexbin</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#histogram%28data%3AArray%28Number%29%2Cbins%3AInt32%3D50%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#histogram</strong>(data : Array(Number), bins : Int32 = <span class="n">50</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#html%28plot_id%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#html</strong>(plot_id : String | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#imshow%28z%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#imshow</strong>(z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#input%28args%3ALibGRM%3A%3AArgsT%29-instance-method" class="signature"><strong>#input</strong>(args : LibGRM::ArgsT)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#input%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#input</strong>(args : Args, *rest, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#is3d%28x%2Cy%29-instance-method" class="signature"><strong>#is3d</strong>(x, y)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#isosurface%28c%3AArray%28Array%28Array%28Number%29%29%29%2Cisovalue%3ANumber%7CNil%3Dnil%2Ctitle%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#isosurface</strong>(c : Array(Array(Array(Number))), isovalue : Number | Nil = <span class="n">nil</span>, title : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#json-instance-method" class="signature"><strong>#json</strong></a>
         
       </li>
     
@@ -427,66 +472,124 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#merge%28args%3AArgs%29-instance-method" class="signature"><strong>#merge</strong>(args : Args)</a>
+        <a href="#merge%28args%3ALibGRM%3A%3AArgsT%7CNil%3Dnil%29-instance-method" class="signature"><strong>#merge</strong>(args : LibGRM::ArgsT | Nil = <span class="n">nil</span>)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#merge%28args%3ALibGRM%3A%3AArgsT%29-instance-method" class="signature"><strong>#merge</strong>(args : LibGRM::ArgsT)</a>
+        <a href="#merge%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#merge</strong>(args : Args, *rest, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#merge_extended%28args%3AArgs%2Chold%3AInt32%2Cidentificator%3AString%29-instance-method" class="signature"><strong>#merge_extended</strong>(args : Args, hold : Int32, identificator : String)</a>
+        <a href="#merge_extended%28args%3ALibGRM%3A%3AArgsT%7CNil%3Dnil%2Chold%3AInt32%3D0%2Cidentificator%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#merge_extended</strong>(args : LibGRM::ArgsT | Nil = <span class="n">nil</span>, hold : Int32 = <span class="n">0</span>, identificator : String | Nil = <span class="n">nil</span>)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#merge_extended%28args%3AArgs%2Chold%3AInt32%3D0%29-instance-method" class="signature"><strong>#merge_extended</strong>(args : Args, hold : Int32 = <span class="n">0</span>)</a>
+        <a href="#merge_extended%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#merge_extended</strong>(args : Args, *rest, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#merge_hold%28args%3AArgs%29-instance-method" class="signature"><strong>#merge_hold</strong>(args : Args)</a>
+        <a href="#merge_hold%28args%3ALibGRM%3A%3AArgsT%7CNil%3Dnil%29-instance-method" class="signature"><strong>#merge_hold</strong>(args : LibGRM::ArgsT | Nil = <span class="n">nil</span>)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#merge_named%28args%3AArgs%2Cidentificator%3AString%29-instance-method" class="signature"><strong>#merge_named</strong>(args : Args, identificator : String)</a>
+        <a href="#merge_hold%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#merge_hold</strong>(args : Args, *rest, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#plot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%7CNil%3Dnil%2Ckind%3AString%3D%22line%22%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#plot</strong>(x : Array(Number), y : Array(Number), z : Array(Number) | Nil = <span class="n">nil</span>, kind : String = <span class="s">&quot;line&quot;</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#merge_named%28args%3ALibGRM%3A%3AArgsT%7CNil%2Cidentificator%3AString%29-instance-method" class="signature"><strong>#merge_named</strong>(args : LibGRM::ArgsT | Nil, identificator : String)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#merge_named%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#merge_named</strong>(args : Args, *rest, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#nonuniform_heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#nonuniform_heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#nonuniform_polar_heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#nonuniform_polar_heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#nonuniformheatmap%28%2Aargs%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#nonuniformheatmap</strong>(*args, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#nonuniformpolarheatmap%28%2Aargs%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#nonuniformpolarheatmap</strong>(*args, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pie%28values%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#pie</strong>(values : Array(Number), title : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#plot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%7CNil%3Dnil%2Ckind%3AString%3D%22line%22%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#plot</strong>(x : Array(Number), y : Array(Number), z : Array(Number) | Nil = <span class="n">nil</span>, kind : String = <span class="s">&quot;line&quot;</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
         
           <div class="summary"><p>High-level convenience helpers (Plot-based)</p></div>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#plot%28args%3AArgs%29-instance-method" class="signature"><strong>#plot</strong>(args : Args)</a>
-        
-          <div class="summary"><p>Low-level plot entrypoints</p></div>
+        <a href="#plot%28args%3ALibGRM%3A%3AArgsT%7CNil%3Dnil%29-instance-method" class="signature"><strong>#plot</strong>(args : LibGRM::ArgsT | Nil = <span class="n">nil</span>)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#plot%28args%3ALibGRM%3A%3AArgsT%29-instance-method" class="signature"><strong>#plot</strong>(args : LibGRM::ArgsT)</a>
+        <a href="#plot%28y%3AArray%28Number%29%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#plot</strong>(y : Array(Number), **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#plot3%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#plot3</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#plot%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#plot</strong>(args : Args, *rest, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#polar%28theta%3AArray%28Number%29%2Cr%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#polar</strong>(theta : Array(Number), r : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#plot3%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#plot3</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#polarhistogram%28theta%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#polarhistogram</strong>(theta : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#polar%28theta%3AArray%28Number%29%2Cr%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#polar</strong>(theta : Array(Number), r : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#polar_heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#polar_heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#polar_scatter%28theta%3AArray%28Number%29%2Cr%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#polar_scatter</strong>(theta : Array(Number), r : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#polarheatmap%28%2Aargs%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#polarheatmap</strong>(*args, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#polarhistogram%28theta%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#polarhistogram</strong>(theta : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#process_tree-instance-method" class="signature"><strong>#process_tree</strong></a>
         
       </li>
     
@@ -496,42 +599,89 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#scatter%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#scatter</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#savefig%28path%3AString%7CPath%2C%2A%2Cexport_xml%3Dfalse%29-instance-method" class="signature"><strong>#savefig</strong>(path : String | Path, *, export_xml = <span class="n">false</span>)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#scatter3%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#scatter3</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#scatter%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#scatter</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#scatter3%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#scatter3</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
       <li class="entry-summary">
         <a href="#shade%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#shade</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>)</a>
         
-      </li>
-    
-      <li class="entry-summary">
-        <a href="#stairs%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#stairs</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+          <div class="summary"><p>Accept the earlier grid form by emitting one point per cell.</p></div>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#stem%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#stem</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#shade%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#shade</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#surface%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#surface</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#stairs%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#stairs</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#switch%28%2Aargs%29-instance-method" class="signature"><strong>#switch</strong>(*args)</a>
+        <a href="#stem%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#stem</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#volume%28c%3AArray%28Array%28Array%28Number%29%29%29%2Calgorithm%3AString%7CNil%3Dnil%2Ctitle%3AString%7CNil%3Dnil%29-instance-method" class="signature"><strong>#volume</strong>(c : Array(Array(Array(Number))), algorithm : String | Nil = <span class="n">nil</span>, title : String | Nil = <span class="n">nil</span>)</a>
+        <a href="#step%28%2Aargs%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#step</strong>(*args, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#surface%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#surface</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#switch%28id%29-instance-method" class="signature"><strong>#switch</strong>(id)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tricont%28%2Aargs%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#tricont</strong>(*args, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#tricontour%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#tricontour</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trisurf%28%2Aargs%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#trisurf</strong>(*args, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#trisurface%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#trisurface</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#validate-instance-method" class="signature"><strong>#validate</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#volume%28c%3AArray%28Array%28Array%28Number%29%29%29%2Calgorithm%3AString%7CNil%3Dnil%2Ctitle%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#volume</strong>(c : Array(Array(Array(Number))), algorithm : String | Nil = <span class="n">nil</span>, title : String | Nil = <span class="n">nil</span>, **options)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#wireframe%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method" class="signature"><strong>#wireframe</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)</a>
         
       </li>
     
@@ -560,12 +710,12 @@
     Class Method Detail
   </h2>
   
-    <div class="entry-detail" id="with_args(args:LibGRM::ArgsT=args_new,&amp;:LibGRM::ArgsT-&gt;Void)-class-method">
+    <div class="entry-detail" id="with_args(args:LibGRM::ArgsT=args_new,&amp;)-class-method">
       <div class="signature">
         
-        def self.<strong>with_args</strong>(args : LibGRM::ArgsT = args_new, & : LibGRM::ArgsT -> Void)
+        def self.<strong>with_args</strong>(args : LibGRM::ArgsT = args_new, &)
 
-        <a class="method-permalink" href="#with_args%28args%3ALibGRM%3A%3AArgsT%3Dargs_new%2C%26%3ALibGRM%3A%3AArgsT-%3EVoid%29-class-method">#</a>
+        <a class="method-permalink" href="#with_args%28args%3ALibGRM%3A%3AArgsT%3Dargs_new%2C%26%29-class-method">#</a>
       </div>
       
         <div class="doc">
@@ -576,7 +726,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L91" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L178" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -606,7 +756,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L48" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L51" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -628,7 +778,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L36" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L39" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -644,23 +794,39 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L42" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L45" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="barplot(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="barplot(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>barplot</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>barplot</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#barplot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#barplot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L186" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L284" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="barplot(y:Array(Number),**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>barplot</strong>(y : Array(Number), **options)
+
+        <a class="method-permalink" href="#barplot%28y%3AArray%28Number%29%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L292" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -676,7 +842,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L16" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L19" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -692,39 +858,39 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L52" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L66" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="contour(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="contour(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>contour</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>)
+        def <strong>contour</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#contour%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#contour%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L260" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L362" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="contourf(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="contourf(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>contourf</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>)
+        def <strong>contourf</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#contourf%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#contourf%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L253" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L355" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -740,7 +906,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L72" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L111" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -756,7 +922,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L78" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L118" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -772,7 +938,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L64" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L100" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -788,7 +954,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L68" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L104" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -804,87 +970,215 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L60" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L88" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="heatmap(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="get_box(x1,y1,x2,y2,keep_aspect_ratio:Bool=false)-instance-method">
       <div class="signature">
         
-        def <strong>heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>)
+        def <strong>get_box</strong>(x1, y1, x2, y2, keep_aspect_ratio : Bool = <span class="n">false</span>)
 
-        <a class="method-permalink" href="#heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#get_box%28x1%2Cy1%2Cx2%2Cy2%2Ckeep_aspect_ratio%3ABool%3Dfalse%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L279" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L219" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="hexbin(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="graphics_tree-instance-method">
       <div class="signature">
         
-        def <strong>hexbin</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>graphics_tree</strong>
 
-        <a class="method-permalink" href="#hexbin%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#graphics_tree-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L210" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L146" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="histogram(data:Array(Number),bins:Int32=50,title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="heatmap(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>histogram</strong>(data : Array(Number), bins : Int32 = <span class="n">50</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#histogram%28data%3AArray%28Number%29%2Cbins%3AInt32%3D50%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L218" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L381" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="imshow(z:Array(Array(Number)),title:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="heatmap(z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>imshow</strong>(z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>)
+        def <strong>heatmap</strong>(z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#imshow%28z%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#heatmap%28z%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L286" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L388" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="isosurface(c:Array(Array(Array(Number))),isovalue:Number|Nil=nil,title:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="hexbin(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>isosurface</strong>(c : Array(Array(Array(Number))), isovalue : Number | Nil = <span class="n">nil</span>, title : String | Nil = <span class="n">nil</span>)
+        def <strong>hexbin</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#isosurface%28c%3AArray%28Array%28Array%28Number%29%29%29%2Cisovalue%3ANumber%7CNil%3Dnil%2Ctitle%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#hexbin%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L291" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L312" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="histogram(data:Array(Number),bins:Int32=50,title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>histogram</strong>(data : Array(Number), bins : Int32 = <span class="n">50</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#histogram%28data%3AArray%28Number%29%2Cbins%3AInt32%3D50%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L320" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="html(plot_id:String|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>html</strong>(plot_id : String | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#html%28plot_id%3AString%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L125" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="imshow(z:Array(Array(Number)),title:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>imshow</strong>(z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#imshow%28z%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L393" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="input(args:LibGRM::ArgsT)-instance-method">
+      <div class="signature">
+        
+        def <strong>input</strong>(args : LibGRM::ArgsT)
+
+        <a class="method-permalink" href="#input%28args%3ALibGRM%3A%3AArgsT%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L215" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="input(args:Args,*rest,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>input</strong>(args : <a href="GRM/Args.html">Args</a>, *rest, **options)
+
+        <a class="method-permalink" href="#input%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="is3d(x,y)-instance-method">
+      <div class="signature">
+        
+        def <strong>is3d</strong>(x, y)
+
+        <a class="method-permalink" href="#is3d%28x%2Cy%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L226" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="isosurface(c:Array(Array(Array(Number))),isovalue:Number|Nil=nil,title:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>isosurface</strong>(c : Array(Array(Array(Number))), isovalue : Number | Nil = <span class="n">nil</span>, title : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#isosurface%28c%3AArray%28Array%28Array%28Number%29%29%29%2Cisovalue%3ANumber%7CNil%3Dnil%2Ctitle%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L398" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="json-instance-method">
+      <div class="signature">
+        
+        def <strong>json</strong>
+
+        <a class="method-permalink" href="#json-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L132" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -900,113 +1194,225 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L86" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L170" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="merge(args:Args)-instance-method">
+    <div class="entry-detail" id="merge(args:LibGRM::ArgsT|Nil=nil)-instance-method">
       <div class="signature">
         
-        def <strong>merge</strong>(args : <a href="GRM/Args.html">Args</a>)
+        def <strong>merge</strong>(args : LibGRM::ArgsT | Nil = <span class="n">nil</span>)
 
-        <a class="method-permalink" href="#merge%28args%3AArgs%29-instance-method">#</a>
+        <a class="method-permalink" href="#merge%28args%3ALibGRM%3A%3AArgsT%7CNil%3Dnil%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L99" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L190" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="merge(args:LibGRM::ArgsT)-instance-method">
+    <div class="entry-detail" id="merge(args:Args,*rest,**options)-instance-method">
       <div class="signature">
         
-        def <strong>merge</strong>(args : LibGRM::ArgsT)
+        def <strong>merge</strong>(args : <a href="GRM/Args.html">Args</a>, *rest, **options)
 
-        <a class="method-permalink" href="#merge%28args%3ALibGRM%3A%3AArgsT%29-instance-method">#</a>
+        <a class="method-permalink" href="#merge%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L103" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="merge_extended(args:Args,hold:Int32,identificator:String)-instance-method">
+    <div class="entry-detail" id="merge_extended(args:LibGRM::ArgsT|Nil=nil,hold:Int32=0,identificator:String|Nil=nil)-instance-method">
       <div class="signature">
         
-        def <strong>merge_extended</strong>(args : <a href="GRM/Args.html">Args</a>, hold : Int32, identificator : String)
+        def <strong>merge_extended</strong>(args : LibGRM::ArgsT | Nil = <span class="n">nil</span>, hold : Int32 = <span class="n">0</span>, identificator : String | Nil = <span class="n">nil</span>)
 
-        <a class="method-permalink" href="#merge_extended%28args%3AArgs%2Chold%3AInt32%2Cidentificator%3AString%29-instance-method">#</a>
+        <a class="method-permalink" href="#merge_extended%28args%3ALibGRM%3A%3AArgsT%7CNil%3Dnil%2Chold%3AInt32%3D0%2Cidentificator%3AString%7CNil%3Dnil%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L119" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L206" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="merge_extended(args:Args,hold:Int32=0)-instance-method">
+    <div class="entry-detail" id="merge_extended(args:Args,*rest,**options)-instance-method">
       <div class="signature">
         
-        def <strong>merge_extended</strong>(args : <a href="GRM/Args.html">Args</a>, hold : Int32 = <span class="n">0</span>)
+        def <strong>merge_extended</strong>(args : <a href="GRM/Args.html">Args</a>, *rest, **options)
 
-        <a class="method-permalink" href="#merge_extended%28args%3AArgs%2Chold%3AInt32%3D0%29-instance-method">#</a>
+        <a class="method-permalink" href="#merge_extended%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L115" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="merge_hold(args:Args)-instance-method">
+    <div class="entry-detail" id="merge_hold(args:LibGRM::ArgsT|Nil=nil)-instance-method">
       <div class="signature">
         
-        def <strong>merge_hold</strong>(args : <a href="GRM/Args.html">Args</a>)
+        def <strong>merge_hold</strong>(args : LibGRM::ArgsT | Nil = <span class="n">nil</span>)
 
-        <a class="method-permalink" href="#merge_hold%28args%3AArgs%29-instance-method">#</a>
+        <a class="method-permalink" href="#merge_hold%28args%3ALibGRM%3A%3AArgsT%7CNil%3Dnil%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L107" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L198" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="merge_named(args:Args,identificator:String)-instance-method">
+    <div class="entry-detail" id="merge_hold(args:Args,*rest,**options)-instance-method">
       <div class="signature">
         
-        def <strong>merge_named</strong>(args : <a href="GRM/Args.html">Args</a>, identificator : String)
+        def <strong>merge_hold</strong>(args : <a href="GRM/Args.html">Args</a>, *rest, **options)
 
-        <a class="method-permalink" href="#merge_named%28args%3AArgs%2Cidentificator%3AString%29-instance-method">#</a>
+        <a class="method-permalink" href="#merge_hold%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L111" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="plot(x:Array(Number),y:Array(Number),z:Array(Number)|Nil=nil,kind:String=&quot;line&quot;,title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,zlabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="merge_named(args:LibGRM::ArgsT|Nil,identificator:String)-instance-method">
       <div class="signature">
         
-        def <strong>plot</strong>(x : Array(Number), y : Array(Number), z : Array(Number) | Nil = <span class="n">nil</span>, kind : String = <span class="s">&quot;line&quot;</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>merge_named</strong>(args : LibGRM::ArgsT | Nil, identificator : String)
 
-        <a class="method-permalink" href="#plot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%7CNil%3Dnil%2Ckind%3AString%3D%22line%22%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#merge_named%28args%3ALibGRM%3A%3AArgsT%7CNil%2Cidentificator%3AString%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L202" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="merge_named(args:Args,*rest,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>merge_named</strong>(args : <a href="GRM/Args.html">Args</a>, *rest, **options)
+
+        <a class="method-permalink" href="#merge_named%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="nonuniform_heatmap(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>nonuniform_heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#nonuniform_heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L417" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="nonuniform_polar_heatmap(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>nonuniform_polar_heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#nonuniform_polar_heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L417" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="nonuniformheatmap(*args,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>nonuniformheatmap</strong>(*args, **options)
+
+        <a class="method-permalink" href="#nonuniformheatmap%28%2Aargs%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L452" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="nonuniformpolarheatmap(*args,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>nonuniformpolarheatmap</strong>(*args, **options)
+
+        <a class="method-permalink" href="#nonuniformpolarheatmap%28%2Aargs%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L460" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pie(values:Array(Number),title:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>pie</strong>(values : Array(Number), title : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#pie%28values%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L436" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="plot(x:Array(Number),y:Array(Number),z:Array(Number)|Nil=nil,kind:String=&quot;line&quot;,title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,zlabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>plot</strong>(x : Array(Number), y : Array(Number), z : Array(Number) | Nil = <span class="n">nil</span>, kind : String = <span class="s">&quot;line&quot;</span>, title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#plot%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%7CNil%3Dnil%2Ckind%3AString%3D%22line%22%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
         <div class="doc">
@@ -1017,92 +1423,167 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L133" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L231" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="plot(args:Args)-instance-method">
+    <div class="entry-detail" id="plot(args:LibGRM::ArgsT|Nil=nil)-instance-method">
       <div class="signature">
         
-        def <strong>plot</strong>(args : <a href="GRM/Args.html">Args</a>)
+        def <strong>plot</strong>(args : LibGRM::ArgsT | Nil = <span class="n">nil</span>)
 
-        <a class="method-permalink" href="#plot%28args%3AArgs%29-instance-method">#</a>
-      </div>
-      
-        <div class="doc">
-          
-          <p>Low-level plot entrypoints</p>
-        </div>
-      
-      <br/>
-      <div>
-        
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L124" target="_blank">View source</a>]
-        
-      </div>
-    </div>
-  
-    <div class="entry-detail" id="plot(args:LibGRM::ArgsT)-instance-method">
-      <div class="signature">
-        
-        def <strong>plot</strong>(args : LibGRM::ArgsT)
-
-        <a class="method-permalink" href="#plot%28args%3ALibGRM%3A%3AArgsT%29-instance-method">#</a>
+        <a class="method-permalink" href="#plot%28args%3ALibGRM%3A%3AArgsT%7CNil%3Dnil%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L128" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L211" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="plot3(x:Array(Number),y:Array(Number),z:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,zlabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="plot(y:Array(Number),**options)-instance-method">
       <div class="signature">
         
-        def <strong>plot3</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>plot</strong>(y : Array(Number), **options)
 
-        <a class="method-permalink" href="#plot3%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#plot%28y%3AArray%28Number%29%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L227" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L263" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="polar(theta:Array(Number),r:Array(Number),title:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="plot(args:Args,*rest,**options)-instance-method">
       <div class="signature">
         
-        def <strong>polar</strong>(theta : Array(Number), r : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>plot</strong>(args : <a href="GRM/Args.html">Args</a>, *rest, **options)
 
-        <a class="method-permalink" href="#polar%28theta%3AArray%28Number%29%2Cr%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#plot%28args%3AArgs%2C%2Arest%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L273" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L184" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="polarhistogram(theta:Array(Number),title:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="plot3(x:Array(Number),y:Array(Number),z:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,zlabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>polarhistogram</strong>(theta : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>plot3</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#polarhistogram%28theta%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#plot3%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L267" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L329" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="polar(theta:Array(Number),r:Array(Number),title:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>polar</strong>(theta : Array(Number), r : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#polar%28theta%3AArray%28Number%29%2Cr%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L375" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="polar_heatmap(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>polar_heatmap</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#polar_heatmap%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L417" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="polar_scatter(theta:Array(Number),r:Array(Number),title:String|Nil=nil,color:String|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>polar_scatter</strong>(theta : Array(Number), r : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#polar_scatter%28theta%3AArray%28Number%29%2Cr%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L432" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="polarheatmap(*args,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>polarheatmap</strong>(*args, **options)
+
+        <a class="method-permalink" href="#polarheatmap%28%2Aargs%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L456" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="polarhistogram(theta:Array(Number),title:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>polarhistogram</strong>(theta : Array(Number), title : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#polarhistogram%28theta%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L369" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="process_tree-instance-method">
+      <div class="signature">
+        
+        def <strong>process_tree</strong>
+
+        <a class="method-permalink" href="#process_tree-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L77" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1118,39 +1599,55 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L56" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L70" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="scatter(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="savefig(path:String|Path,*,export_xml=false)-instance-method">
       <div class="signature">
         
-        def <strong>scatter</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>savefig</strong>(path : String | Path, *, export_xml = <span class="n">false</span>)
 
-        <a class="method-permalink" href="#scatter%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#savefig%28path%3AString%7CPath%2C%2A%2Cexport_xml%3Dfalse%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L178" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L464" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="scatter3(x:Array(Number),y:Array(Number),z:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,zlabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="scatter(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>scatter3</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>scatter</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#scatter3%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#scatter%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L236" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L276" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="scatter3(x:Array(Number),y:Array(Number),z:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,zlabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>scatter3</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#scatter3%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L338" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1163,90 +1660,223 @@ to the last plot operation and may still be set during cleanup.</p>
         <a class="method-permalink" href="#shade%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Accept the earlier grid form by emitting one point per cell.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L299" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L412" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="stairs(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="shade(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>stairs</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>shade</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#stairs%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#shade%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L194" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L406" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="stem(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="stairs(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>stem</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>)
+        def <strong>stairs</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#stem%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#stairs%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L202" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L296" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="surface(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,zlabel:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="stem(x:Array(Number),y:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,color:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>surface</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>)
+        def <strong>stem</strong>(x : Array(Number), y : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, color : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#surface%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#stem%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Ccolor%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L245" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L304" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="switch(*args)-instance-method">
+    <div class="entry-detail" id="step(*args,**options)-instance-method">
       <div class="signature">
         
-        def <strong>switch</strong>(*args)
+        def <strong>step</strong>(*args, **options)
 
-        <a class="method-permalink" href="#switch%28%2Aargs%29-instance-method">#</a>
+        <a class="method-permalink" href="#step%28%2Aargs%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L82" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L440" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="volume(c:Array(Array(Array(Number))),algorithm:String|Nil=nil,title:String|Nil=nil)-instance-method">
+    <div class="entry-detail" id="surface(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,zlabel:String|Nil=nil,**options)-instance-method">
       <div class="signature">
         
-        def <strong>volume</strong>(c : Array(Array(Array(Number))), algorithm : String | Nil = <span class="n">nil</span>, title : String | Nil = <span class="n">nil</span>)
+        def <strong>surface</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, zlabel : String | Nil = <span class="n">nil</span>, **options)
 
-        <a class="method-permalink" href="#volume%28c%3AArray%28Array%28Array%28Number%29%29%29%2Calgorithm%3AString%7CNil%3Dnil%2Ctitle%3AString%7CNil%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#surface%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2Czlabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L306" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L347" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="switch(id)-instance-method">
+      <div class="signature">
+        
+        def <strong>switch</strong>(id)
+
+        <a class="method-permalink" href="#switch%28id%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L163" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tricont(*args,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>tricont</strong>(*args, **options)
+
+        <a class="method-permalink" href="#tricont%28%2Aargs%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L444" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="tricontour(x:Array(Number),y:Array(Number),z:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>tricontour</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#tricontour%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L425" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trisurf(*args,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>trisurf</strong>(*args, **options)
+
+        <a class="method-permalink" href="#trisurf%28%2Aargs%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L448" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="trisurface(x:Array(Number),y:Array(Number),z:Array(Number),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>trisurface</strong>(x : Array(Number), y : Array(Number), z : Array(Number), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#trisurface%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Number%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L425" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="validate-instance-method">
+      <div class="signature">
+        
+        def <strong>validate</strong>
+
+        <a class="method-permalink" href="#validate-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L84" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="volume(c:Array(Array(Array(Number))),algorithm:String|Nil=nil,title:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>volume</strong>(c : Array(Array(Array(Number))), algorithm : String | Nil = <span class="n">nil</span>, title : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#volume%28c%3AArray%28Array%28Array%28Number%29%29%29%2Calgorithm%3AString%7CNil%3Dnil%2Ctitle%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L468" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="wireframe(x:Array(Number),y:Array(Number),z:Array(Array(Number)),title:String|Nil=nil,xlabel:String|Nil=nil,ylabel:String|Nil=nil,**options)-instance-method">
+      <div class="signature">
+        
+        def <strong>wireframe</strong>(x : Array(Number), y : Array(Number), z : Array(Array(Number)), title : String | Nil = <span class="n">nil</span>, xlabel : String | Nil = <span class="n">nil</span>, ylabel : String | Nil = <span class="n">nil</span>, **options)
+
+        <a class="method-permalink" href="#wireframe%28x%3AArray%28Number%29%2Cy%3AArray%28Number%29%2Cz%3AArray%28Array%28Number%29%29%2Ctitle%3AString%7CNil%3Dnil%2Cxlabel%3AString%7CNil%3Dnil%2Cylabel%3AString%7CNil%3Dnil%2C%2A%2Aoptions%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L417" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1262,7 +1892,7 @@ to the last plot operation and may still be set during cleanup.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/grm.cr#L26" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/grm.cr#L29" target="_blank">View source</a>]
         
       </div>
     </div>

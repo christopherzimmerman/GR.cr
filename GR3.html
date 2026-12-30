@@ -142,18 +142,8 @@
       
         <ul>
   
-  <li class="parent " data-id="gr/GRM/Args" data-name="grm::args">
+  <li class=" " data-id="gr/GRM/Args" data-name="grm::args">
       <a href="GRM/Args.html">Args</a>
-      
-        <ul>
-  
-  <li class=" " data-id="gr/GRM/Args/Reference" data-name="grm::args::reference">
-      <a href="GRM/Args/Reference.html">Reference</a>
-      
-    </li>
-  
-</ul>
-
       
     </li>
   
@@ -167,8 +157,18 @@
       
     </li>
   
-  <li class=" " data-id="gr/GRM/Plot" data-name="grm::plot">
+  <li class="parent " data-id="gr/GRM/Plot" data-name="grm::plot">
       <a href="GRM/Plot.html">Plot</a>
+      
+        <ul>
+  
+  <li class=" " data-id="gr/GRM/Plot/Option" data-name="grm::plot::option">
+      <a href="GRM/Plot/Option.html">Option</a>
+      
+    </li>
+  
+</ul>
+
       
     </li>
   
@@ -249,15 +249,36 @@
   </h2>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L6" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L9" target="_blank">
         gr3.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3/libgr3.cr#L1" target="_blank">
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/atoms.cr#L1" target="_blank">
+        gr3/atoms.cr
+      </a>
+    
+    <br/>
+  
+    
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/libgr3.cr#L1" target="_blank">
         gr3/libgr3.cr
+      </a>
+    
+    <br/>
+  
+    
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/molecule.cr#L3" target="_blank">
+        gr3/molecule.cr
+      </a>
+    
+    <br/>
+  
+    
+      <a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L4" target="_blank">
+        gr3/voxels.cr
       </a>
     
     <br/>
@@ -276,6 +297,26 @@
     </h2>
   
   <dl>
+    
+      <dt class="entry-const" id="ATOM_COLORS">
+        <strong>ATOM_COLORS</strong> = <code>[[<span class="n">0</span>, <span class="n">0</span>, <span class="n">0</span>], [<span class="n">255</span>, <span class="n">255</span>, <span class="n">255</span>], [<span class="n">217</span>, <span class="n">255</span>, <span class="n">255</span>], [<span class="n">204</span>, <span class="n">128</span>, <span class="n">255</span>], [<span class="n">194</span>, <span class="n">255</span>, <span class="n">0</span>], [<span class="n">255</span>, <span class="n">181</span>, <span class="n">181</span>], [<span class="n">144</span>, <span class="n">144</span>, <span class="n">144</span>], [<span class="n">48</span>, <span class="n">80</span>, <span class="n">248</span>], [<span class="n">255</span>, <span class="n">13</span>, <span class="n">13</span>], [<span class="n">144</span>, <span class="n">224</span>, <span class="n">80</span>], [<span class="n">179</span>, <span class="n">227</span>, <span class="n">245</span>], [<span class="n">171</span>, <span class="n">92</span>, <span class="n">242</span>], [<span class="n">138</span>, <span class="n">255</span>, <span class="n">0</span>], [<span class="n">191</span>, <span class="n">166</span>, <span class="n">166</span>], [<span class="n">240</span>, <span class="n">200</span>, <span class="n">160</span>], [<span class="n">255</span>, <span class="n">128</span>, <span class="n">0</span>], [<span class="n">255</span>, <span class="n">255</span>, <span class="n">48</span>], [<span class="n">31</span>, <span class="n">240</span>, <span class="n">31</span>], [<span class="n">128</span>, <span class="n">209</span>, <span class="n">227</span>], [<span class="n">143</span>, <span class="n">64</span>, <span class="n">212</span>], [<span class="n">61</span>, <span class="n">225</span>, <span class="n">0</span>], [<span class="n">230</span>, <span class="n">230</span>, <span class="n">230</span>], [<span class="n">191</span>, <span class="n">194</span>, <span class="n">199</span>], [<span class="n">166</span>, <span class="n">166</span>, <span class="n">171</span>], [<span class="n">138</span>, <span class="n">153</span>, <span class="n">199</span>], [<span class="n">156</span>, <span class="n">122</span>, <span class="n">199</span>], [<span class="n">224</span>, <span class="n">102</span>, <span class="n">51</span>], [<span class="n">240</span>, <span class="n">144</span>, <span class="n">160</span>], [<span class="n">80</span>, <span class="n">208</span>, <span class="n">80</span>], [<span class="n">200</span>, <span class="n">128</span>, <span class="n">51</span>], [<span class="n">125</span>, <span class="n">128</span>, <span class="n">176</span>], [<span class="n">194</span>, <span class="n">143</span>, <span class="n">143</span>], [<span class="n">102</span>, <span class="n">143</span>, <span class="n">143</span>], [<span class="n">189</span>, <span class="n">128</span>, <span class="n">227</span>], [<span class="n">225</span>, <span class="n">161</span>, <span class="n">0</span>], [<span class="n">166</span>, <span class="n">41</span>, <span class="n">41</span>], [<span class="n">92</span>, <span class="n">184</span>, <span class="n">209</span>], [<span class="n">112</span>, <span class="n">46</span>, <span class="n">176</span>], [<span class="n">0</span>, <span class="n">255</span>, <span class="n">0</span>], [<span class="n">148</span>, <span class="n">255</span>, <span class="n">255</span>], [<span class="n">148</span>, <span class="n">224</span>, <span class="n">224</span>], [<span class="n">115</span>, <span class="n">194</span>, <span class="n">201</span>], [<span class="n">84</span>, <span class="n">181</span>, <span class="n">181</span>], [<span class="n">59</span>, <span class="n">158</span>, <span class="n">158</span>], [<span class="n">36</span>, <span class="n">143</span>, <span class="n">143</span>], [<span class="n">10</span>, <span class="n">125</span>, <span class="n">140</span>], [<span class="n">0</span>, <span class="n">105</span>, <span class="n">133</span>], [<span class="n">192</span>, <span class="n">192</span>, <span class="n">192</span>], [<span class="n">255</span>, <span class="n">217</span>, <span class="n">143</span>], [<span class="n">166</span>, <span class="n">117</span>, <span class="n">115</span>], [<span class="n">102</span>, <span class="n">128</span>, <span class="n">128</span>], [<span class="n">158</span>, <span class="n">99</span>, <span class="n">181</span>], [<span class="n">212</span>, <span class="n">122</span>, <span class="n">0</span>], [<span class="n">148</span>, <span class="n">0</span>, <span class="n">148</span>], [<span class="n">66</span>, <span class="n">158</span>, <span class="n">176</span>], [<span class="n">87</span>, <span class="n">23</span>, <span class="n">143</span>], [<span class="n">0</span>, <span class="n">201</span>, <span class="n">0</span>], [<span class="n">112</span>, <span class="n">212</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">255</span>, <span class="n">199</span>], [<span class="n">217</span>, <span class="n">225</span>, <span class="n">199</span>], [<span class="n">199</span>, <span class="n">225</span>, <span class="n">199</span>], [<span class="n">163</span>, <span class="n">225</span>, <span class="n">199</span>], [<span class="n">143</span>, <span class="n">225</span>, <span class="n">199</span>], [<span class="n">97</span>, <span class="n">225</span>, <span class="n">199</span>], [<span class="n">69</span>, <span class="n">225</span>, <span class="n">199</span>], [<span class="n">48</span>, <span class="n">225</span>, <span class="n">199</span>], [<span class="n">31</span>, <span class="n">225</span>, <span class="n">199</span>], [<span class="n">0</span>, <span class="n">225</span>, <span class="n">156</span>], [<span class="n">0</span>, <span class="n">230</span>, <span class="n">117</span>], [<span class="n">0</span>, <span class="n">212</span>, <span class="n">82</span>], [<span class="n">0</span>, <span class="n">191</span>, <span class="n">56</span>], [<span class="n">0</span>, <span class="n">171</span>, <span class="n">36</span>], [<span class="n">77</span>, <span class="n">194</span>, <span class="n">255</span>], [<span class="n">77</span>, <span class="n">166</span>, <span class="n">255</span>], [<span class="n">33</span>, <span class="n">148</span>, <span class="n">214</span>], [<span class="n">38</span>, <span class="n">125</span>, <span class="n">171</span>], [<span class="n">38</span>, <span class="n">102</span>, <span class="n">150</span>], [<span class="n">23</span>, <span class="n">84</span>, <span class="n">135</span>], [<span class="n">208</span>, <span class="n">208</span>, <span class="n">224</span>], [<span class="n">255</span>, <span class="n">209</span>, <span class="n">35</span>], [<span class="n">184</span>, <span class="n">184</span>, <span class="n">208</span>], [<span class="n">166</span>, <span class="n">84</span>, <span class="n">77</span>], [<span class="n">87</span>, <span class="n">89</span>, <span class="n">97</span>], [<span class="n">158</span>, <span class="n">79</span>, <span class="n">181</span>], [<span class="n">171</span>, <span class="n">92</span>, <span class="n">0</span>], [<span class="n">117</span>, <span class="n">79</span>, <span class="n">69</span>], [<span class="n">66</span>, <span class="n">130</span>, <span class="n">150</span>], [<span class="n">66</span>, <span class="n">0</span>, <span class="n">102</span>], [<span class="n">0</span>, <span class="n">125</span>, <span class="n">0</span>], [<span class="n">112</span>, <span class="n">171</span>, <span class="n">250</span>], [<span class="n">0</span>, <span class="n">186</span>, <span class="n">255</span>], [<span class="n">0</span>, <span class="n">161</span>, <span class="n">255</span>], [<span class="n">0</span>, <span class="n">143</span>, <span class="n">255</span>], [<span class="n">0</span>, <span class="n">128</span>, <span class="n">255</span>], [<span class="n">0</span>, <span class="n">107</span>, <span class="n">255</span>], [<span class="n">84</span>, <span class="n">92</span>, <span class="n">242</span>], [<span class="n">120</span>, <span class="n">92</span>, <span class="n">227</span>], [<span class="n">138</span>, <span class="n">79</span>, <span class="n">227</span>], [<span class="n">161</span>, <span class="n">54</span>, <span class="n">212</span>], [<span class="n">179</span>, <span class="n">31</span>, <span class="n">212</span>], [<span class="n">179</span>, <span class="n">31</span>, <span class="n">186</span>], [<span class="n">179</span>, <span class="n">13</span>, <span class="n">166</span>], [<span class="n">189</span>, <span class="n">13</span>, <span class="n">135</span>], [<span class="n">199</span>, <span class="n">0</span>, <span class="n">102</span>], [<span class="n">204</span>, <span class="n">0</span>, <span class="n">89</span>], [<span class="n">209</span>, <span class="n">0</span>, <span class="n">79</span>], [<span class="n">217</span>, <span class="n">0</span>, <span class="n">69</span>], [<span class="n">224</span>, <span class="n">0</span>, <span class="n">56</span>], [<span class="n">230</span>, <span class="n">0</span>, <span class="n">46</span>], [<span class="n">235</span>, <span class="n">0</span>, <span class="n">38</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>], [<span class="n">255</span>, <span class="n">0</span>, <span class="n">255</span>]].map <span class="k">do</span> <span class="o">|</span>rgb<span class="o">|</span> rgb.map <span class="k">do</span> <span class="o">|</span>channel<span class="o">|</span> channel <span class="o">/</span> <span class="n">255.0</span> <span class="k">end</span> <span class="k">end</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ATOM_NUMBERS">
+        <strong>ATOM_NUMBERS</strong> = <code>{<span class="s">&quot;H&quot;</span> <span class="o">=&gt;</span> <span class="n">1</span>, <span class="n">:H</span> <span class="o">=&gt;</span> <span class="n">1</span>, <span class="s">&quot;HE&quot;</span> <span class="o">=&gt;</span> <span class="n">2</span>, <span class="n">:HE</span> <span class="o">=&gt;</span> <span class="n">2</span>, <span class="s">&quot;LI&quot;</span> <span class="o">=&gt;</span> <span class="n">3</span>, <span class="n">:LI</span> <span class="o">=&gt;</span> <span class="n">3</span>, <span class="s">&quot;BE&quot;</span> <span class="o">=&gt;</span> <span class="n">4</span>, <span class="n">:BE</span> <span class="o">=&gt;</span> <span class="n">4</span>, <span class="s">&quot;B&quot;</span> <span class="o">=&gt;</span> <span class="n">5</span>, <span class="n">:B</span> <span class="o">=&gt;</span> <span class="n">5</span>, <span class="s">&quot;C&quot;</span> <span class="o">=&gt;</span> <span class="n">6</span>, <span class="n">:C</span> <span class="o">=&gt;</span> <span class="n">6</span>, <span class="s">&quot;N&quot;</span> <span class="o">=&gt;</span> <span class="n">7</span>, <span class="n">:N</span> <span class="o">=&gt;</span> <span class="n">7</span>, <span class="s">&quot;O&quot;</span> <span class="o">=&gt;</span> <span class="n">8</span>, <span class="n">:O</span> <span class="o">=&gt;</span> <span class="n">8</span>, <span class="s">&quot;F&quot;</span> <span class="o">=&gt;</span> <span class="n">9</span>, <span class="n">:F</span> <span class="o">=&gt;</span> <span class="n">9</span>, <span class="s">&quot;NE&quot;</span> <span class="o">=&gt;</span> <span class="n">10</span>, <span class="n">:NE</span> <span class="o">=&gt;</span> <span class="n">10</span>, <span class="s">&quot;NA&quot;</span> <span class="o">=&gt;</span> <span class="n">11</span>, <span class="n">:NA</span> <span class="o">=&gt;</span> <span class="n">11</span>, <span class="s">&quot;MG&quot;</span> <span class="o">=&gt;</span> <span class="n">12</span>, <span class="n">:MG</span> <span class="o">=&gt;</span> <span class="n">12</span>, <span class="s">&quot;AL&quot;</span> <span class="o">=&gt;</span> <span class="n">13</span>, <span class="n">:AL</span> <span class="o">=&gt;</span> <span class="n">13</span>, <span class="s">&quot;SI&quot;</span> <span class="o">=&gt;</span> <span class="n">14</span>, <span class="n">:SI</span> <span class="o">=&gt;</span> <span class="n">14</span>, <span class="s">&quot;P&quot;</span> <span class="o">=&gt;</span> <span class="n">15</span>, <span class="n">:P</span> <span class="o">=&gt;</span> <span class="n">15</span>, <span class="s">&quot;S&quot;</span> <span class="o">=&gt;</span> <span class="n">16</span>, <span class="n">:S</span> <span class="o">=&gt;</span> <span class="n">16</span>, <span class="s">&quot;CL&quot;</span> <span class="o">=&gt;</span> <span class="n">17</span>, <span class="n">:CL</span> <span class="o">=&gt;</span> <span class="n">17</span>, <span class="s">&quot;AR&quot;</span> <span class="o">=&gt;</span> <span class="n">18</span>, <span class="n">:AR</span> <span class="o">=&gt;</span> <span class="n">18</span>, <span class="s">&quot;K&quot;</span> <span class="o">=&gt;</span> <span class="n">19</span>, <span class="n">:K</span> <span class="o">=&gt;</span> <span class="n">19</span>, <span class="s">&quot;CA&quot;</span> <span class="o">=&gt;</span> <span class="n">20</span>, <span class="n">:CA</span> <span class="o">=&gt;</span> <span class="n">20</span>, <span class="s">&quot;SC&quot;</span> <span class="o">=&gt;</span> <span class="n">21</span>, <span class="n">:SC</span> <span class="o">=&gt;</span> <span class="n">21</span>, <span class="s">&quot;TI&quot;</span> <span class="o">=&gt;</span> <span class="n">22</span>, <span class="n">:TI</span> <span class="o">=&gt;</span> <span class="n">22</span>, <span class="s">&quot;V&quot;</span> <span class="o">=&gt;</span> <span class="n">23</span>, <span class="n">:V</span> <span class="o">=&gt;</span> <span class="n">23</span>, <span class="s">&quot;CR&quot;</span> <span class="o">=&gt;</span> <span class="n">24</span>, <span class="n">:CR</span> <span class="o">=&gt;</span> <span class="n">24</span>, <span class="s">&quot;MN&quot;</span> <span class="o">=&gt;</span> <span class="n">25</span>, <span class="n">:MN</span> <span class="o">=&gt;</span> <span class="n">25</span>, <span class="s">&quot;FE&quot;</span> <span class="o">=&gt;</span> <span class="n">26</span>, <span class="n">:FE</span> <span class="o">=&gt;</span> <span class="n">26</span>, <span class="s">&quot;CO&quot;</span> <span class="o">=&gt;</span> <span class="n">27</span>, <span class="n">:CO</span> <span class="o">=&gt;</span> <span class="n">27</span>, <span class="s">&quot;NI&quot;</span> <span class="o">=&gt;</span> <span class="n">28</span>, <span class="n">:NI</span> <span class="o">=&gt;</span> <span class="n">28</span>, <span class="s">&quot;CU&quot;</span> <span class="o">=&gt;</span> <span class="n">29</span>, <span class="n">:CU</span> <span class="o">=&gt;</span> <span class="n">29</span>, <span class="s">&quot;ZN&quot;</span> <span class="o">=&gt;</span> <span class="n">30</span>, <span class="n">:ZN</span> <span class="o">=&gt;</span> <span class="n">30</span>, <span class="s">&quot;GA&quot;</span> <span class="o">=&gt;</span> <span class="n">31</span>, <span class="n">:GA</span> <span class="o">=&gt;</span> <span class="n">31</span>, <span class="s">&quot;GE&quot;</span> <span class="o">=&gt;</span> <span class="n">32</span>, <span class="n">:GE</span> <span class="o">=&gt;</span> <span class="n">32</span>, <span class="s">&quot;AS&quot;</span> <span class="o">=&gt;</span> <span class="n">33</span>, <span class="n">:AS</span> <span class="o">=&gt;</span> <span class="n">33</span>, <span class="s">&quot;SE&quot;</span> <span class="o">=&gt;</span> <span class="n">34</span>, <span class="n">:SE</span> <span class="o">=&gt;</span> <span class="n">34</span>, <span class="s">&quot;BR&quot;</span> <span class="o">=&gt;</span> <span class="n">35</span>, <span class="n">:BR</span> <span class="o">=&gt;</span> <span class="n">35</span>, <span class="s">&quot;KR&quot;</span> <span class="o">=&gt;</span> <span class="n">36</span>, <span class="n">:KR</span> <span class="o">=&gt;</span> <span class="n">36</span>, <span class="s">&quot;RB&quot;</span> <span class="o">=&gt;</span> <span class="n">37</span>, <span class="n">:RB</span> <span class="o">=&gt;</span> <span class="n">37</span>, <span class="s">&quot;SR&quot;</span> <span class="o">=&gt;</span> <span class="n">38</span>, <span class="n">:SR</span> <span class="o">=&gt;</span> <span class="n">38</span>, <span class="s">&quot;Y&quot;</span> <span class="o">=&gt;</span> <span class="n">39</span>, <span class="n">:Y</span> <span class="o">=&gt;</span> <span class="n">39</span>, <span class="s">&quot;ZR&quot;</span> <span class="o">=&gt;</span> <span class="n">40</span>, <span class="n">:ZR</span> <span class="o">=&gt;</span> <span class="n">40</span>, <span class="s">&quot;NB&quot;</span> <span class="o">=&gt;</span> <span class="n">41</span>, <span class="n">:NB</span> <span class="o">=&gt;</span> <span class="n">41</span>, <span class="s">&quot;MO&quot;</span> <span class="o">=&gt;</span> <span class="n">42</span>, <span class="n">:MO</span> <span class="o">=&gt;</span> <span class="n">42</span>, <span class="s">&quot;TC&quot;</span> <span class="o">=&gt;</span> <span class="n">43</span>, <span class="n">:TC</span> <span class="o">=&gt;</span> <span class="n">43</span>, <span class="s">&quot;RU&quot;</span> <span class="o">=&gt;</span> <span class="n">44</span>, <span class="n">:RU</span> <span class="o">=&gt;</span> <span class="n">44</span>, <span class="s">&quot;RH&quot;</span> <span class="o">=&gt;</span> <span class="n">45</span>, <span class="n">:RH</span> <span class="o">=&gt;</span> <span class="n">45</span>, <span class="s">&quot;PD&quot;</span> <span class="o">=&gt;</span> <span class="n">46</span>, <span class="n">:PD</span> <span class="o">=&gt;</span> <span class="n">46</span>, <span class="s">&quot;AG&quot;</span> <span class="o">=&gt;</span> <span class="n">47</span>, <span class="n">:AG</span> <span class="o">=&gt;</span> <span class="n">47</span>, <span class="s">&quot;CD&quot;</span> <span class="o">=&gt;</span> <span class="n">48</span>, <span class="n">:CD</span> <span class="o">=&gt;</span> <span class="n">48</span>, <span class="s">&quot;IN&quot;</span> <span class="o">=&gt;</span> <span class="n">49</span>, <span class="n">:IN</span> <span class="o">=&gt;</span> <span class="n">49</span>, <span class="s">&quot;SN&quot;</span> <span class="o">=&gt;</span> <span class="n">50</span>, <span class="n">:SN</span> <span class="o">=&gt;</span> <span class="n">50</span>, <span class="s">&quot;SB&quot;</span> <span class="o">=&gt;</span> <span class="n">51</span>, <span class="n">:SB</span> <span class="o">=&gt;</span> <span class="n">51</span>, <span class="s">&quot;TE&quot;</span> <span class="o">=&gt;</span> <span class="n">52</span>, <span class="n">:TE</span> <span class="o">=&gt;</span> <span class="n">52</span>, <span class="s">&quot;I&quot;</span> <span class="o">=&gt;</span> <span class="n">53</span>, <span class="n">:I</span> <span class="o">=&gt;</span> <span class="n">53</span>, <span class="s">&quot;XE&quot;</span> <span class="o">=&gt;</span> <span class="n">54</span>, <span class="n">:XE</span> <span class="o">=&gt;</span> <span class="n">54</span>, <span class="s">&quot;CS&quot;</span> <span class="o">=&gt;</span> <span class="n">55</span>, <span class="n">:CS</span> <span class="o">=&gt;</span> <span class="n">55</span>, <span class="s">&quot;BA&quot;</span> <span class="o">=&gt;</span> <span class="n">56</span>, <span class="n">:BA</span> <span class="o">=&gt;</span> <span class="n">56</span>, <span class="s">&quot;LA&quot;</span> <span class="o">=&gt;</span> <span class="n">57</span>, <span class="n">:LA</span> <span class="o">=&gt;</span> <span class="n">57</span>, <span class="s">&quot;CE&quot;</span> <span class="o">=&gt;</span> <span class="n">58</span>, <span class="n">:CE</span> <span class="o">=&gt;</span> <span class="n">58</span>, <span class="s">&quot;PR&quot;</span> <span class="o">=&gt;</span> <span class="n">59</span>, <span class="n">:PR</span> <span class="o">=&gt;</span> <span class="n">59</span>, <span class="s">&quot;ND&quot;</span> <span class="o">=&gt;</span> <span class="n">60</span>, <span class="n">:ND</span> <span class="o">=&gt;</span> <span class="n">60</span>, <span class="s">&quot;PM&quot;</span> <span class="o">=&gt;</span> <span class="n">61</span>, <span class="n">:PM</span> <span class="o">=&gt;</span> <span class="n">61</span>, <span class="s">&quot;SM&quot;</span> <span class="o">=&gt;</span> <span class="n">62</span>, <span class="n">:SM</span> <span class="o">=&gt;</span> <span class="n">62</span>, <span class="s">&quot;EU&quot;</span> <span class="o">=&gt;</span> <span class="n">63</span>, <span class="n">:EU</span> <span class="o">=&gt;</span> <span class="n">63</span>, <span class="s">&quot;GD&quot;</span> <span class="o">=&gt;</span> <span class="n">64</span>, <span class="n">:GD</span> <span class="o">=&gt;</span> <span class="n">64</span>, <span class="s">&quot;TB&quot;</span> <span class="o">=&gt;</span> <span class="n">65</span>, <span class="n">:TB</span> <span class="o">=&gt;</span> <span class="n">65</span>, <span class="s">&quot;DY&quot;</span> <span class="o">=&gt;</span> <span class="n">66</span>, <span class="n">:DY</span> <span class="o">=&gt;</span> <span class="n">66</span>, <span class="s">&quot;HO&quot;</span> <span class="o">=&gt;</span> <span class="n">67</span>, <span class="n">:HO</span> <span class="o">=&gt;</span> <span class="n">67</span>, <span class="s">&quot;ER&quot;</span> <span class="o">=&gt;</span> <span class="n">68</span>, <span class="n">:ER</span> <span class="o">=&gt;</span> <span class="n">68</span>, <span class="s">&quot;TM&quot;</span> <span class="o">=&gt;</span> <span class="n">69</span>, <span class="n">:TM</span> <span class="o">=&gt;</span> <span class="n">69</span>, <span class="s">&quot;YB&quot;</span> <span class="o">=&gt;</span> <span class="n">70</span>, <span class="n">:YB</span> <span class="o">=&gt;</span> <span class="n">70</span>, <span class="s">&quot;LU&quot;</span> <span class="o">=&gt;</span> <span class="n">71</span>, <span class="n">:LU</span> <span class="o">=&gt;</span> <span class="n">71</span>, <span class="s">&quot;HF&quot;</span> <span class="o">=&gt;</span> <span class="n">72</span>, <span class="n">:HF</span> <span class="o">=&gt;</span> <span class="n">72</span>, <span class="s">&quot;TA&quot;</span> <span class="o">=&gt;</span> <span class="n">73</span>, <span class="n">:TA</span> <span class="o">=&gt;</span> <span class="n">73</span>, <span class="s">&quot;W&quot;</span> <span class="o">=&gt;</span> <span class="n">74</span>, <span class="n">:W</span> <span class="o">=&gt;</span> <span class="n">74</span>, <span class="s">&quot;RE&quot;</span> <span class="o">=&gt;</span> <span class="n">75</span>, <span class="n">:RE</span> <span class="o">=&gt;</span> <span class="n">75</span>, <span class="s">&quot;OS&quot;</span> <span class="o">=&gt;</span> <span class="n">76</span>, <span class="n">:OS</span> <span class="o">=&gt;</span> <span class="n">76</span>, <span class="s">&quot;IR&quot;</span> <span class="o">=&gt;</span> <span class="n">77</span>, <span class="n">:IR</span> <span class="o">=&gt;</span> <span class="n">77</span>, <span class="s">&quot;PT&quot;</span> <span class="o">=&gt;</span> <span class="n">78</span>, <span class="n">:PT</span> <span class="o">=&gt;</span> <span class="n">78</span>, <span class="s">&quot;AU&quot;</span> <span class="o">=&gt;</span> <span class="n">79</span>, <span class="n">:AU</span> <span class="o">=&gt;</span> <span class="n">79</span>, <span class="s">&quot;HG&quot;</span> <span class="o">=&gt;</span> <span class="n">80</span>, <span class="n">:HG</span> <span class="o">=&gt;</span> <span class="n">80</span>, <span class="s">&quot;TL&quot;</span> <span class="o">=&gt;</span> <span class="n">81</span>, <span class="n">:TL</span> <span class="o">=&gt;</span> <span class="n">81</span>, <span class="s">&quot;PB&quot;</span> <span class="o">=&gt;</span> <span class="n">82</span>, <span class="n">:PB</span> <span class="o">=&gt;</span> <span class="n">82</span>, <span class="s">&quot;BI&quot;</span> <span class="o">=&gt;</span> <span class="n">83</span>, <span class="n">:BI</span> <span class="o">=&gt;</span> <span class="n">83</span>, <span class="s">&quot;PO&quot;</span> <span class="o">=&gt;</span> <span class="n">84</span>, <span class="n">:PO</span> <span class="o">=&gt;</span> <span class="n">84</span>, <span class="s">&quot;AT&quot;</span> <span class="o">=&gt;</span> <span class="n">85</span>, <span class="n">:AT</span> <span class="o">=&gt;</span> <span class="n">85</span>, <span class="s">&quot;RN&quot;</span> <span class="o">=&gt;</span> <span class="n">86</span>, <span class="n">:RN</span> <span class="o">=&gt;</span> <span class="n">86</span>, <span class="s">&quot;FR&quot;</span> <span class="o">=&gt;</span> <span class="n">87</span>, <span class="n">:FR</span> <span class="o">=&gt;</span> <span class="n">87</span>, <span class="s">&quot;RA&quot;</span> <span class="o">=&gt;</span> <span class="n">88</span>, <span class="n">:RA</span> <span class="o">=&gt;</span> <span class="n">88</span>, <span class="s">&quot;AC&quot;</span> <span class="o">=&gt;</span> <span class="n">89</span>, <span class="n">:AC</span> <span class="o">=&gt;</span> <span class="n">89</span>, <span class="s">&quot;TH&quot;</span> <span class="o">=&gt;</span> <span class="n">90</span>, <span class="n">:TH</span> <span class="o">=&gt;</span> <span class="n">90</span>, <span class="s">&quot;PA&quot;</span> <span class="o">=&gt;</span> <span class="n">91</span>, <span class="n">:PA</span> <span class="o">=&gt;</span> <span class="n">91</span>, <span class="s">&quot;U&quot;</span> <span class="o">=&gt;</span> <span class="n">92</span>, <span class="n">:U</span> <span class="o">=&gt;</span> <span class="n">92</span>, <span class="s">&quot;NP&quot;</span> <span class="o">=&gt;</span> <span class="n">93</span>, <span class="n">:NP</span> <span class="o">=&gt;</span> <span class="n">93</span>, <span class="s">&quot;PU&quot;</span> <span class="o">=&gt;</span> <span class="n">94</span>, <span class="n">:PU</span> <span class="o">=&gt;</span> <span class="n">94</span>, <span class="s">&quot;AM&quot;</span> <span class="o">=&gt;</span> <span class="n">95</span>, <span class="n">:AM</span> <span class="o">=&gt;</span> <span class="n">95</span>, <span class="s">&quot;CM&quot;</span> <span class="o">=&gt;</span> <span class="n">96</span>, <span class="n">:CM</span> <span class="o">=&gt;</span> <span class="n">96</span>, <span class="s">&quot;BK&quot;</span> <span class="o">=&gt;</span> <span class="n">97</span>, <span class="n">:BK</span> <span class="o">=&gt;</span> <span class="n">97</span>, <span class="s">&quot;CF&quot;</span> <span class="o">=&gt;</span> <span class="n">98</span>, <span class="n">:CF</span> <span class="o">=&gt;</span> <span class="n">98</span>, <span class="s">&quot;ES&quot;</span> <span class="o">=&gt;</span> <span class="n">99</span>, <span class="n">:ES</span> <span class="o">=&gt;</span> <span class="n">99</span>, <span class="s">&quot;FM&quot;</span> <span class="o">=&gt;</span> <span class="n">100</span>, <span class="n">:FM</span> <span class="o">=&gt;</span> <span class="n">100</span>, <span class="s">&quot;MD&quot;</span> <span class="o">=&gt;</span> <span class="n">101</span>, <span class="n">:MD</span> <span class="o">=&gt;</span> <span class="n">101</span>, <span class="s">&quot;NO&quot;</span> <span class="o">=&gt;</span> <span class="n">102</span>, <span class="n">:NO</span> <span class="o">=&gt;</span> <span class="n">102</span>, <span class="s">&quot;LR&quot;</span> <span class="o">=&gt;</span> <span class="n">103</span>, <span class="n">:LR</span> <span class="o">=&gt;</span> <span class="n">103</span>, <span class="s">&quot;RF&quot;</span> <span class="o">=&gt;</span> <span class="n">104</span>, <span class="n">:RF</span> <span class="o">=&gt;</span> <span class="n">104</span>, <span class="s">&quot;DB&quot;</span> <span class="o">=&gt;</span> <span class="n">105</span>, <span class="n">:DB</span> <span class="o">=&gt;</span> <span class="n">105</span>, <span class="s">&quot;SG&quot;</span> <span class="o">=&gt;</span> <span class="n">106</span>, <span class="n">:SG</span> <span class="o">=&gt;</span> <span class="n">106</span>, <span class="s">&quot;BH&quot;</span> <span class="o">=&gt;</span> <span class="n">107</span>, <span class="n">:BH</span> <span class="o">=&gt;</span> <span class="n">107</span>, <span class="s">&quot;HS&quot;</span> <span class="o">=&gt;</span> <span class="n">108</span>, <span class="n">:HS</span> <span class="o">=&gt;</span> <span class="n">108</span>, <span class="s">&quot;MT&quot;</span> <span class="o">=&gt;</span> <span class="n">109</span>, <span class="n">:MT</span> <span class="o">=&gt;</span> <span class="n">109</span>, <span class="s">&quot;DS&quot;</span> <span class="o">=&gt;</span> <span class="n">110</span>, <span class="n">:DS</span> <span class="o">=&gt;</span> <span class="n">110</span>, <span class="s">&quot;RG&quot;</span> <span class="o">=&gt;</span> <span class="n">111</span>, <span class="n">:RG</span> <span class="o">=&gt;</span> <span class="n">111</span>, <span class="s">&quot;CN&quot;</span> <span class="o">=&gt;</span> <span class="n">112</span>, <span class="n">:CN</span> <span class="o">=&gt;</span> <span class="n">112</span>, <span class="s">&quot;UUB&quot;</span> <span class="o">=&gt;</span> <span class="n">112</span>, <span class="n">:UUB</span> <span class="o">=&gt;</span> <span class="n">112</span>, <span class="s">&quot;UUT&quot;</span> <span class="o">=&gt;</span> <span class="n">113</span>, <span class="n">:UUT</span> <span class="o">=&gt;</span> <span class="n">113</span>, <span class="s">&quot;UUQ&quot;</span> <span class="o">=&gt;</span> <span class="n">114</span>, <span class="n">:UUQ</span> <span class="o">=&gt;</span> <span class="n">114</span>, <span class="s">&quot;UUP&quot;</span> <span class="o">=&gt;</span> <span class="n">115</span>, <span class="n">:UUP</span> <span class="o">=&gt;</span> <span class="n">115</span>, <span class="s">&quot;UUH&quot;</span> <span class="o">=&gt;</span> <span class="n">116</span>, <span class="n">:UUH</span> <span class="o">=&gt;</span> <span class="n">116</span>, <span class="s">&quot;UUS&quot;</span> <span class="o">=&gt;</span> <span class="n">117</span>, <span class="n">:UUS</span> <span class="o">=&gt;</span> <span class="n">117</span>, <span class="s">&quot;UUO&quot;</span> <span class="o">=&gt;</span> <span class="n">118</span>, <span class="n">:UUO</span> <span class="o">=&gt;</span> <span class="n">118</span>, <span class="s">&quot;NH&quot;</span> <span class="o">=&gt;</span> <span class="n">113</span>, <span class="n">:NH</span> <span class="o">=&gt;</span> <span class="n">113</span>, <span class="s">&quot;FL&quot;</span> <span class="o">=&gt;</span> <span class="n">114</span>, <span class="n">:FL</span> <span class="o">=&gt;</span> <span class="n">114</span>, <span class="s">&quot;MC&quot;</span> <span class="o">=&gt;</span> <span class="n">115</span>, <span class="n">:MC</span> <span class="o">=&gt;</span> <span class="n">115</span>, <span class="s">&quot;LV&quot;</span> <span class="o">=&gt;</span> <span class="n">116</span>, <span class="n">:LV</span> <span class="o">=&gt;</span> <span class="n">116</span>, <span class="s">&quot;TS&quot;</span> <span class="o">=&gt;</span> <span class="n">117</span>, <span class="n">:TS</span> <span class="o">=&gt;</span> <span class="n">117</span>, <span class="s">&quot;OG&quot;</span> <span class="o">=&gt;</span> <span class="n">118</span>, <span class="n">:OG</span> <span class="o">=&gt;</span> <span class="n">118</span>}</code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ATOM_RADII">
+        <strong>ATOM_RADII</strong> = <code><span class="t">ATOM_VALENCE_RADII</span>.map <span class="k">do</span> <span class="o">|</span>radius<span class="o">|</span> radius <span class="o">*</span> <span class="n">0.4</span> <span class="k">end</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="ATOM_VALENCE_RADII">
+        <strong>ATOM_VALENCE_RADII</strong> = <code>[<span class="n">0</span>, <span class="n">230</span>, <span class="n">930</span>, <span class="n">680</span>, <span class="n">350</span>, <span class="n">830</span>, <span class="n">680</span>, <span class="n">680</span>, <span class="n">680</span>, <span class="n">640</span>, <span class="n">1120</span>, <span class="n">970</span>, <span class="n">1100</span>, <span class="n">1350</span>, <span class="n">1200</span>, <span class="n">750</span>, <span class="n">1020</span>, <span class="n">990</span>, <span class="n">1570</span>, <span class="n">1330</span>, <span class="n">990</span>, <span class="n">1440</span>, <span class="n">1470</span>, <span class="n">1330</span>, <span class="n">1350</span>, <span class="n">1350</span>, <span class="n">1340</span>, <span class="n">1330</span>, <span class="n">1500</span>, <span class="n">1520</span>, <span class="n">1450</span>, <span class="n">1220</span>, <span class="n">1170</span>, <span class="n">1210</span>, <span class="n">1220</span>, <span class="n">1210</span>, <span class="n">1910</span>, <span class="n">1470</span>, <span class="n">1120</span>, <span class="n">1780</span>, <span class="n">1560</span>, <span class="n">1480</span>, <span class="n">1470</span>, <span class="n">1350</span>, <span class="n">1400</span>, <span class="n">1450</span>, <span class="n">1500</span>, <span class="n">1590</span>, <span class="n">1690</span>, <span class="n">1630</span>, <span class="n">1460</span>, <span class="n">1460</span>, <span class="n">1470</span>, <span class="n">1400</span>, <span class="n">1980</span>, <span class="n">1670</span>, <span class="n">1340</span>, <span class="n">1870</span>, <span class="n">1830</span>, <span class="n">1820</span>, <span class="n">1810</span>, <span class="n">1800</span>, <span class="n">1800</span>, <span class="n">1990</span>, <span class="n">1790</span>, <span class="n">1760</span>, <span class="n">1750</span>, <span class="n">1740</span>, <span class="n">1730</span>, <span class="n">1720</span>, <span class="n">1940</span>, <span class="n">1720</span>, <span class="n">1570</span>, <span class="n">1430</span>, <span class="n">1370</span>, <span class="n">1350</span>, <span class="n">1370</span>, <span class="n">1320</span>, <span class="n">1500</span>, <span class="n">1500</span>, <span class="n">1700</span>, <span class="n">1550</span>, <span class="n">1540</span>, <span class="n">1540</span>, <span class="n">1680</span>, <span class="n">1700</span>, <span class="n">2400</span>, <span class="n">2000</span>, <span class="n">1900</span>, <span class="n">1880</span>, <span class="n">1790</span>, <span class="n">1610</span>, <span class="n">1580</span>, <span class="n">1550</span>, <span class="n">1530</span>, <span class="n">1510</span>, <span class="n">1500</span>, <span class="n">1500</span>, <span class="n">1500</span>, <span class="n">1500</span>, <span class="n">1500</span>, <span class="n">1500</span>, <span class="n">1500</span>, <span class="n">1500</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>, <span class="n">1600</span>].map <span class="k">do</span> <span class="o">|</span>radius<span class="o">|</span> radius <span class="o">/</span> <span class="n">1000.0</span> <span class="k">end</span></code>
+      </dt>
+      
     
       <dt class="entry-const" id="DRAWABLE_GKS">
         <strong>DRAWABLE_GKS</strong> = <code><span class="n">2</span></code>
@@ -482,6 +523,21 @@
       </dt>
       
     
+      <dt class="entry-const" id="VOLUME_ABSORPTION">
+        <strong>VOLUME_ABSORPTION</strong> = <code><span class="n">1</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="VOLUME_EMISSION">
+        <strong>VOLUME_EMISSION</strong> = <code><span class="n">0</span></code>
+      </dt>
+      
+    
+      <dt class="entry-const" id="VOLUME_MIP">
+        <strong>VOLUME_MIP</strong> = <code><span class="n">2</span></code>
+      </dt>
+      
+    
   </dl>
 
 
@@ -529,6 +585,13 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#createindexedmesh_nocopy%28number_of_vertices%2Cvertices%3APointer%28Float32%29%2Cnormals%3APointer%28Float32%29%2Ccolors%3APointer%28Float32%29%2Cnumber_of_indices%2Cindices%3APointer%28Int32%29%29-instance-method" class="signature"><strong>#createindexedmesh_nocopy</strong>(number_of_vertices, vertices : Pointer(Float32), normals : Pointer(Float32), colors : Pointer(Float32), number_of_indices, indices : Pointer(Int32))</a>
+        
+          <div class="summary"><p>GR3 takes ownership of pointers allocated by its C runtime.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#createindexedmesh_nocopy%28number_of_vertices%2Cvertices%2Cnormals%2Ccolors%2Cnumber_of_indices%2Cindices%29-instance-method" class="signature"><strong>#createindexedmesh_nocopy</strong>(number_of_vertices, vertices, normals, colors, number_of_indices, indices)</a>
         
       </li>
@@ -539,12 +602,38 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#createisosurfacemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cstep%2Coffset%2Cisolevel%29forallT-instance-method" class="signature"><strong>#createisosurfacemesh</strong>(grid : Array(Array(Array(T))), step, offset, isolevel) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#createisosurfacemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#createisosurfacemesh</strong>(grid : Array(Array(Array(T))), isolevel = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#createmesh%28n%2Cvertices%2Cnormals%2Ccolors%29-instance-method" class="signature"><strong>#createmesh</strong>(n, vertices, normals, colors)</a>
         
       </li>
     
       <li class="entry-summary">
+        <a href="#createmesh_nocopy%28n%2Cvertices%3APointer%28Float32%29%2Cnormals%3APointer%28Float32%29%2Ccolors%3APointer%28Float32%29%29-instance-method" class="signature"><strong>#createmesh_nocopy</strong>(n, vertices : Pointer(Float32), normals : Pointer(Float32), colors : Pointer(Float32))</a>
+        
+          <div class="summary"><p>GR3 takes ownership of pointers allocated by its C runtime.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#createmesh_nocopy%28n%2Cvertices%2Cnormals%2Ccolors%29-instance-method" class="signature"><strong>#createmesh_nocopy</strong>(n, vertices, normals, colors)</a>
+        
+          <div class="summary"><p>Crystal-managed buffers must be copied before GR3 retains the mesh.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#createslicemeshes%28grid%3AArray%28Array%28Array%28T%29%29%29%2C%2A%2Cx%3ANumber%7CNil%3Dnil%2Cy%3ANumber%7CNil%3Dnil%2Cz%3ANumber%7CNil%3Dnil%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#createslicemeshes</strong>(grid : Array(Array(Array(T))), *, x : Number | Nil = <span class="n">nil</span>, y : Number | Nil = <span class="n">nil</span>, z : Number | Nil = <span class="n">nil</span>, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
+        
+          <div class="summary"><p>With no positions, creates all three midpoint slices.</p></div>
         
       </li>
     
@@ -554,12 +643,17 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#createsurfacemesh%28nx%2Cny%2Cpx%2Cpy%2Cpz%2Coption%29-instance-method" class="signature"><strong>#createsurfacemesh</strong>(nx, ny, px, py, pz, option)</a>
+        <a href="#createsurfacemesh%28nx%2Cny%2Cpx%2Cpy%2Cpz%2Coption%3DSURFACE_DEFAULT%29-instance-method" class="signature"><strong>#createsurfacemesh</strong>(nx, ny, px, py, pz, option = <span class="t">SURFACE_DEFAULT</span>)</a>
         
       </li>
     
       <li class="entry-summary">
-        <a href="#createtubemesh%28n%2Cpoints%2Ccolors%2Cradii%2Cnum_steps%2Cnum_segments%29-instance-method" class="signature"><strong>#createtubemesh</strong>(n, points, colors, radii, num_steps, num_segments)</a>
+        <a href="#createsurfacemesh%28x%2Cy%2Cz%2Coption%3DSURFACE_DEFAULT%29-instance-method" class="signature"><strong>#createsurfacemesh</strong>(x, y, z, option = <span class="t">SURFACE_DEFAULT</span>)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#createtubemesh%28n%2Cpoints%2Ccolors%2Cradii%2Cnum_steps%3D10%2Cnum_segments%3D20%29-instance-method" class="signature"><strong>#createtubemesh</strong>(n, points, colors, radii, num_steps = <span class="n">10</span>, num_segments = <span class="n">20</span>)</a>
         
       </li>
     
@@ -569,12 +663,27 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#createxslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#createxslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#createyslicemesh%28data%2Ciy%2Cdim_x%2Cdim_y%2Cdim_z%2Cstride_x%2Cstride_y%2Cstride_z%2Cstep_x%2Cstep_y%2Cstep_z%2Coffset_x%2Coffset_y%2Coffset_z%29-instance-method" class="signature"><strong>#createyslicemesh</strong>(data, iy, dim_x, dim_y, dim_z, stride_x, stride_y, stride_z, step_x, step_y, step_z, offset_x, offset_y, offset_z)</a>
         
       </li>
     
       <li class="entry-summary">
+        <a href="#createyslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#createyslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#createzslicemesh%28data%2Ciz%2Cdim_x%2Cdim_y%2Cdim_z%2Cstride_x%2Cstride_y%2Cstride_z%2Cstep_x%2Cstep_y%2Cstep_z%2Coffset_x%2Coffset_y%2Coffset_z%29-instance-method" class="signature"><strong>#createzslicemesh</strong>(data, iz, dim_x, dim_y, dim_z, stride_x, stride_y, stride_z, step_x, step_y, step_z, offset_x, offset_y, offset_z)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#createzslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#createzslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
         
       </li>
     
@@ -624,12 +733,29 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#drawmolecule%28positions%2Ccolors%3Dnil%2Cradii%3Dnil%2C%2A%2Cspins%3Dnil%2Cbond_radius%3D0.1%2Cbond_color%3D%7B0.8%2C0.8%2C0.8%7D%2Cbond_delta%3D1.0%2Cset_camera%3Dtrue%2Crotation%3D0%2Ctilt%3D0%29-instance-method" class="signature"><strong>#drawmolecule</strong>(positions, colors = <span class="n">nil</span>, radii = <span class="n">nil</span>, *, spins = <span class="n">nil</span>, bond_radius = <span class="n">0.1</span>, bond_color = {<span class="n">0.8</span>, <span class="n">0.8</span>, <span class="n">0.8</span>}, bond_delta = <span class="n">1.0</span>, set_camera = <span class="n">true</span>, rotation = <span class="n">0</span>, tilt = <span class="n">0</span>)</a>
+        
+          <div class="summary"><p>Draws atomic spheres, optional bonds and optional spins.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#drawslicemeshes%28grid%3AArray%28Array%28Array%28T%29%29%29%2C%2A%2Cx%3ANumber%7CNil%3Dnil%2Cy%3ANumber%7CNil%3Dnil%2Cz%3ANumber%7CNil%3Dnil%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method" class="signature"><strong>#drawslicemeshes</strong>(grid : Array(Array(Array(T))), *, x : Number | Nil = <span class="n">nil</span>, y : Number | Nil = <span class="n">nil</span>, z : Number | Nil = <span class="n">nil</span>, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#drawspheremesh%28n%2Cpositions%2Ccolors%2Cradii%29-instance-method" class="signature"><strong>#drawspheremesh</strong>(n, positions, colors, radii)</a>
         
       </li>
     
       <li class="entry-summary">
         <a href="#drawspins%28n%2Cpositions%2Cdirections%2Ccolors%2Ccone_radius%2Ccylinder_radius%2Ccone_height%2Ccylinder_height%29-instance-method" class="signature"><strong>#drawspins</strong>(n, positions, directions, colors, cone_radius, cylinder_radius, cone_height, cylinder_height)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#drawspins%28positions%2Cdirections%2Ccolors%3Dnil%2C%2A%2Ccone_radius%3D0.4%2Ccylinder_radius%3D0.2%2Ccone_height%3D1.0%2Ccylinder_height%3D1.0%29-instance-method" class="signature"><strong>#drawspins</strong>(positions, directions, colors = <span class="n">nil</span>, *, cone_radius = <span class="n">0.4</span>, cylinder_radius = <span class="n">0.2</span>, cone_height = <span class="n">1.0</span>, cylinder_height = <span class="n">1.0</span>)</a>
         
       </li>
     
@@ -644,7 +770,7 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#drawtubemesh%28n%2Cpoints%2Ccolors%2Cradii%2Cnum_steps%2Cnum_segments%29-instance-method" class="signature"><strong>#drawtubemesh</strong>(n, points, colors, radii, num_steps, num_segments)</a>
+        <a href="#drawtubemesh%28n%2Cpoints%2Ccolors%2Cradii%2Cnum_steps%3D10%2Cnum_segments%3D20%29-instance-method" class="signature"><strong>#drawtubemesh</strong>(n, points, colors, radii, num_steps = <span class="n">10</span>, num_segments = <span class="n">20</span>)</a>
         
       </li>
     
@@ -654,12 +780,27 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#drawxslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method" class="signature"><strong>#drawxslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#drawyslicemesh%28data%2Ciy%2Cdim_x%2Cdim_y%2Cdim_z%2Cstride_x%2Cstride_y%2Cstride_z%2Cstep_x%2Cstep_y%2Cstep_z%2Coffset_x%2Coffset_y%2Coffset_z%29-instance-method" class="signature"><strong>#drawyslicemesh</strong>(data, iy, dim_x, dim_y, dim_z, stride_x, stride_y, stride_z, step_x, step_y, step_z, offset_x, offset_y, offset_z)</a>
         
       </li>
     
       <li class="entry-summary">
+        <a href="#drawyslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method" class="signature"><strong>#drawyslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#drawzslicemesh%28data%2Ciz%2Cdim_x%2Cdim_y%2Cdim_z%2Cstride_x%2Cstride_y%2Cstride_z%2Cstep_x%2Cstep_y%2Cstep_z%2Coffset_x%2Coffset_y%2Coffset_z%29-instance-method" class="signature"><strong>#drawzslicemesh</strong>(data, iz, dim_x, dim_y, dim_z, stride_x, stride_y, stride_z, step_x, step_y, step_z, offset_x, offset_y, offset_z)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#drawzslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method" class="signature"><strong>#drawzslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T</a>
         
       </li>
     
@@ -679,7 +820,17 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#getalphamode-instance-method" class="signature"><strong>#getalphamode</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#getcameraprojectionparameters%28vfov%2Cznear%2Czfar%29-instance-method" class="signature"><strong>#getcameraprojectionparameters</strong>(vfov, znear, zfar)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#getcameraprojectionparameters-instance-method" class="signature"><strong>#getcameraprojectionparameters</strong></a>
         
       </li>
     
@@ -689,7 +840,17 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#getclipping-instance-method" class="signature"><strong>#getclipping</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#geterror%28clear%2Cline%2Cfile%29-instance-method" class="signature"><strong>#geterror</strong>(clear, line, file)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#geterror%28clear%3ABool%3Dtrue%29-instance-method" class="signature"><strong>#geterror</strong>(clear : Bool = <span class="n">true</span>)</a>
         
       </li>
     
@@ -714,7 +875,17 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#getlightparameters-instance-method" class="signature"><strong>#getlightparameters</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#getlightsources%28max_num_lights%2Cpositions%2Ccolors%29-instance-method" class="signature"><strong>#getlightsources</strong>(max_num_lights, positions, colors)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#getlightsources%28max_num_lights%3D16%29-instance-method" class="signature"><strong>#getlightsources</strong>(max_num_lights = <span class="n">16</span>)</a>
         
       </li>
     
@@ -739,12 +910,31 @@
       </li>
     
       <li class="entry-summary">
-        <a href="#init%28attrib_list%3Dnil%29-instance-method" class="signature"><strong>#init</strong>(attrib_list = <span class="n">nil</span>)</a>
+        <a href="#getviewmatrix-instance-method" class="signature"><strong>#getviewmatrix</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#init%28attrib_list%3APointer%28Int32%29%7CNil%3Dnil%29-instance-method" class="signature"><strong>#init</strong>(attrib_list : Pointer(Int32) | Nil = <span class="n">nil</span>)</a>
+        
+          <div class="summary"><p>Native pointers must point to an attribute list terminated by IA_END_OF_LIST.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#init%28attributes%29-instance-method" class="signature"><strong>#init</strong>(attributes)</a>
         
       </li>
     
       <li class="entry-summary">
         <a href="#isosurface%28nx%2Cny%2Cnz%2Cdata%2Cisovalue%2Ccolor%2Cstrides%29-instance-method" class="signature"><strong>#isosurface</strong>(nx, ny, nz, data, isovalue, color, strides)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#isosurface%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisovalue%3D0.5%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cstrides%3Dnil%29forallT-instance-method" class="signature"><strong>#isosurface</strong>(grid : Array(Array(Array(T))), isovalue = <span class="n">0.5</span>, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, strides = <span class="n">nil</span>) forall T</a>
+        
+          <div class="summary"><p>Draws a cubic floating-point grid using GR3's native isosurface renderer.</p></div>
         
       </li>
     
@@ -755,6 +945,11 @@
     
       <li class="entry-summary">
         <a href="#selectid%28x%2Cy%2Cwidth%2Cheight%2Cselection_id%29-instance-method" class="signature"><strong>#selectid</strong>(x, y, width, height, selection_id)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#selectid%28x%2Cy%2Cwidth%2Cheight%29-instance-method" class="signature"><strong>#selectid</strong>(x, y, width, height)</a>
         
       </li>
     
@@ -839,6 +1034,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#surface%28x%2Cy%2Cz%2Coption%29-instance-method" class="signature"><strong>#surface</strong>(x, y, z, option)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#terminate-instance-method" class="signature"><strong>#terminate</strong></a>
         
       </li>
@@ -849,7 +1049,19 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#triangulate%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#triangulate</strong>(grid : Array(Array(Array(T))), isolevel = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#triangulateindexed%28data%2Cisolevel%2Cdim_x%2Cdim_y%2Cdim_z%2Cstride_x%2Cstride_y%2Cstride_z%2Cstep_x%2Cstep_y%2Cstep_z%2Coffset_x%2Coffset_y%2Coffset_z%2Cnum_vertices%2Cvertices%2Cnormals%2Cnum_indices%2Cindices%29-instance-method" class="signature"><strong>#triangulateindexed</strong>(data, isolevel, dim_x, dim_y, dim_z, stride_x, stride_y, stride_z, step_x, step_y, step_z, offset_x, offset_y, offset_z, num_vertices, vertices, normals, num_indices, indices)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#triangulateindexed%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method" class="signature"><strong>#triangulateindexed</strong>(grid : Array(Array(Array(T))), isolevel = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T</a>
+        
+          <div class="summary"><p>Returns vertices, vertex normals, and zero-based triangle indices.</p></div>
         
       </li>
     
@@ -865,6 +1077,13 @@
     
       <li class="entry-summary">
         <a href="#volume%28nx%2Cny%2Cnz%2Cdata%2Calgorithm%2Cdmin_ptr%2Cdmax_ptr%29-instance-method" class="signature"><strong>#volume</strong>(nx, ny, nz, data, algorithm, dmin_ptr, dmax_ptr)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#volume%28grid%3AArray%28Array%28Array%28T%29%29%29%2Calgorithm%3DVOLUME_MIP%29forallT-instance-method" class="signature"><strong>#volume</strong>(grid : Array(Array(Array(T))), algorithm = <span class="t">VOLUME_MIP</span>) forall T</a>
+        
+          <div class="summary"><p>Renders a volume using GR3 and returns the colormap limits.</p></div>
         
       </li>
     
@@ -935,7 +1154,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L215" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L292" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -951,7 +1170,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L75" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L82" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -967,7 +1186,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L128" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L150" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -983,7 +1202,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L308" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L423" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -999,7 +1218,28 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L167" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L197" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createindexedmesh_nocopy(number_of_vertices,vertices:Pointer(Float32),normals:Pointer(Float32),colors:Pointer(Float32),number_of_indices,indices:Pointer(Int32))-instance-method">
+      <div class="signature">
+        
+        def <strong>createindexedmesh_nocopy</strong>(number_of_vertices, vertices : Pointer(Float32), normals : Pointer(Float32), colors : Pointer(Float32), number_of_indices, indices : Pointer(Int32))
+
+        <a class="method-permalink" href="#createindexedmesh_nocopy%28number_of_vertices%2Cvertices%3APointer%28Float32%29%2Cnormals%3APointer%28Float32%29%2Ccolors%3APointer%28Float32%29%2Cnumber_of_indices%2Cindices%3APointer%28Int32%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>GR3 takes ownership of pointers allocated by its C runtime.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L210" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1015,7 +1255,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L177" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L220" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1031,7 +1271,39 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L364" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L498" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createisosurfacemesh(grid:Array(Array(Array(T))),step,offset,isolevel)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>createisosurfacemesh</strong>(grid : Array(Array(Array(T))), step, offset, isolevel) forall T
+
+        <a class="method-permalink" href="#createisosurfacemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cstep%2Coffset%2Cisolevel%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L74" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createisosurfacemesh(grid:Array(Array(Array(T))),isolevel=0.5,*,step=nil,offset=nil)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>createisosurfacemesh</strong>(grid : Array(Array(Array(T))), isolevel = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T
+
+        <a class="method-permalink" href="#createisosurfacemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L69" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1047,7 +1319,28 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L161" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L190" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createmesh_nocopy(n,vertices:Pointer(Float32),normals:Pointer(Float32),colors:Pointer(Float32))-instance-method">
+      <div class="signature">
+        
+        def <strong>createmesh_nocopy</strong>(n, vertices : Pointer(Float32), normals : Pointer(Float32), colors : Pointer(Float32))
+
+        <a class="method-permalink" href="#createmesh_nocopy%28n%2Cvertices%3APointer%28Float32%29%2Cnormals%3APointer%28Float32%29%2Ccolors%3APointer%28Float32%29%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>GR3 takes ownership of pointers allocated by its C runtime.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L179" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1060,10 +1353,37 @@
         <a class="method-permalink" href="#createmesh_nocopy%28n%2Cvertices%2Cnormals%2Ccolors%29-instance-method">#</a>
       </div>
       
+        <div class="doc">
+          
+          <p>Crystal-managed buffers must be copied before GR3 retains the mesh.</p>
+        </div>
+      
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L155" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L186" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createslicemeshes(grid:Array(Array(Array(T))),*,x:Number|Nil=nil,y:Number|Nil=nil,z:Number|Nil=nil,step=nil,offset=nil)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>createslicemeshes</strong>(grid : Array(Array(Array(T))), *, x : Number | Nil = <span class="n">nil</span>, y : Number | Nil = <span class="n">nil</span>, z : Number | Nil = <span class="n">nil</span>, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T
+
+        <a class="method-permalink" href="#createslicemeshes%28grid%3AArray%28Array%28Array%28T%29%29%29%2C%2A%2Cx%3ANumber%7CNil%3Dnil%2Cy%3ANumber%7CNil%3Dnil%2Cz%3ANumber%7CNil%3Dnil%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>With no positions, creates all three midpoint slices. Otherwise creates
+only the requested slices. The caller owns the returned mesh IDs.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L143" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1079,39 +1399,55 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L322" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L446" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="createsurfacemesh(nx,ny,px,py,pz,option)-instance-method">
+    <div class="entry-detail" id="createsurfacemesh(nx,ny,px,py,pz,option=SURFACE_DEFAULT)-instance-method">
       <div class="signature">
         
-        def <strong>createsurfacemesh</strong>(nx, ny, px, py, pz, option)
+        def <strong>createsurfacemesh</strong>(nx, ny, px, py, pz, option = <span class="t">SURFACE_DEFAULT</span>)
 
-        <a class="method-permalink" href="#createsurfacemesh%28nx%2Cny%2Cpx%2Cpy%2Cpz%2Coption%29-instance-method">#</a>
+        <a class="method-permalink" href="#createsurfacemesh%28nx%2Cny%2Cpx%2Cpy%2Cpz%2Coption%3DSURFACE_DEFAULT%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L316" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L439" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="createtubemesh(n,points,colors,radii,num_steps,num_segments)-instance-method">
+    <div class="entry-detail" id="createsurfacemesh(x,y,z,option=SURFACE_DEFAULT)-instance-method">
       <div class="signature">
         
-        def <strong>createtubemesh</strong>(n, points, colors, radii, num_steps, num_segments)
+        def <strong>createsurfacemesh</strong>(x, y, z, option = <span class="t">SURFACE_DEFAULT</span>)
 
-        <a class="method-permalink" href="#createtubemesh%28n%2Cpoints%2Ccolors%2Cradii%2Cnum_steps%2Cnum_segments%29-instance-method">#</a>
+        <a class="method-permalink" href="#createsurfacemesh%28x%2Cy%2Cz%2Coption%3DSURFACE_DEFAULT%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L440" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L435" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createtubemesh(n,points,colors,radii,num_steps=10,num_segments=20)-instance-method">
+      <div class="signature">
+        
+        def <strong>createtubemesh</strong>(n, points, colors, radii, num_steps = <span class="n">10</span>, num_segments = <span class="n">20</span>)
+
+        <a class="method-permalink" href="#createtubemesh%28n%2Cpoints%2Ccolors%2Cradii%2Cnum_steps%3D10%2Cnum_segments%3D20%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L596" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1127,7 +1463,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L379" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L532" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createxslicemesh(grid:Array(Array(Array(T))),position=0.5,*,step=nil,offset=nil)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>createxslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T
+
+        <a class="method-permalink" href="#createxslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1143,7 +1495,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L390" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L543" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createyslicemesh(grid:Array(Array(Array(T))),position=0.5,*,step=nil,offset=nil)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>createyslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T
+
+        <a class="method-permalink" href="#createyslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1159,7 +1527,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L401" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L554" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="createzslicemesh(grid:Array(Array(Array(T))),position=0.5,*,step=nil,offset=nil)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>createzslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T
+
+        <a class="method-permalink" href="#createzslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1175,7 +1559,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L195" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L246" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1191,7 +1575,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L199" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L250" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1207,7 +1591,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L211" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L281" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1223,7 +1607,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L203" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L261" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1239,7 +1623,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L312" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L428" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1255,7 +1639,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L151" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L174" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1271,7 +1655,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L187" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L224" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1287,7 +1671,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L191" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L235" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1303,7 +1687,45 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L454" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L617" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drawmolecule(positions,colors=nil,radii=nil,*,spins=nil,bond_radius=0.1,bond_color={0.8,0.8,0.8},bond_delta=1.0,set_camera=true,rotation=0,tilt=0)-instance-method">
+      <div class="signature">
+        
+        def <strong>drawmolecule</strong>(positions, colors = <span class="n">nil</span>, radii = <span class="n">nil</span>, *, spins = <span class="n">nil</span>, bond_radius = <span class="n">0.1</span>, bond_color = {<span class="n">0.8</span>, <span class="n">0.8</span>, <span class="n">0.8</span>}, bond_delta = <span class="n">1.0</span>, set_camera = <span class="n">true</span>, rotation = <span class="n">0</span>, tilt = <span class="n">0</span>)
+
+        <a class="method-permalink" href="#drawmolecule%28positions%2Ccolors%3Dnil%2Cradii%3Dnil%2C%2A%2Cspins%3Dnil%2Cbond_radius%3D0.1%2Cbond_color%3D%7B0.8%2C0.8%2C0.8%7D%2Cbond_delta%3D1.0%2Cset_camera%3Dtrue%2Crotation%3D0%2Ctilt%3D0%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Draws atomic spheres, optional bonds and optional spins. Positions can be
+flat xyz triples or one xyz array per atom. Rotation and tilt are degrees.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/molecule.cr#L16" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drawslicemeshes(grid:Array(Array(Array(T))),*,x:Number|Nil=nil,y:Number|Nil=nil,z:Number|Nil=nil,step=nil,offset=nil,translation={0.0,0.0,0.0},direction={0.0,0.0,1.0},up={0.0,1.0,0.0},color={1.0,1.0,1.0},scale={1.0,1.0,1.0})forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>drawslicemeshes</strong>(grid : Array(Array(Array(T))), *, x : Number | Nil = <span class="n">nil</span>, y : Number | Nil = <span class="n">nil</span>, z : Number | Nil = <span class="n">nil</span>, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T
+
+        <a class="method-permalink" href="#drawslicemeshes%28grid%3AArray%28Array%28Array%28T%29%29%29%2C%2A%2Cx%3ANumber%7CNil%3Dnil%2Cy%3ANumber%7CNil%3Dnil%2Cz%3ANumber%7CNil%3Dnil%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L159" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1319,7 +1741,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L207" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L272" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1335,7 +1757,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L446" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L605" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drawspins(positions,directions,colors=nil,*,cone_radius=0.4,cylinder_radius=0.2,cone_height=1.0,cylinder_height=1.0)-instance-method">
+      <div class="signature">
+        
+        def <strong>drawspins</strong>(positions, directions, colors = <span class="n">nil</span>, *, cone_radius = <span class="n">0.4</span>, cylinder_radius = <span class="n">0.2</span>, cone_height = <span class="n">1.0</span>, cylinder_height = <span class="n">1.0</span>)
+
+        <a class="method-permalink" href="#drawspins%28positions%2Cdirections%2Ccolors%3Dnil%2C%2A%2Ccone_radius%3D0.4%2Ccylinder_radius%3D0.2%2Ccone_height%3D1.0%2Ccylinder_height%3D1.0%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/molecule.cr#L4" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1351,7 +1789,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L328" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L453" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1367,23 +1805,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L458" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L636" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="drawtubemesh(n,points,colors,radii,num_steps,num_segments)-instance-method">
+    <div class="entry-detail" id="drawtubemesh(n,points,colors,radii,num_steps=10,num_segments=20)-instance-method">
       <div class="signature">
         
-        def <strong>drawtubemesh</strong>(n, points, colors, radii, num_steps, num_segments)
+        def <strong>drawtubemesh</strong>(n, points, colors, radii, num_steps = <span class="n">10</span>, num_segments = <span class="n">20</span>)
 
-        <a class="method-permalink" href="#drawtubemesh%28n%2Cpoints%2Ccolors%2Cradii%2Cnum_steps%2Cnum_segments%29-instance-method">#</a>
+        <a class="method-permalink" href="#drawtubemesh%28n%2Cpoints%2Ccolors%2Cradii%2Cnum_steps%3D10%2Cnum_segments%3D20%29-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L436" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L589" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1399,7 +1837,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L412" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L565" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drawxslicemesh(grid:Array(Array(Array(T))),position=0.5,*,step=nil,offset=nil,translation={0.0,0.0,0.0},direction={0.0,0.0,1.0},up={0.0,1.0,0.0},color={1.0,1.0,1.0},scale={1.0,1.0,1.0})forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>drawxslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T
+
+        <a class="method-permalink" href="#drawxslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1415,7 +1869,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L420" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L573" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drawyslicemesh(grid:Array(Array(Array(T))),position=0.5,*,step=nil,offset=nil,translation={0.0,0.0,0.0},direction={0.0,0.0,1.0},up={0.0,1.0,0.0},color={1.0,1.0,1.0},scale={1.0,1.0,1.0})forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>drawyslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T
+
+        <a class="method-permalink" href="#drawyslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1431,7 +1901,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L428" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L581" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="drawzslicemesh(grid:Array(Array(Array(T))),position=0.5,*,step=nil,offset=nil,translation={0.0,0.0,0.0},direction={0.0,0.0,1.0},up={0.0,1.0,0.0},color={1.0,1.0,1.0},scale={1.0,1.0,1.0})forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>drawzslicemesh</strong>(grid : Array(Array(Array(T))), position = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>, translation = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">0.0</span>}, direction = {<span class="n">0.0</span>, <span class="n">0.0</span>, <span class="n">1.0</span>}, up = {<span class="n">0.0</span>, <span class="n">1.0</span>, <span class="n">0.0</span>}, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, scale = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}) forall T
+
+        <a class="method-permalink" href="#drawzslicemesh%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cposition%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%2Ctranslation%3D%7B0.0%2C0.0%2C0.0%7D%2Cdirection%3D%7B0.0%2C0.0%2C1.0%7D%2Cup%3D%7B0.0%2C1.0%2C0.0%7D%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cscale%3D%7B1.0%2C1.0%2C1.0%7D%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L123" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1447,7 +1933,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L263" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L368" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1463,7 +1949,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L108" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L121" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1479,7 +1965,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L470" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L654" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="getalphamode-instance-method">
+      <div class="signature">
+        
+        def <strong>getalphamode</strong>
+
+        <a class="method-permalink" href="#getalphamode-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L648" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1495,7 +1997,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L227" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L310" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="getcameraprojectionparameters-instance-method">
+      <div class="signature">
+        
+        def <strong>getcameraprojectionparameters</strong>
+
+        <a class="method-permalink" href="#getcameraprojectionparameters-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L304" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1511,7 +2029,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L482" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L672" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="getclipping-instance-method">
+      <div class="signature">
+        
+        def <strong>getclipping</strong>
+
+        <a class="method-permalink" href="#getclipping-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L666" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1527,7 +2061,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L112" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L134" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="geterror(clear:Bool=true)-instance-method">
+      <div class="signature">
+        
+        def <strong>geterror</strong>(clear : Bool = <span class="n">true</span>)
+
+        <a class="method-permalink" href="#geterror%28clear%3ABool%3Dtrue%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L125" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1543,7 +2093,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L116" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L138" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1559,7 +2109,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L140" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L162" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1575,7 +2125,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L144" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L166" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1591,7 +2141,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L251" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L356" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="getlightparameters-instance-method">
+      <div class="signature">
+        
+        def <strong>getlightparameters</strong>
+
+        <a class="method-permalink" href="#getlightparameters-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L350" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1607,7 +2173,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L239" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L332" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="getlightsources(max_num_lights=16)-instance-method">
+      <div class="signature">
+        
+        def <strong>getlightsources</strong>(max_num_lights = <span class="n">16</span>)
+
+        <a class="method-permalink" href="#getlightsources%28max_num_lights%3D16%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L322" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1623,7 +2205,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L288" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L397" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1639,7 +2221,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L120" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L142" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1655,7 +2237,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L340" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L474" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1671,23 +2253,60 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L300" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L415" target="_blank">View source</a>]
         
       </div>
     </div>
   
-    <div class="entry-detail" id="init(attrib_list=nil)-instance-method">
+    <div class="entry-detail" id="getviewmatrix-instance-method">
       <div class="signature">
         
-        def <strong>init</strong>(attrib_list = <span class="n">nil</span>)
+        def <strong>getviewmatrix</strong>
 
-        <a class="method-permalink" href="#init%28attrib_list%3Dnil%29-instance-method">#</a>
+        <a class="method-permalink" href="#getviewmatrix-instance-method">#</a>
       </div>
       
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L94" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L409" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="init(attrib_list:Pointer(Int32)|Nil=nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>init</strong>(attrib_list : Pointer(Int32) | Nil = <span class="n">nil</span>)
+
+        <a class="method-permalink" href="#init%28attrib_list%3APointer%28Int32%29%7CNil%3Dnil%29-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Native pointers must point to an attribute list terminated by IA_END_OF_LIST.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L102" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="init(attributes)-instance-method">
+      <div class="signature">
+        
+        def <strong>init</strong>(attributes)
+
+        <a class="method-permalink" href="#init%28attributes%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L106" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1703,7 +2322,28 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L375" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L509" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="isosurface(grid:Array(Array(Array(T))),isovalue=0.5,color={1.0,1.0,1.0},strides=nil)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>isosurface</strong>(grid : Array(Array(Array(T))), isovalue = <span class="n">0.5</span>, color = {<span class="n">1.0</span>, <span class="n">1.0</span>, <span class="n">1.0</span>}, strides = <span class="n">nil</span>) forall T
+
+        <a class="method-permalink" href="#isosurface%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisovalue%3D0.5%2Ccolor%3D%7B1.0%2C1.0%2C1.0%7D%2Cstrides%3Dnil%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Draws a cubic floating-point grid using GR3's native isosurface renderer.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L108" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1719,7 +2359,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L267" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L372" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1735,7 +2375,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L284" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L393" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="selectid(x,y,width,height)-instance-method">
+      <div class="signature">
+        
+        def <strong>selectid</strong>(x, y, width, height)
+
+        <a class="method-permalink" href="#selectid%28x%2Cy%2Cwidth%2Cheight%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L387" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1751,7 +2407,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L474" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L658" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1767,7 +2423,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L235" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L318" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1783,7 +2439,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L223" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L300" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1799,7 +2455,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L478" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L662" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1815,7 +2471,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L255" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L360" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1831,7 +2487,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L231" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L314" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1847,7 +2503,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L247" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L346" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1863,7 +2519,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L243" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L336" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1879,7 +2535,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L124" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L146" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1895,7 +2551,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L280" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L383" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1911,7 +2567,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L296" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L405" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1927,7 +2583,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L292" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L401" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1943,7 +2599,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L259" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L364" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1959,7 +2615,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L336" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L470" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1975,7 +2631,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L304" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L419" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -1991,7 +2647,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L332" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L461" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="surface(x,y,z,option)-instance-method">
+      <div class="signature">
+        
+        def <strong>surface</strong>(x, y, z, option)
+
+        <a class="method-permalink" href="#surface%28x%2Cy%2Cz%2Coption%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L457" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2007,7 +2679,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L104" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L117" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2023,7 +2695,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L344" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L478" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="triangulate(grid:Array(Array(Array(T))),isolevel=0.5,*,step=nil,offset=nil)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>triangulate</strong>(grid : Array(Array(Array(T))), isolevel = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T
+
+        <a class="method-permalink" href="#triangulate%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L78" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2039,7 +2727,28 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L354" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L488" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="triangulateindexed(grid:Array(Array(Array(T))),isolevel=0.5,*,step=nil,offset=nil)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>triangulateindexed</strong>(grid : Array(Array(Array(T))), isolevel = <span class="n">0.5</span>, *, step = <span class="n">nil</span>, offset = <span class="n">nil</span>) forall T
+
+        <a class="method-permalink" href="#triangulateindexed%28grid%3AArray%28Array%28Array%28T%29%29%29%2Cisolevel%3D0.5%2C%2A%2Cstep%3Dnil%2Coffset%3Dnil%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Returns vertices, vertex normals, and zero-based triangle indices.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L91" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2055,7 +2764,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L132" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L154" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2071,7 +2780,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L136" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L158" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2087,7 +2796,28 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L462" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L640" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="volume(grid:Array(Array(Array(T))),algorithm=VOLUME_MIP)forallT-instance-method">
+      <div class="signature">
+        
+        def <strong>volume</strong>(grid : Array(Array(Array(T))), algorithm = <span class="t">VOLUME_MIP</span>) forall T
+
+        <a class="method-permalink" href="#volume%28grid%3AArray%28Array%28Array%28T%29%29%29%2Calgorithm%3DVOLUME_MIP%29forallT-instance-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Renders a volume using GR3 and returns the colormap limits.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3/voxels.cr#L114" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2103,7 +2833,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L466" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L644" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -2119,7 +2849,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/crystal-data/GR.cr/blob/bd9aa30fdc73bdc994a32032bf61f5215f735bfe/src/gr3.cr#L86" target="_blank">View source</a>]
+          [<a href="https://github.com/crystal-data/GR.cr/blob/a8fe7e213b0c442dba95bfd4026959f526a661d1/src/gr3.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
